@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krupka na dlani</title>
+<meta name="description" content="Mapa, procházky, hornická historie a 3D jízda lanovkou. Průvodce Krupkou pro místní i návštěvníky, zdarma a bez instalace.">
+<meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:url" content="https://holyvatz-cyber.github.io/krupka-na-dlani/">
+<meta property="og:title" content="Krupka na dlani"><meta property="og:description" content="Mapa, procházky, hornická historie a 3D jízda lanovkou na Komáří vížku.">
+<meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/nahled.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/ikona-192.png"><link rel="apple-touch-icon" href="img/ikona-180.png"><meta name="theme-color" content="#173f30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -255,6 +260,38 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.detail{position:static}.tl{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.credits{columns:1}}
 @media(max-width:640px){.htop{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:160px}.mosaic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);height:440px}.mosaic figure:first-child{grid-row:auto;grid-column:1/3}.sbox{width:44px}.sbox input{padding:0;text-indent:-999px;background:#ffffff14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") center/20px no-repeat}.sbox input:focus{position:fixed;left:12px;right:12px;top:8px;width:auto;text-indent:0;padding:0 12px;background:var(--sp);z-index:30}.res{position:fixed;left:12px;right:12px;top:56px;width:auto}.mapfig{height:min(560px,72svh)}}
 @media(max-width:600px){.today{grid-template-columns:minmax(0,1fr)}.parts,.people,.info{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:4.4em minmax(0,1fr)}.tl .y{font-size:20px}.eras{height:48px}.eras button{font-size:0}.brand span{display:none}.dpics{height:200px}}
+.hcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hcta .btn.ghost{background:#ffffff14;color:var(--onsp);border-color:#ffffff40}
+.dark .btn.ghost{background:#ffffff14;color:var(--onsp);border-color:#ffffff40}
+.walks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.walk{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg);display:flex;flex-direction:column}
+.walk h3{font-size:22px}.walk p{color:var(--mut);font-size:15px;flex:1}
+.walk .nums{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:600;font-size:15px;margin-top:8px}
+.walk svg{width:100%;height:56px;margin-top:12px;display:block}
+.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--sp);color:var(--onsp);border-radius:12px;padding:8px 8px 8px 16px;margin-bottom:12px}
+.wbar[hidden],.btn[hidden],.mhint[hidden]{display:none}
+.wbar span{flex:1 1 220px;font-size:15px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:24px}
+.stamp{border:0;background:none;cursor:pointer;text-align:center;font-size:13.5px;line-height:1.3;padding:8px 4px;border-radius:12px;color:var(--mut);display:block;align-self:start}
+.stamp:focus-visible{outline:3px solid var(--och)}
+.stamp i{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 8px;border-radius:50%;border:2px dashed var(--line);font:800 26px Bitter,serif;color:var(--mut)}
+.stamp.has{color:var(--ink);font-weight:600}
+.stamp.has i{border:3px double var(--sc);color:var(--sc);transform:rotate(var(--r));font-size:13px;line-height:1.25;background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.stamp.gps i{background:var(--pc);color:#fff;border-color:var(--bg);box-shadow:0 0 0 3px var(--pc)}
+.phead{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;margin-top:18px}
+.phead .qbar{flex:1 1 220px;margin:0}
+.ride{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:24px}
+.ride .pic{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0a2219;display:block}
+.ride .pic img,.ride .pic iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.ride h3{font-size:26px}.ride .lede{margin-top:8px}
+.ride+.ride{margin-top:clamp(28px,4vw,48px)}
+.vplay{position:absolute;inset:0;border:0;width:100%;background:linear-gradient(#0000,#000a);color:#fff;cursor:pointer;display:grid;place-items:center;font-weight:600;padding:16px;text-align:center}
+.vplay b{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--och);color:#2a1e00;font-size:28px;margin:0 auto 10px;padding-left:5px}
+.vplay:focus-visible{outline:4px solid var(--och);outline-offset:-4px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(480px,calc(100vw - 24px));background:var(--sp);color:var(--onsp);border:1px solid #ffffff33;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px #0005;display:none;align-items:center;gap:12px;font-size:15px}
+#toast.show{display:flex}#toast span{flex:1}
+#zgps.on{background:#1f6fd1;color:#fff}
+@media(max-width:820px){.walks,.ride{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -262,7 +299,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="in">
     <a class="brand" href="#domu" aria-label="Krupka na dlani – úvod"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 11 6l4 7 3-4 5 14Z" fill="#e8b23e"/><path d="M11 6v-3h3" stroke="#eef4ef" stroke-width="2" fill="none"/></svg><span>Krupka</span></a>
     <div class="links" id="links">
-      <a href="#dnes">Dnes</a><a href="#historie">Historie</a><a href="#hornictvi">Hornictví</a><a href="#mapa">Mapa a místa</a><a href="#galerie">Galerie</a><a href="#casti">Části města</a><a href="#kalendar">Kalendář</a><a href="#osobnosti">Osobnosti</a><a href="#zajimavosti">Zajímavosti</a><a href="#kviz">Kvíz</a><a href="#info">Praktické</a>
+      <a href="#dnes">Dnes</a><a href="#historie">Historie</a><a href="#hornictvi">Hornictví</a><a href="#mapa">Mapa a místa</a><a href="#prochazky">Procházky</a><a href="#lanovka">Lanovka ve 3D</a><a href="#pas">Hornický pas</a><a href="#galerie">Galerie</a><a href="#casti">Části města</a><a href="#kalendar">Kalendář</a><a href="#osobnosti">Osobnosti</a><a href="#zajimavosti">Zajímavosti</a><a href="#kviz">Kvíz</a><a href="#info">Praktické</a>
     </div>
     <div class="sbox"><input id="q" type="search" placeholder="Hledat v Krupce…" aria-label="Hledat" autocomplete="off"><div class="res" id="res" role="listbox"></div></div>
   </div>
@@ -274,6 +311,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <div>
         <h1>Krupka</h1>
         <p class="lede">Jedno z nejstarších horních měst v Čechách, pod hřebenem Krušných hor. Sedm století cínu, poutí a hornické krajiny zapsané do světového dědictví UNESCO, přehledně na jednom místě.</p>
+        <div class="hcta"><button class="btn" id="hnear">Co je blízko mě</button><a class="btn ghost" href="#prochazky">Vybrat procházku</a><a class="btn ghost" href="#lanovka">Projet se lanovkou ve 3D</a></div>
       </div>
       <div class="figs">
         <div><b>1330</b><span>první zmínka o městě a hradu</span></div>
@@ -361,12 +399,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="in">
     <div class="ehead"><div><h2>Mapa města a významných míst</h2><p class="lede">Skutečná mapa z dat OpenStreetMap: ulice, domy, lesy, potoky, železnice i lanovka. Táhnutím posouváte, kolečkem nebo dvěma prsty přibližujete. Při přiblížení se objeví názvy ulic.</p></div>
       <div class="elegend" id="pcats" style="margin:0"></div></div>
+    <div class="wbar" id="wbar" hidden></div>
     <div class="mapwrap">
       <div class="mapfig" id="mapfig" tabindex="0" aria-label="Mapa Krupky. Šipkami posunete, plus a minus přiblíží.">
         <svg id="base" aria-hidden="true"></svg><svg id="ov" role="img" aria-label="Značky míst na mapě"></svg>
         <div class="mload" id="mload">Načítám mapu…</div>
         <div class="mhint" id="mhint">Klepněte na číslo místa</div>
-        <div class="mctl"><button id="zin" aria-label="Přiblížit">+</button><button id="zout" aria-label="Oddálit">−</button><button id="zall" aria-label="Zobrazit celé město" title="Celé město">⤢</button></div>
+        <div class="mctl"><button id="zin" aria-label="Přiblížit">+</button><button id="zout" aria-label="Oddálit">−</button><button id="zall" aria-label="Zobrazit celé město" title="Celé město">⤢</button><button id="zgps" aria-label="Moje poloha" title="Moje poloha" aria-pressed="false">◎</button></div>
         <div class="mscale" id="mscale"></div>
         <div class="mattr">© přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
       </div>
@@ -376,10 +415,44 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   </div>
 </section>
 
+<section class="band tinted" id="prochazky">
+  <div class="in">
+    <h2>Čtyři procházky</h2>
+    <p class="lede">Trasy vedou po skutečných cestách. Vyberte si, mapa ukáže cestu i zastávky, a se zapnutou polohou uvidíte, kde právě jste.</p>
+    <div class="walks" id="walks"></div>
+    <p class="lede" style="font-size:14px">Délky, převýšení i časy jsou spočítané z mapy a jsou orientační, čas je bez zastávek. V terénu se řiďte značením. U pinek a starých dolů nescházejte z cest, hrozí propad.</p>
+  </div>
+</section>
+
+<section class="band dark" id="lanovka">
+  <div class="in">
+    <h2>Nahoru na Komáří vížku</h2>
+    <div class="ride">
+      <a class="pic" href="simulace.html" aria-label="Spustit 3D simulaci"><img src="img/simulace.jpg" alt="3D pohled ze sedačky lanovky na Bohosudov a České středohoří" loading="lazy"></a>
+      <div><h3>Lanovkou i paraglidem ve 3D</h3><p class="lede">Projeďte se nad skutečným terénem Krupky ve dne, při západu slunce nebo v zimě. Ze startoviště nad Horní Krupkou můžete i vzlétnout a zkusit přistát v Bohosudově.</p>
+      <div class="drow"><a class="btn" href="simulace.html?rezim=up">Lanovkou nahoru</a><a class="btn ghost" href="simulace.html?rezim=pg">Letět paraglidem</a></div></div>
+    </div>
+    <div class="ride">
+      <div class="pic" id="vid"><img src="img/p17.jpg" alt="Lanovka nad lesy" loading="lazy"><button class="vplay" id="vplay"><span><b>▶</b>Přehrát celou jízdu nahoru</span></button></div>
+      <div><h3>Skutečná jízda na videu</h3><p class="lede">Celá cesta nahoru z 1. října 2011, video kanálu wwwLANOVEDRAHYcz. Stanice od té doby prošly rekonstrukcí.</p>
+      <p class="lede" style="font-size:14px">Po spuštění se načte přehrávač YouTube. <a href="https://www.youtube.com/watch?v=GQkDfsl-sFo">Otevřít na YouTube</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pas">
+  <div class="in">
+    <h2>Hornický pas</h2>
+    <p class="lede">Sbírejte razítka za místa, která jste navštívili. Plné razítko dostanete přímo na místě se zapnutou polohou, obrysové si můžete dát i zpětně.</p>
+    <div class="phead"><div><div class="big" id="pcount"></div><div id="prank" style="font-weight:600"></div></div><div class="qbar"><i id="pbar"></i></div><button class="btn ghost" id="pshare">Pochlubit se</button></div>
+    <div class="stamps" id="stamps"></div>
+  </div>
+</section>
+
 <section class="band dark" id="galerie">
   <div class="in">
     <h2>Krupka v obrazech</h2>
-    <p class="lede">Skutečné fotografie dnešní Krupky i historické pohlednice a obrazy. Klepnutím fotku zvětšíte. Autoři a licence jsou uvedeni u každého snímku.</p>
+    <p class="lede">Skutečné fotografie Krupky. Klepnutím fotku zvětšíte. Autoři a licence jsou uvedeni u každého snímku.</p>
     <div class="gal" id="gal"></div>
   </div>
 </section>
@@ -416,7 +489,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <section class="band tinted" id="kviz">
   <div class="in quiz">
-    <div><h2>Znáte svou Krupku?</h2><p class="lede">Dvanáct otázek ze všeho, co najdete v této aplikaci. Nejlepší výsledek si pamatujeme.</p><div class="score" id="qscore">0/12</div><div class="lede" id="qbest" style="margin-top:4px"></div><div class="qbar"><i id="qbar" style="width:0"></i></div></div>
+    <div><h2>Znáte svou Krupku?</h2><p class="lede">Dvanáct otázek ze všeho, co najdete v této aplikaci, pokaždé v jiném výběru. Nejlepší výsledek si pamatujeme.</p><div class="score" id="qscore">0/12</div><div class="lede" id="qbest" style="margin-top:4px"></div><div class="qbar"><i id="qbar" style="width:0"></i></div></div>
     <div class="qbox" id="qbox"></div>
   </div>
 </section>
@@ -429,9 +502,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <div><h3>Město a turistické informace</h3><ul><li>Městský úřad <b>krupka-mesto.cz</b></li><li>Infocentrum, Husitská ulice <b>visitkrupka.cz</b></li><li>Lanovka a Komáří vížka <b>komarivizka.eu</b></li><li>Kraj, okres <b>Ústecký, Teplice</b></li></ul></div>
       <div><h3>Jak se dostat</h3><ul><li>Vlak: stanice <b>Krupka, Krupka město</b></li><li>Do Teplic <b>≈ 5 km</b></li><li>Do Ústí nad Labem <b>≈ 15 km</b></li><li>Hraniční přechod Fojtovice <b>Německo</b></li></ul></div>
     </div>
+    <div class="today" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="tcard"><div class="v">Mějte Krupku po ruce</div><div class="d" id="insttx">Aplikaci si můžete přidat na plochu telefonu. Mapa, procházky i texty pak fungují i bez signálu.</div><div class="drow"><button class="btn" id="inst" hidden>Přidat na plochu</button><button class="btn ghost" id="sharea">Poslat známým</button></div></div>
+      <div class="tcard"><div class="v">Pamatujete si něco?</div><div class="d">Vzpomínka, stará fotka nebo chyba v textu, každý vzkaz pomůže. Pamětníci vítáni, kontakt na autora je dole na stránce.</div></div>
+    </div>
     <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:600">Zdroje, autoři fotografií a licence</summary>
       <p class="src lede">Texty vycházejí z veřejných zdrojů: <a href="https://www.krupka-mesto.cz/historie-mesta/ds-50">Město Krupka – historie</a>, <a href="https://www.krupka-mesto.cz/mesto-hory-cin/ms-1221/p1=1221">Město Krupka – Město, hory, cín</a>, <a href="https://www.visitkrupka.cz/cs/infocentrum/mesto-krupka">Visit Krupka</a>, <a href="https://cs.wikipedia.org/wiki/Bazilika_Panny_Marie_Bolestn%C3%A9_(Bohosudov)">Wikipedie – Bazilika v Bohosudově</a>, <a href="https://www.kr-ustecky.cz/celkem-313-osudu-vyhaslo-pri-pochodu-smrti-u-krupky/d-1723535">Ústecký kraj – pochod smrti</a>, <a href="https://www.kudyznudy.cz/aktivity/lanova-draha-na-komari-vizku">Kudy z nudy – lanovka</a>. U některých dat se prameny rozcházejí; kde to tak je, uvádíme to u události.</p>
-      <p class="src lede">Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL. Fotografie pocházejí z <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; klepnutím na autora otevřete původní soubor s plnou licencí.</p>
+      <p class="src lede">Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL. Výšková data Mapzen Terrain Tiles (SRTM). 3D zobrazení používá knihovnu three.js (licence MIT). Fotografie pocházejí z <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; klepnutím na autora otevřete původní soubor s plnou licencí.</p>
       <ol class="credits" id="credits"></ol>
     </details>
   </div>
@@ -439,6 +516,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span>Zdař Bůh!</span></div></footer>
 
+<div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie"><img id="lbi" alt=""><div class="cap" id="lbc"></div><button id="lbx" aria-label="Zavřít">×</button><button id="lbp" aria-label="Předchozí">‹</button><button id="lbn" aria-label="Další">›</button></div>
 
 <script>
@@ -450,6 +528,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 /* ---------- photos (Wikimedia Commons) ---------- */
 const PH=/*PHOTOS*/{"p00": {"t": "Krupka z hradu", "a": "Gortyna", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Krupka_z_hradu.jpg"}, "p01": {"t": "Graupen-Blick-3", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Graupen-Blick-3.jpg"}, "p02": {"t": "Krupka-Bohosudov 2020-05-08", "a": "Petr Kinšt", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Krupka-Bohosudov_2020-05-08.jpg"}, "p03": {"t": "Krupka CZ overall view of Bohosudov 049", "a": "User:Miaow Miaow", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Krupka_CZ_overall_view_of_Bohosudov_049.jpg"}, "p04": {"t": "Krupka, Hrad Krupka", "a": "Květuše Blahoutová Pokorná", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Krupka,_Hrad_Krupka.jpg"}, "p05": {"t": "20090704320DR Krupka (Tschechien) Burg Graupen", "a": "Jörg Blobelt", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:20090704320DR_Krupka_(Tschechien)_Burg_Graupen.jpg"}, "p06": {"t": "Husitská (Krupka), View to Krupka Castle", "a": "Aagnverglaser", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Husitsk%C3%A1_(Krupka),_View_to_Krupka_Castle.jpg"}, "p07": {"t": "Kirche-Graupen2", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kirche-Graupen2.jpg"}, "p09": {"t": "200907043450R Krupka (Tschechien) Kirche Mariä Himmelfahrt", "a": "Jörg Blobelt", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:200907043450R_Krupka_(Tschechien)_Kirche_Mari%C3%A4_Himmelfahrt.jpg"}, "p10": {"t": "Graupen-Husitska-1", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Graupen-Husitska-1.jpg"}, "p11": {"t": "Graupen-Husitska-2", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Graupen-Husitska-2.jpg"}, "p12": {"t": "Kostel sv. Ducha (Krupka)", "a": "Daniela Soukupová", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Kostel_sv._Ducha_(Krupka).JPG"}, "p13": {"t": "Graupen-Heiliggeistkirche-4", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Graupen-Heiliggeistkirche-4.jpg"}, "p14": {"t": "Ruina kostela sv.Prokopa", "a": "Barocco7", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Ruina_kostela_sv.Prokopa.jpg"}, "p16": {"t": "Chairlift Bohosudov Komari vizka 2024 image 03 (cropped)", "a": "Gestumblindi", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Chairlift_Bohosudov_Komari_vizka_2024_image_03_(cropped).jpg"}, "p17": {"t": "Lanová dráha Bohosudov–Komáří vížka, obr01", "a": "RomanM82", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lanov%C3%A1_dr%C3%A1ha_Bohosudov%E2%80%93Kom%C3%A1%C5%99%C3%AD_v%C3%AD%C5%BEka,_obr01.jpg"}, "p18": {"t": "Lanovka na Komáří Vížku", "a": "Wakowlk", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Lanovka_na_Kom%C3%A1%C5%99%C3%AD_V%C3%AD%C5%BEku.JPG"}, "p19": {"t": "Graupen-Alter-Martin-1", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Graupen-Alter-Martin-1.jpg"}, "p20": {"t": "Štola Starý Martin 01", "a": "Hadonos", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:%C5%A0tola_Star%C3%BD_Martin_01.JPG"}, "p21": {"t": "Komáří vížka, 2020 (02)", "a": "Draceane", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kom%C3%A1%C5%99%C3%AD_v%C3%AD%C5%BEka,_2020_(02).jpg"}, "p22": {"t": "20090704285DR Horni Krupka (Tschechien) Mückentürmchen", "a": "Jörg Blobelt", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:20090704285DR_Horni_Krupka_(Tschechien)_M%C3%BCckent%C3%BCrmchen.jpg"}, "p23": {"t": "20001118100NR CZE Horni Krupka (Graupen) St-Wolfgang-Kapelle", "a": "Jörg Blobelt", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:20001118100NR_CZE_Horni_Krupka_(Graupen)_St-Wolfgang-Kapelle.jpg"}, "p24": {"t": "Mariaschein-Wallfahrtskirche-5", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mariaschein-Wallfahrtskirche-5.jpg"}, "p25": {"t": "Mariaschein-Wallfahrtskirche-6", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mariaschein-Wallfahrtskirche-6.jpg"}, "p26": {"t": "Mariaschein-Blick", "a": "SchiDD", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mariaschein-Blick.jpg"}};
 const has=k=>!!PH[k];
+const go=id=>document.getElementById(id).scrollIntoView();
 const credit=k=>{const p=PH[k];return `${esc(p.a)}, ${esc(p.l)}`};
 
 /* ---------- data ---------- */
@@ -570,7 +649,19 @@ const QUIZ=[
  ['Co je pinka?',['Hornická lampa','Propadlina nad starými doly','Důlní vozík','Pracovní směna'],1,'Pinka vzniká zřícením stropu nad vytěženými prostorami. Velká pinka je pod vrcholem Komáří hůrky.'],
  ['Který krupský revír byl historicky nejvýznamnější?',['Steinknochen','Knötel','Preisselberg','Kutná Hora'],0,'Ve Steinknochenu pracovalo přes 150 cínových dolů.'],
  ['Kdy v Krupce skončila těžba cínu?',['1620','1864','1922','1990'],2,'Roku 1922; fluorit se ve Vrchoslavi těžil ještě v letech 1952–1969.'],
- ['Jak vysoká je Komáří hůrka?',['602 m','809 m','1 024 m','1 244 m'],1,'809 metrů nad mořem, s výhledem až do Českého středohoří.']];
+ ['Jak vysoká je Komáří hůrka?',['602 m','809 m','1 024 m','1 244 m'],1,'809 metrů nad mořem, s výhledem až do Českého středohoří.'],
+ ['Ve kterém roce se o Krupce poprvé hovoří jako o městě?',['1230','1330','1430','1530'],1,'Roku 1330 daroval Jan Lucemburský hrad Krupka Těmovi z Koldic.'],
+ ['Jak horníci říkají pracovní směně?',['Hunt','Šichta','Halda','Trejv'],1,'Šichta. Hunt je důlní vozík, halda násyp hlušiny a trejv koňmi poháněný vrátek.'],
+ ['K čemu sloužila dědičná štola?',['Bydleli v ní horníci','Odvodňovala důl','Skladoval se v ní cín','Byla únikovou cestou z hradu'],1,'Nejníže položená štola odváděla vodu z celého dolu.'],
+ ['Komu je zasvěcena kaple na hřebeni u Komáří vížky?',['Sv. Barboře','Sv. Prokopovi','Sv. Wolfgangovi','Sv. Anně'],2,'Sv. Wolfgang je jedním z patronů horníků.'],
+ ['Od kterého roku jezdí sedačková lanovka?',['1932','1952','1972','1992'],1,'Provoz začal roku 1952.'],
+ ['Co stojí vedle kostela Nanebevzetí Panny Marie?',['Dřevěná zvonice','Kamenný most','Větrný mlýn','Vodárenská věž'],0,'Dřevěná zvonice pochází z první poloviny 15. století.'],
+ ['Který nerost je hlavní rudou cínu?',['Fluorit','Wolframit','Kasiterit','Molybdenit'],2,'Kasiterit neboli cínovec.'],
+ ['Kdy mají horníci Barborku?',['1. května','15. září','31. října','4. prosince'],3,'4. prosince je svátek sv. Barbory, patronky horníků.'],
+ ['Co se v letech 1952–1969 těžilo ve Vrchoslavi?',['Fluorit','Zlato','Sůl','Mramor'],0,'Vytěžilo se přes 320 tisíc tun suroviny.'],
+ ['Jak se jmenuje pochod, který se koná od roku 1970?',['Cínová stezka','Krupská smyčka','Hornická míle','Komáří okruh'],1,'Krupská smyčka je vzpomínkou na oběti transportu smrti.'],
+ ['Jaký německý název se vžil pro poutní místo v Bohosudově?',['Graupen','Mückenberg','Maria-Schein','Altenberg'],2,'Název Maria-Schein se vžil kolem roku 1665.'],
+ ['Kdo dal razit štolu Martin?',['Schiller a Lewald','Bratři Broggiové','Rod Koldiců','Ferdinand Arlt'],0,'Podnikatelé Schiller a Lewald ji dali razit roku 1864.']];
 const PIC={
  castle:'<path d="M60 130V82h14v-8h10v8h12v-8h10v8h14v56Z" fill="#c3ccce"/><rect x="88" y="40" width="30" height="90" fill="#c3ccce"/><rect x="104" y="40" width="14" height="90" fill="#0002"/><path d="M88 40v-8h6v8h6v-8h6v8h6v-8h6v8" fill="#c3ccce"/>',
  church:'<rect x="70" y="80" width="80" height="50" fill="#efe6d2"/><path d="M64 80 110 52 156 80Z" fill="#9c4a32"/><rect x="40" y="58" width="22" height="72" fill="#6e4d33"/><path d="M36 58 51 28 66 58Z" fill="#3d5a50"/>',
@@ -618,10 +709,17 @@ const setEra=id=>{eraOn=id||null;drawLegend();drawTL()};
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b&&(b.closest('#eras')||b.closest('#elegend')))setEra(b.dataset.e===eraOn?'':b.dataset.e)});
 setEra('');
 
+const WALKS=[{"id":"mesto","n":"Staré horní město","d":"Od kostela sv. Anny Husitskou ulicí ke kostelům, na hrad a k muzeu.","st":["anna","husitska","duch","npm","hrad","muzeum"],"len":1026,"up":30,"dn":10,"el":[323,324,325,327,328,329,328,327,326,325,324,325,327,330,332,335,337,340,342,345,346,347,347,347,347,348,348,348,348,348,348,348,348,348,347,347,347,348,348,348],"line":[3227,5066,3159,5062,3149,5060,3126,5061,3060,5052,3069,5064,3032,5081,2988,5083,2978,5081,2977,5053,2972,5038,2972,5037,2947,4993,2963,5001,2947,4993,2909,4937,2888,4895,2868,4855,2837,4866,2803,4872,2798,4873,2803,4886,2802,4885,2806,4904,2805,4901,2812,4922,2832,4950,2840,4957,2846,4955,2850,4964,2846,4955,2840,4957,2832,4950,2812,4922,2805,4901,2806,4904,2802,4885,2803,4886,2798,4873,2803,4872,2837,4866,2868,4855,2858,4833,2843,4813,2837,4793]},{"id":"hornici","n":"Po stopách horníků dolů","d":"Lanovkou nahoru a pěšky dolů kolem Velké pinky, kaple sv. Wolfganga a štoly Starý Martin až do starého města.","st":["vizka","velkapinka","wolfgang","martin","steinknochen","muzeum","hrad","npm","husitska"],"len":4984,"up":10,"dn":470,"el":[797,790,781,772,770,771,771,772,775,772,763,751,730,702,671,642,621,603,589,569,550,544,531,516,501,492,482,472,465,454,432,408,381,361,349,348,348,347,343,333],"line":[2931,2588,2918,2584,2917,2567,2900,2561,2891,2561,2849,2560,2824,2516,2806,2511,2758,2554,2742,2559,2693,2580,2659,2603,2641,2620,2624,2635,2602,2639,2460,2648,2375,2648,2253,2614,2155,2627,2040,2622,2014,2629,2001,2640,1986,2702,1967,2716,1942,2717,1942,2735,1880,2880,1886,2900,1896,2915,1916,2947,1914,2971,1860,3019,1851,3034,1867,3147,1859,3169,1854,3188,1829,3214,1812,3244,1773,3269,1756,3309,1751,3314,1691,3367,1681,3397,1699,3434,1717,3502,1764,3555,1867,3585,1951,3581,1973,3595,2002,3623,2055,3656,2065,3658,2097,3664,2140,3676,2147,3688,2162,3696,2174,3698,2189,3694,2201,3682,2219,3651,2228,3645,2241,3645,2244,3645,2241,3645,2258,3650,2343,3701,2357,3714,2367,3725,2371,3735,2382,3761,2398,3800,2409,3843,2415,3881,2414,3970,2460,4015,2551,4107,2611,4165,2593,4183,2579,4196,2675,4283,2747,4325,2729,4359,2734,4377,2720,4408,2693,4429,2645,4445,2613,4479,2612,4533,2621,4558,2706,4655,2737,4676,2768,4681,2782,4714,2799,4724,2802,4709,2813,4700,2832,4699,2847,4780,2837,4793,2843,4813,2858,4833,2868,4855,2837,4866,2803,4872,2798,4873,2803,4886,2802,4885,2806,4904,2805,4901,2812,4922,2832,4950,2840,4957,2846,4955,2850,4964,2846,4955,2840,4957,2832,4950,2812,4922,2805,4901,2806,4904,2802,4885,2803,4886,2798,4873,2803,4872,2837,4866,2868,4855,2888,4895,2909,4937,2947,4993,2972,5037,2972,5038]},{"id":"poutni","n":"Od Prokopky ke Kalvárii","d":"Od památníku obětí transportu smrti k bazilice, na Kalvárii nad Bohosudovem a k lanovce.","st":["prokop","bazilika","kalvarie","lanovka"],"len":2667,"up":110,"dn":20,"el":[230,229,226,224,223,223,224,226,230,233,236,238,240,241,242,242,242,242,244,248,253,256,257,258,258,259,261,265,272,279,288,296,304,312,314,307,302,304,311,316],"line":[3301,6579,3286,6561,3296,6536,3304,6528,3355,6513,3399,6448,3406,6451,3414,6431,3417,6426,3494,6311,3551,6215,3567,6186,3587,6145,3608,6102,3643,6054,3705,5979,3767,5912,3786,5892,3835,5849,3881,5807,3888,5799,3914,5763,3918,5749,3930,5708,3937,5664,3955,5524,3955,5520,3956,5507,3960,5387,3956,5368,3964,5362,3968,5364,3975,5362,3986,5362,3986,5368,4020,5370,3986,5368,3986,5362,3975,5362,3968,5364,3964,5362,3957,5347,3978,5316,3990,5312,3988,5301,3974,5304,3944,5301,3925,5290,3914,5277,3905,5252,3930,5246,3922,5212,3926,5166,3924,5136,3920,5119,3912,5086,3903,5059,3894,5050,3891,5047,3851,5020,3848,5000,3855,4968,3903,4972,3916,4957,3913,4944,3908,4917,3931,4898,4045,4853,4061,4850,4124,4810,4136,4808,4142,4797,4135,4773,4125,4743,4120,4727,4108,4697,4100,4686,4077,4656,4072,4645]},{"id":"kysperk","n":"Na Kyšperk","d":"Od baziliky kolem lanovky ke zřícenině v lesích nad Unčínem. Délka platí pro cestu tam.","st":["bazilika","lanovka","kysperk"],"len":3582,"up":210,"dn":20,"el":[258,258,260,266,277,290,298,296,297,306,316,314,309,307,311,317,320,321,321,319,318,321,323,324,324,325,332,344,357,368,380,392,404,415,423,434,444,449,451,452],"line":[4020,5370,3986,5368,3986,5362,3975,5362,3968,5364,3964,5362,3957,5347,3978,5316,3990,5312,3988,5301,4001,5298,4002,5293,4006,5292,4005,5269,4007,5261,4020,5251,4021,5232,4019,5206,4008,5129,3981,5019,3965,4971,4020,4952,4126,4879,4125,4871,4136,4808,4142,4797,4135,4773,4125,4743,4120,4727,4108,4697,4100,4686,4077,4656,4072,4645,4077,4656,4100,4686,4108,4697,4199,4683,4225,4687,4265,4690,4301,4683,4318,4671,4326,4661,4389,4598,4409,4595,4414,4589,4424,4574,4495,4543,4560,4525,4669,4539,4821,4516,4902,4488,4939,4454,4940,4437,4958,4421,4983,4395,5030,4355,5121,4351,5148,4333,5178,4349,5216,4350,5274,4338,5341,4291,5345,4288,5353,4282,5373,4244,5357,4197,5342,4175,5219,4061,5183,4013,5144,3947,5130,3892,5091,3791,5044,3717,4962,3649,4994,3629,5017,3627,5040,3636,5110,3673,5141,3698,5205,3776,5214,3780,5224,3773,5270,3819,5272,3824]}];
+
 /* ---------- real map ---------- */
 let M=null,pcOn=null,sel=store.get('kr-sel2','bazilika'),favs=store.get('kr-fav',[]);
 if(!PL.some(p=>p.id===sel))sel='bazilika';
 const pcol=p=>PCAT[p.c].c;
+let walk=null,me=null,watch=null,deep=false,stamps=store.get('kr-stamps',{});const asked=new Set;
+const shown=()=>walk?walk.st.map(id=>PL.find(p=>p.id===id)):PL.filter(p=>!pcOn||p.c===pcOn);
+const pnum=p=>walk?walk.st.indexOf(p.id)+1:PL.indexOf(p)+1;
+const distTo=p=>me?Math.hypot((p.lon-me.lo)*70523,(p.lat-me.la)*110950):null;
+const km=d=>d>=950?(d/1000).toFixed(1).replace('.',',')+' km':Math.max(10,Math.round(d/10)*10)+' m';
 const mf=$('#mapfig'),base=$('#base'),ov=$('#ov');
 const V={x:0,y:0,s:1};
 const LBL=[['Krupka',50.68470,13.85775,1],['Bohosudov',50.68211,13.87090,1],['Horní Krupka',50.70290,13.85694,1],['Fojtovice',50.71621,13.85508,1],['Vrchoslav',50.68204,13.84852,1],['Nové Modlany',50.67163,13.87429,1],['Unčín',50.6895,13.8925,1],['Habartice (zaniklé)',50.72228,13.88023,0],['Proboštov',50.66773,13.83601,0],['Trnovany',50.66024,13.84337,0],['Přítkov',50.68035,13.83010,0],['Srbice',50.66065,13.86929,0],['NĚMECKO',50.7262,13.8300,2]];
@@ -642,8 +740,8 @@ const render=()=>{if(!M)return;const W=mf.clientWidth,H=mf.clientHeight;const vw
  const z=V.s;const zb=Math.round(Math.log2(z)*4);
  if(zb!==lastZ){lastZ=zb;const t=Math.max(0,Math.min(1,(Math.log2(z)+3)/3.2));for(const p of M.rw){const w=+p.dataset.wl+(+p.dataset.w- +p.dataset.wl)*t;p.setAttribute('stroke-width',w.toFixed(2))}if(M.bld)M.bld.style.opacity=z<.35?.55:1}
  const sx=(x)=>(x-V.x)*V.s+W/2,sy=(y)=>(y-V.y)*V.s+H/2;
- let o='';const boxes=[];const fits=(x,y,w,h)=>{for(const b of boxes)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;boxes.push([x,y,w,h]);return true};
- const vis=PL.filter(p=>!pcOn||p.c===pcOn);
+ let o='';if(walk){let d='';const l=walk.line;for(let i=0;i<l.length;i+=2)d+=(i?'L':'M')+sx(l[i]).toFixed(1)+' '+sy(l[i+1]).toFixed(1);o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><path d="${d}" fill="none" stroke="#a8432f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`}const boxes=[];const fits=(x,y,w,h)=>{for(const b of boxes)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;boxes.push([x,y,w,h]);return true};
+ const vis=shown();
  const pins=vis.map(p=>{const [x,y]=toXY(p.lat,p.lon);return {p,x:sx(x),y:sy(y)}});
  pins.forEach(q=>boxes.push([q.x-14,q.y-14,28,28]));
  const sp=pins.find(q=>q.p.id===sel);
@@ -656,7 +754,8 @@ const render=()=>{if(!M)return;const W=mf.clientWidth,H=mf.clientHeight;const vw
  for(const [nm,la,lo,lv] of LBL){if(lv===0&&z<.5)continue;const [x,y]=toXY(la,lo);const X=sx(x),Y=sy(y);if(X<-50||X>W+50||Y<0||Y>H)continue;const fs=lv===1?(z>1?15:13.5):12.5;const w=nm.length*fs*.6;if(!fits(X-w/2,Y-fs,w,fs*1.3))continue;o+=`<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${lv===1?700:500}" ${lv===2?'letter-spacing="2" style="fill:var(--mut)"':''} font-style="${lv===0?'italic':'normal'}">${esc(nm)}</text>`}
  if(z>.45)for(const [nm,la,lo] of PEAK){const [x,y]=toXY(la,lo);const X=sx(x),Y=sy(y);if(X<0||X>W||Y<0||Y>H)continue;const w=nm.length*6.5+12;if(!fits(X-6,Y-8,w,16))continue;o+=`<path d="M${X-5} ${Y+4}L${X} ${Y-5}L${X+5} ${Y+4}Z" fill="#6b5a45"/><text x="${X+8}" y="${Y+4}" font-size="11.5" style="fill:#6b5a45">${esc(nm)}</text>`}
  const r=W<520?12:14;
- for(const q of pins){const on=q.p.id===sel,i=PL.indexOf(q.p)+1;o+=`<g class="pin" tabindex="0" role="button" aria-label="${esc(q.p.n)}" data-p="${q.p.id}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})">${on?`<circle r="${r+9}" fill="${pcol(q.p)}" opacity=".3"/>`:''}<circle r="${r}" fill="${pcol(q.p)}" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff;stroke:none">${i}</text></g>`}
+ if(me){const [mx,my]=toXY(me.la,me.lo);o+=`<circle cx="${sx(mx).toFixed(1)}" cy="${sy(my).toFixed(1)}" r="${Math.max(12,me.acc*V.s).toFixed(1)}" fill="#1f6fd1" opacity=".16"/><circle cx="${sx(mx).toFixed(1)}" cy="${sy(my).toFixed(1)}" r="8" fill="#1f6fd1" stroke="#fff" stroke-width="3"/>`}
+ for(const q of pins){const on=q.p.id===sel,i=pnum(q.p);o+=`<g class="pin" tabindex="0" role="button" aria-label="${esc(q.p.n)}" data-p="${q.p.id}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})">${on?`<circle r="${r+9}" fill="${pcol(q.p)}" opacity=".3"/>`:''}<circle r="${r}" fill="${pcol(q.p)}" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff;stroke:none">${i}</text></g>`}
  if(sp)o+=`<text x="${slx.toFixed(1)}" y="${sly.toFixed(1)}" text-anchor="middle" font-size="14.5" font-weight="700">${esc(sp.p.n)}</text>`;
  ov.innerHTML=o;
  const mPer=100/z,steps=[20,50,100,200,500,1000,2000];let m=steps.find(v=>v*z>=70)||2000;$('#mscale').innerHTML=`${m>=1000?m/1000+' km':m+' m'}<i style="width:${(m*z).toFixed(0)}px"></i>`};
@@ -667,7 +766,7 @@ const fitAll=()=>fitTo(50.668,13.843,50.712,13.893);
 const zoomAt=(f,px,py)=>{const W=mf.clientWidth,H=mf.clientHeight;const wx=V.x+(px-W/2)/V.s,wy=V.y+(py-H/2)/V.s;V.s*=f;clampV();V.x=wx-(px-W/2)/V.s;V.y=wy-(py-H/2)/V.s;clampV();req()};
 const flyTo=(p)=>{if(!M)return;const [x,y]=toXY(p.lat,p.lon);const W=mf.clientWidth,H=mf.clientHeight;const vw=W/V.s,vh=H/V.s;if(Math.abs(x-V.x)>vw*.38||Math.abs(y-V.y)>vh*.38){V.x=x;V.y=y;if(V.s<.6)V.s=.9;clampV()}req()};
 const ptrs=new Map();let pinch=null,moved=0;
-mf.addEventListener('pointerdown',e=>{if(e.target.closest('.mctl,.mattr'))return;mf.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}mf.classList.add('drag')});
+mf.addEventListener('pointerdown',e=>{$('#mhint').hidden=true;if(e.target.closest('.mctl,.mattr'))return;mf.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}mf.classList.add('drag')});
 mf.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const pr=ptrs.get(e.pointerId);const dx=e.clientX-pr.x,dy=e.clientY-pr.y;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=mf.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved+=10;return}
  moved+=Math.abs(dx)+Math.abs(dy);V.x-=dx/V.s;V.y-=dy/V.s;clampV();req()});
@@ -682,22 +781,57 @@ const mapRO=new ResizeObserver(()=>req());mapRO.observe(mf);
 fetch('map.json').then(r=>{if(!r.ok)throw new Error(r.status);const total=+r.headers.get('content-length')||0;const rd=r.body.getReader();let got=0,chunks=[];
  const pump=()=>rd.read().then(({done,value})=>{if(done)return;chunks.push(value);got+=value.length;$('#mload').textContent=`Načítám mapu… ${(got/1048576).toFixed(1)} MB`;return pump()});
  return pump().then(()=>{const b=new Uint8Array(got);let o=0;for(const c of chunks){b.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(b))})})
- .then(j=>{M=j;buildBase();$('#mload').remove();fitAll()})
+ .then(j=>{M=j;buildBase();$('#mload').remove();if(walk)fitWalk();else if(deep)flyTo(PL.find(p=>p.id===sel));else fitAll()})
  .catch(()=>{$('#mload').textContent='Mapu se nepodařilo načíst. Místa najdete v seznamu níže.'});
 
 const mapsLinks=p=>`<a class="btn ghost" href="https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${p.lon},${p.lat}&zoom=17&marker=true">Mapy.cz</a><a class="btn ghost" href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}">OSM</a>`;
 const drawCats=()=>{$('#pcats').innerHTML=`<button class="chip ${pcOn?'':'on'}" data-pc="">Vše</button>`+Object.entries(PCAT).map(([k,v])=>`<button class="chip ${pcOn===k?'on':''}" data-pc="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join('')};
-const drawList=()=>{$('#plist').innerHTML=PL.map((p,i)=>{if(pcOn&&p.c!==pcOn)return '';const k=p.ph.find(has);return `<button class="pbtn ${p.id===sel?'on':''}" data-p="${p.id}"><span class="th" style="background:${pcol(p)}">${k?`<img src="img/t/${k}.jpg" alt="" loading="lazy">`:''}<b style="background:${pcol(p)}">${i+1}</b></span><span>${favs.includes(p.id)?'<span class="fav">★ </span>':''}${esc(p.n)}<small>${esc(p.s)}</small></span></button>`}).join('')};
+const drawList=()=>{const l=shown();if(me&&!walk)l.sort((a,b)=>distTo(a)-distTo(b));$('#plist').innerHTML=l.map(p=>{const i=pnum(p)-1;const k=p.ph.find(has);return `<button class="pbtn ${p.id===sel?'on':''}" data-p="${p.id}"><span class="th" style="background:${pcol(p)}">${k?`<img src="img/t/${k}.jpg" alt="" loading="lazy">`:''}<b style="background:${pcol(p)}">${i+1}</b></span><span>${favs.includes(p.id)?'<span class="fav">★ </span>':''}${esc(p.n)}<small>${me?'<b>'+km(distTo(p))+'</b> · ':''}${esc(p.s)}</small></span></button>`}).join('')};
 const drawDetail=()=>{const p=PL.find(x=>x.id===sel)||PL[0];const f=favs.includes(p.id);const ks=p.ph.filter(has);
  const pics=ks.length?ks.map(k=>`<figure data-lb="${k}" data-set="${ks.join(',')}"><img src="img/${k}.jpg" alt="${esc(p.n)}" loading="lazy"><figcaption>Foto: ${credit(k)}</figcaption></figure>`).join(''):`<figure style="cursor:default;background:linear-gradient(${pcol(p)},color-mix(in srgb,${pcol(p)} 55%,#0b1a14))"><svg viewBox="0 0 220 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${PIC[p.pic]||''}</svg></figure>`;
- $('#detail').innerHTML=`<div class="dcard"><div style="position:relative"><div class="dpics" id="dpics">${pics}</div>${ks.length>1?`<div class="dpn">${ks.map(()=>'<span></span>').join('')}</div>`:''}</div><div class="dbody"><div class="cat">${PL.indexOf(p)+1} · ${esc(PCAT[p.c].n)}${ks.length>1?` · ${ks.length} fotky, posuňte do strany`:''}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><div class="drow"><button class="btn" id="favb" aria-pressed="${f}">${f?'★ Chci navštívit':'☆ Chci navštívit'}</button><button class="btn ghost" id="nextp">Další →</button>${mapsLinks(p)}</div></div></div>`;
+ $('#detail').innerHTML=`<div class="dcard"><div style="position:relative"><div class="dpics" id="dpics">${pics}</div>${ks.length>1?`<div class="dpn">${ks.map(()=>'<span></span>').join('')}</div>`:''}</div><div class="dbody"><div class="cat">${pnum(p)} · ${esc(PCAT[p.c].n)}${me?' · '+km(distTo(p))+' od vás':''}${ks.length>1?` · ${ks.length} fotky, posuňte do strany`:''}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><div class="drow"><button class="btn" id="favb" aria-pressed="${f}">${f?'★ Chci navštívit':'☆ Chci navštívit'}</button><button class="btn ghost" id="stb" aria-pressed="${!!stamps[p.id]}">${stamps[p.id]?'✓ Navštíveno':'Tady už jsem byl(a)'}</button><button class="btn ghost" id="nextp">${walk?'Další zastávka →':'Další →'}</button><button class="btn ghost" id="shp">Sdílet</button>${p.id==='lanovka'?'<a class="btn ghost" href="simulace.html">Jízda ve 3D</a>':''}${mapsLinks(p)}</div></div></div>`;
  const dp=$('#dpics'),dots=document.querySelectorAll('.dpn span');const upd=()=>{const i=Math.round(dp.scrollLeft/dp.clientWidth);dots.forEach((d,j)=>d.style.background=j===i?'#fff':'#fff8')};dp.addEventListener('scroll',upd,{passive:true});upd();
  $('#favb').onclick=()=>{favs=f?favs.filter(x=>x!==p.id):[...favs,p.id];store.set('kr-fav',favs);drawPlaces();drawToday()};
- $('#nextp').onclick=()=>{const vis=PL.filter(x=>!pcOn||x.c===pcOn);selectPlace(vis[(vis.indexOf(p)+1)%vis.length].id,false)}};
-const drawPlaces=()=>{drawCats();drawList();drawDetail();req()};
+ $('#stb').onclick=()=>setStamp(p.id,!stamps[p.id]);$('#shp').onclick=()=>share(p.n+' · Krupka na dlani','misto-'+p.id);
+ $('#nextp').onclick=()=>{const vis=shown();selectPlace(vis[(vis.indexOf(p)+1)%vis.length].id,false)}};
+const drawPlaces=()=>{if(walk&&!walk.st.includes(sel))walk=null;drawBar();drawCats();drawList();drawDetail();req()};
 const selectPlace=(id,scroll)=>{sel=id;store.set('kr-sel2',id);drawPlaces();const p=PL.find(x=>x.id===id);flyTo(p);if(scroll!==false)mf.scrollIntoView({block:'center'})};
-document.addEventListener('click',ev=>{const p=ev.target.closest('.pbtn[data-p]');if(p)selectPlace(p.dataset.p,false);const c=ev.target.closest('[data-pc]');if(c){pcOn=c.dataset.pc||null;const vis=PL.filter(x=>!pcOn||x.c===pcOn);if(!vis.some(x=>x.id===sel))sel=vis[0].id;drawPlaces()}});
-drawPlaces();
+document.addEventListener('click',ev=>{const p=ev.target.closest('.pbtn[data-p]');if(p)selectPlace(p.dataset.p,false);const c=ev.target.closest('[data-pc]');if(c){walk=null;pcOn=c.dataset.pc||null;const vis=PL.filter(x=>!pcOn||x.c===pcOn);if(!vis.some(x=>x.id===sel))sel=vis[0].id;drawPlaces()}});
+/* ---------- walks, position, stamps, sharing ---------- */
+let tT=0;const toast=(m,btn,fn)=>{const e=$('#toast');e.innerHTML=`<span>${esc(m)}</span>${btn?`<button class="btn">${esc(btn)}</button>`:''}`;e.classList.add('show');if(btn)e.querySelector('button').onclick=()=>{e.classList.remove('show');fn()};clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),btn?15000:5000)};
+const share=async(text,hash)=>{const url=location.href.split('#')[0]+(hash?'#'+hash:'');if(navigator.share){try{await navigator.share({title:'Krupka na dlani',text,url})}catch(e){}return}try{await navigator.clipboard.writeText(text+' '+url);toast('Odkaz je zkopírovaný.')}catch(e){toast(url)}};
+const mins=w=>{const m=Math.round((w.len/4000*60+w.up/10)/5)*5||5;return m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:m+' min'};
+const prof=e=>{const a=Math.min(...e),b=Math.max(...e),y=v=>50-(v-a)/Math.max(60,b-a)*44,p=e.map((v,i)=>`${(i/(e.length-1)*300).toFixed(1)} ${y(v).toFixed(1)}`).join('L');return `<svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Výškový profil od ${e[0]} do ${e[e.length-1]} m n. m."><path d="M0 56L${p}L300 56Z" fill="var(--och)" opacity=".25"/><path d="M${p}" fill="none" stroke="var(--och)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`};
+const fitWalk=()=>{if(!M||!walk)return;const l=walk.line,X=l.filter((_,i)=>!(i%2)),Y=l.filter((_,i)=>i%2);const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);V.x=(x0+x1)/2;V.y=(y0+y1)/2;V.s=Math.min((mf.clientWidth-130)/(x1-x0),(mf.clientHeight-90)/(y1-y0));V.x+=22/V.s;clampV();req()};
+const drawBar=()=>{const b=$('#wbar');b.hidden=!walk;if(walk){b.innerHTML=`<span><b>${esc(walk.n)}</b> · ${km(walk.len)} · zastávka ${walk.st.indexOf(sel)+1} z ${walk.st.length}</span><button class="btn" id="wend">Ukončit trasu</button>`;$('#wend').onclick=()=>{walk=null;drawPlaces();fitAll()}}};
+const startWalk=(id,scroll=true)=>{const w=WALKS.find(w=>w.id===id);if(!w)return;walk=w;pcOn=null;sel=w.st[0];drawPlaces();fitWalk();if(scroll)$('#wbar').scrollIntoView()};
+$('#walks').innerHTML=WALKS.map(w=>`<article class="walk"><h3>${esc(w.n)}</h3><div class="nums"><span>${km(w.len)}</span><span>asi ${mins(w)}</span><span>↑ ${w.up} m</span><span>↓ ${w.dn} m</span></div><p>${esc(w.d)}</p>${prof(w.el)}<div class="drow"><button class="btn" data-w="${w.id}">Ukázat trasu</button><button class="btn ghost" data-ws="${w.id}">Sdílet</button></div></article>`).join('');
+$('#walks').addEventListener('click',e=>{const a=e.target.closest('[data-w]'),b=e.target.closest('[data-ws]');if(a)startWalk(a.dataset.w);if(b)share('Procházka: '+WALKS.find(w=>w.id===b.dataset.ws).n,'trasa-'+b.dataset.ws)});
+const RANK=[[0,'Zatím bez razítka'],[1,'Kutač'],[5,'Havíř'],[10,'Hutman'],[15,'Perkmistr'],[PL.length,'Pán krupských hor']];
+const cnt=()=>PL.filter(p=>stamps[p.id]).length,lvl=()=>RANK.filter(r=>cnt()>=r[0]).length-1;
+const drawPas=()=>{const n=cnt(),i=lvl(),nx=RANK[i+1];$('#pcount').textContent=`${n} z ${PL.length}`;$('#prank').textContent=RANK[i][1]+(nx?` · do hodnosti ${nx[1]} zbývá ${nx[0]-n}`:'');$('#pbar').style.width=n/PL.length*100+'%';
+ $('#stamps').innerHTML=PL.map((p,j)=>{const s=stamps[p.id];return `<button class="stamp ${s?'has':''} ${s&&s.g?'gps':''}" data-st="${p.id}" style="--pc:${pcol(p)};--sc:light-dark(${pcol(p)},color-mix(in srgb,${pcol(p)} 60%,#fff));--r:${(j*37)%21-10}deg"><i>${s?`<span>KRUPKA<br>${esc(s.t)}</span>`:j+1}</i>${esc(p.n)}</button>`}).join('')};
+const rad=id=>['steinknochen','knotel','preisselberg'].includes(id)?350:120;
+const setStamp=(id,on,gps)=>{const before=lvl();if(on){const d=new Date();stamps[id]={t:`${d.getDate()}. ${d.getMonth()+1}. ${String(d.getFullYear()).slice(2)}`,g:gps||(me&&distTo(PL.find(p=>p.id===id))<rad(id))?1:0}}else delete stamps[id];store.set('kr-stamps',stamps);drawPas();drawDetail();const after=lvl();if(on)toast(after>before?`Razítko je v pasu. Nová hodnost: ${RANK[after][1]}!`:'Razítko je v pasu.')};
+$('#stamps').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){walk=null;pcOn=null;selectPlace(b.dataset.st,true)}});
+$('#pshare').onclick=()=>share(`Mám ${cnt()} z ${PL.length} razítek v hornickém pasu Krupky.`,'pas');
+let lastDraw=0,first=false;
+const stopGps=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;me=null;$('#zgps').classList.remove('on');$('#zgps').setAttribute('aria-pressed','false');drawPlaces()};
+const startGps=()=>{if(!navigator.geolocation){toast('Tento prohlížeč neumí zjistit polohu.');return}first=true;$('#zgps').classList.add('on');$('#zgps').setAttribute('aria-pressed','true');toast('Zjišťuji polohu…');
+ watch=navigator.geolocation.watchPosition(p=>{me={la:p.coords.latitude,lo:p.coords.longitude,acc:p.coords.accuracy};const inside=M?me.lo>M.bbox[0]&&me.lo<M.bbox[2]&&me.la>M.bbox[1]&&me.la<M.bbox[3]:true;const nr=[...PL].sort((a,b)=>distTo(a)-distTo(b))[0];
+  if(first){first=false;if(!walk)sel=nr.id;drawPlaces();if(M&&inside){[V.x,V.y]=toXY(me.la,me.lo);V.s=Math.max(V.s,.5);clampV();req()}toast(inside?`Nejblíž máte: ${nr.n}, ${km(distTo(nr))}.`:`Jste mimo mapu. Nejbližší místo je ${nr.n}, ${km(distTo(nr))}.`)}
+  else if(Date.now()-lastDraw>5000){lastDraw=Date.now();drawList();req()}else req();
+  if(me.acc<100&&distTo(nr)<rad(nr.id)&&!asked.has(nr.id)&&!(stamps[nr.id]&&stamps[nr.id].g)){asked.add(nr.id);toast(`Jste na místě: ${nr.n}`,'Orazítkovat',()=>{setStamp(nr.id,true,true)})}},
+  e=>{if(e.code!==1&&me)return;stopGps();toast(e.code===1?'Poloha je zakázaná. Povolte ji v nastavení prohlížeče.':'Polohu se nepodařilo zjistit. Zkuste to venku znovu.')},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})};
+$('#zgps').onclick=()=>watch===null?startGps():stopGps();
+$('#hnear').onclick=()=>{mf.scrollIntoView({block:'center'});if(watch===null)startGps()};
+$('#vplay').onclick=()=>{$('#vid').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/GQkDfsl-sFo?autoplay=1&rel=0" title="Krupka – Komáří vížka, celá jízda nahoru" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'};
+$('#sharea').onclick=()=>share('Krupka na dlani: mapa, procházky, historie a jízda lanovkou ve 3D.');
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').hidden=false});$('#inst').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null;$('#inst').hidden=true}};
+if(/iPhone|iPad/.test(navigator.userAgent))$('#insttx').textContent+=' V Safari klepněte na Sdílet a pak na Přidat na plochu.';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const route=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}let m;if((m=h.match(/^misto-(\w+)$/))&&PL.some(p=>p.id===m[1])){deep=true;walk=null;pcOn=null;selectPlace(m[1],true)}else if(m=h.match(/^trasa-(\w+)$/))startWalk(m[1])};
+drawPlaces();drawPas();addEventListener('hashchange',route);setTimeout(route,60);
 
 /* ---------- parts, people, facts ---------- */
 $('#parts').innerHTML=PARTS.map(([n,d])=>`<div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
@@ -718,7 +852,7 @@ drawCal();
 const drawToday=()=>{const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  $('#todayTitle').textContent=`Dnes v Krupce, ${now.getDate()}. ${MONG[now.getMonth()]} ${now.getFullYear()}`;
  const nx=CAL.filter(e=>e.d).map(e=>{let d=new Date(now.getFullYear(),e.m-1,e.d);if(d<t0)d=new Date(now.getFullYear()+1,e.m-1,e.d);return {e,n:Math.round((d-t0)/864e5)}}).sort((a,b)=>a.n-b.n)[0];
- if(nx){$('#tdays').textContent=nx.n===0?'Dnes':nx.n===1?'Zítra':`za ${nx.n} dní`;$('#tnext').textContent=nx.e.t;$('#tnextd').textContent=`${nx.e.d}. ${MONG[nx.e.m-1]} · ${nx.e.x}`}
+ if(nx){$('#tdays').textContent=nx.n===0?'Dnes':nx.n===1?'Zítra':`za ${nx.n} ${nx.n<5?'dny':'dní'}`;$('#tnext').textContent=nx.e.t;$('#tnextd').textContent=`${nx.e.d}. ${MONG[nx.e.m-1]} · ${nx.e.x}`}
  const mh=CAL.filter(e=>e.m===tm);const hist=EV.filter(e=>e.y>0&&e.d.includes(MONG[now.getMonth()]));
  $('#tmonk').textContent=`${MON[now.getMonth()][0].toUpperCase()+MON[now.getMonth()].slice(1)} v Krupce`;
  if(hist[0]){$('#thist').textContent=hist[0].y+': '+hist[0].t;$('#thistd').textContent=hist[0].d}
@@ -729,16 +863,16 @@ const drawToday=()=>{const t0=new Date(now.getFullYear(),now.getMonth(),now.getD
 drawToday();
 
 /* ---------- quiz ---------- */
-let qi=0,qs=0,qa=false;
-const qBest=()=>{const b=store.get('kr-best',null);$('#qbest').textContent=b!==null?`Váš nejlepší výsledek: ${b} z ${QUIZ.length}`:'Zatím jste kvíz nehráli.'};
-const drawQ=()=>{$('#qscore').textContent=`${qs}/${QUIZ.length}`;$('#qbar').style.width=(qi/QUIZ.length*100)+'%';
- if(qi>=QUIZ.length){const b=store.get('kr-best',0);if(qs>b)store.set('kr-best',qs);qBest();
-  $('#qbox').innerHTML=`<div class="qn">Hotovo</div><h3>${qs===QUIZ.length?'Bezchybně! Jste pravý krupský patriot.':qs>=8?'Výborně, Krupku znáte dobře.':'Dobrý začátek. Projděte si historii a mapu a zkuste to znovu.'}</h3><button class="btn" id="qre">Hrát znovu</button>`;$('#qre').onclick=()=>{qi=0;qs=0;drawQ()};return}
- const [q,o]=QUIZ[qi];qa=false;
- $('#qbox').innerHTML=`<div class="qn">Otázka ${qi+1} z ${QUIZ.length}</div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-o="${i}">${esc(t)}</button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div>`};
-$('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!qa){qa=true;const [,,ok,ex]=QUIZ[qi];const i=+b.dataset.o;
+let qi=0,qs=0,qa=false;const QN=12,mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};let QZ=[];const newQ=()=>{QZ=mix(QUIZ).slice(0,QN).map(([q,o,ok,ex])=>{const m=mix(o.map((_,i)=>i));return [q,m.map(i=>o[i]),m.indexOf(ok),ex]})};newQ();
+const qBest=()=>{const b=store.get('kr-best',null);$('#qbest').textContent=b!==null?`Váš nejlepší výsledek: ${b} z ${QZ.length}`:'Zatím jste kvíz nehráli.'};
+const drawQ=()=>{$('#qscore').textContent=`${qs}/${QZ.length}`;$('#qbar').style.width=(qi/QZ.length*100)+'%';
+ if(qi>=QZ.length){const b=store.get('kr-best',0);if(qs>b)store.set('kr-best',qs);qBest();
+  $('#qbox').innerHTML=`<div class="qn">Hotovo</div><h3>${qs===QZ.length?'Bezchybně! Jste pravý krupský patriot.':qs>=8?'Výborně, Krupku znáte dobře.':'Dobrý začátek. Projděte si historii a mapu a zkuste to znovu.'}</h3><div class="drow"><button class="btn" id="qre">Hrát s novými otázkami</button><button class="btn ghost" id="qsh">Vyzvat známé</button></div>`;$('#qre').onclick=()=>{qi=0;qs=0;newQ();drawQ()};$('#qsh').onclick=()=>share(`V kvízu o Krupce mám ${qs} z ${QZ.length}. Kolik dáte vy?`,'kviz');return}
+ const [q,o]=QZ[qi];qa=false;
+ $('#qbox').innerHTML=`<div class="qn">Otázka ${qi+1} z ${QZ.length}</div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-o="${i}">${esc(t)}</button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div>`};
+$('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!qa){qa=true;const [,,ok,ex]=QZ[qi];const i=+b.dataset.o;
  document.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.o===ok)x.classList.add('ok')});if(i!==ok)b.classList.add('bad');else qs++;
- $('#qscore').textContent=`${qs}/${QUIZ.length}`;$('#qfb').innerHTML=`${i===ok?'Správně. ':'Bohužel. '}${esc(ex)} <button class="btn" id="qnx" style="margin-left:8px">${qi+1<QUIZ.length?'Další otázka':'Výsledek'}</button>`;$('#qnx').onclick=()=>{qi++;drawQ()};$('#qnx').focus()}});
+ $('#qscore').textContent=`${qs}/${QZ.length}`;$('#qfb').innerHTML=`${i===ok?'Správně. ':'Bohužel. '}${esc(ex)} <button class="btn" id="qnx" style="margin-left:8px">${qi+1<QZ.length?'Další otázka':'Výsledek'}</button>`;$('#qnx').onclick=()=>{qi++;drawQ()};$('#qnx').focus()}});
 qBest();drawQ();
 
 /* ---------- credits ---------- */
@@ -746,9 +880,10 @@ $('#credits').innerHTML=Object.entries(PH).map(([k,p])=>`<li><a href="${esc(p.u)
 
 /* ---------- search ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const go=id=>document.getElementById(id).scrollIntoView();
+
 const IDX=[...EV.map(e=>({t:(e.y>0?e.y+' · ':'')+e.t,s:'Historie',x:e.d,go:()=>{setEra('');go('historie');setTimeout(()=>{const n=document.getElementById('ev-'+e.y);n&&n.scrollIntoView({block:'center'})},50)}})),
  ...PL.map(p=>({t:p.n,s:'Místo · '+PCAT[p.c].n,x:p.d+' '+p.s,go:()=>{pcOn=null;selectPlace(p.id,true)}})),
+ ...WALKS.map(w=>({t:w.n,s:'Procházka · '+km(w.len),x:w.d+' trasa procházka výlet',go:()=>startWalk(w.id)})),{t:'Jízda lanovkou a paragliding ve 3D',s:'Simulace',x:'lanovka paraglide létání simulace video',go:()=>go('lanovka')},
  ...PEOPLE.map(p=>({t:p[0],s:'Osobnost · '+p[1],x:p[2],go:()=>go('osobnosti')})),
  ...CAL.map(e=>({t:e.t,s:'Kalendář · '+(e.d?e.d+'. '+MONG[e.m-1]:MON[e.m-1]),x:e.x,go:()=>go('kalendar')})),
  ...PARTS.map(p=>({t:p[0],s:'Část města',x:p[1],go:()=>go('casti')})),

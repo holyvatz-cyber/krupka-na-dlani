@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paragliding nad Krupkou</title>
+<meta name="description" content="Hra: vzlétněte ze skutečného startoviště nad Krupkou, najděte stoupák a přistaňte v Bohosudově. Sedm misí, medaile a rekordy.">
+<meta property="og:type" content="website"><meta property="og:title" content="Paragliding nad Krupkou"><meta property="og:description" content="Vzlétněte ze skutečného startoviště, najděte stoupák a přistaňte v Bohosudově."><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/paragliding.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173f30">
+<link rel="icon" href="img/ikona-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sim/sim.css">
+</head>
+<body>
+<canvas id="c" aria-label="3D hra. Šipkami zatáčíte, mezerníkem brzdíte."></canvas>
+<div class="top"><a class="b" href="./#paragliding">← Zpět</a><div class="seg"><button id="snd" aria-pressed="true">Zvuk</button><button id="set" aria-expanded="false" aria-controls="panel">Počasí a grafika</button></div></div>
+<div class="panel" id="panel" hidden></div>
+<div class="hud" id="hud" hidden><b id="h1"></b><span id="h2"></span><span id="h3"></span><span id="h4"></span></div>
+<div class="var" id="var" hidden aria-hidden="true"><i></i><u></u></div>
+<canvas class="mm" id="mm" width="300" height="300" hidden aria-label="Mapka okolí"></canvas>
+<div class="aim" id="aim" hidden aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 34 34 20 26 6 34Z" fill="#e8b23e" stroke="#2a1e00" stroke-width="1.5"/></svg><span></span></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="pad" id="pad" hidden><button class="st l" id="lft" aria-label="Zatočit vlevo">◀</button><div class="mid"><button class="go big" id="run">Rozběhnout se</button><div class="row" id="fl"><button id="brk">Brzda</button><button id="spd">Zrychlit</button></div><div class="row"><button id="cam">Pohled z očí</button><button id="menu1">Mise</button></div></div><button class="st r" id="rgt" aria-label="Zatočit vpravo">▶</button></div>
+<div id="start"><div class="box wide"><h1>Paragliding nad Krupkou</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
+ <div id="pick" hidden><div class="mis" id="mis"></div>
+ <details><summary>Jak se létá</summary><p>Zatáčejte tlačítky ◀ ▶ nebo šipkami. Brzda (mezerník nebo šipka dolů) zpomalí a těsně nad zemí změkčí dosednutí. Zrychlit (šipka nahoru) se hodí proti větru. Vítr fouká od jihovýchodu do svahu, takže nad hřebenem nadnáší. Stoupáky bývají pod kupovitými mraky, krouží v nich ptáci a variometr v nich rychle pípá.</p></details>
+ <small>Startoviště a přistávací louka jsou na skutečných místech. Je to hra, ne výcvik: ke skutečnému létání patří kurz a pilotní průkaz.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
+<div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Letět znovu</button><button id="next">Další mise</button><button id="menu2">Mise</button><button id="shr">Pochlubit se</button></div></div></div>
+<script type="module">
+import {createWorld,clamp,store} from './sim/krajina.js';
+import {createFlight,MISSIONS,MD} from './sim/let.js';
+import {createLift} from './sim/lanovka.js';
+import {ui,fail} from './sim/ui.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+try{
+const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),progress:p=>{$('#lb').style.width=p*100+'%'}});await new Promise(r=>setTimeout(r,20));
+const F=createFlight(w),L=createLift(w),u=ui(w,$),{f,key}=F,cam=w.camera;w.fov=a=>a<1?70:62;w.resize();
+let time=0,capT=0,idle=.6,shown=false,cur=MISSIONS[0],tip=0;const nf=n=>Math.round(n).toLocaleString('cs-CZ'),de=(n,k=1)=>n.toFixed(k).replace('.',','),val=(m,v)=>m.u==='s'?`${Math.floor(v/60)}:${String(Math.round(v%60)).padStart(2,'0')} min`:(v%1?de(v):v)+' m';
+const say=(t,ms=6000)=>{$('#cap').textContent=t;$('#cap').classList.add('show');capT=performance.now()+ms};
+const list=()=>{const s=store.get('kr-pg',{});$('#mis').innerHTML=MISSIONS.map(m=>{const r=s[m.id];return `<button data-m="${m.id}"><i class="md m${r?r.m:-1}" aria-label="${r&&r.m>=0?MD[r.m]:'bez medaile'}"></i><span><b>${m.n}</b><span>${m.d}</span>${m.md?`<em>${r?'Rekord '+val(m,r.v)+' · ':''}zlato do ${val(m,m.md[2])}</em>`:''}</span></button>`}).join('')};list();
+/* sounds: wind and variometer */
+let ac=null,wg,vo,vg,wf,snd=store.get('kr-zvuk',true),bp=0;$('#snd').classList.toggle('on',snd);$('#snd').setAttribute('aria-pressed',snd);const audio=()=>{if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext);const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*9}const s=ac.createBufferSource();s.buffer=b;s.loop=true;wf=ac.createBiquadFilter();wf.type='bandpass';wf.Q.value=.6;wg=ac.createGain();wg.gain.value=0;s.connect(wf).connect(wg).connect(ac.destination);s.start();vo=ac.createOscillator();vo.type='sine';vg=ac.createGain();vg.gain.value=0;vo.connect(vg).connect(ac.destination);vo.start()}catch(e){ac=null}};
+const hum=()=>{if(!ac)return;const t=ac.currentTime,on=snd&&f.mode==='fly'&&!document.hidden;wg.gain.setTargetAtTime(on?clamp(.02+(f.v-6)*.014,0,.15):0,t,.15);wf.frequency.setTargetAtTime(260+f.v*58,t,.2);if(on&&f.vs>.25){if(t>bp){const p=clamp(.52-f.vs*.085,.13,.52);vo.frequency.setValueAtTime(520+f.vs*165,t);vg.gain.cancelScheduledValues(t);vg.gain.setValueAtTime(.07,t);vg.gain.setTargetAtTime(0,t+p*.5,.012);bp=t+p}}else if(on&&f.vs<-3){vo.frequency.setTargetAtTime(230,t,.05);vg.gain.setTargetAtTime(.035,t,.05)}else vg.gain.setTargetAtTime(0,t,.03)};
+$('#snd').onclick=()=>{snd=!snd;store.set('kr-zvuk',snd);$('#snd').classList.toggle('on',snd);$('#snd').setAttribute('aria-pressed',snd);audio()};
+/* small map */
+const mm=$('#mm'),mg=mm.getContext('2d'),mk=.09,mb=document.createElement('canvas');mb.width=6700*mk;mb.height=8650*mk;{const g=mb.getContext('2d');g.scale(mk,mk);g.fillStyle='#cfdcb8';g.fillRect(0,0,6700,8650);const tr=(l,c,wd)=>{g.beginPath();for(const a of l||[]){g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1])}if(wd){g.strokeStyle=c;g.lineWidth=wd;g.stroke()}else{g.fillStyle=c;g.fill('evenodd')}};const M=w.map.layers;tr([...M.forest,...(M.hole_forest||[])],'#7fa06f');tr(M.water,'#7fb4d0');tr(M.build,'#b58f78');for(const [k,l] of[['minor',9],['tertiary',14],['secondary',20],['primary',22]])tr(M[k],'#fffaf0',l);tr(M.aerial,'#a8432f',14)}
+const map=()=>{const W=300,s=.62,g=mg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.save();g.beginPath();g.arc(150,150,147,0,7);g.clip();g.fillStyle='#b9c9b0';g.fillRect(0,0,W,W);g.translate(150,165);g.rotate(-f.hd);g.scale(s*2,s*2);const k=mk;g.drawImage(mb,-f.x*k,-f.z*k);const P=(x,z)=>[(x-f.x)*k,(z-f.z)*k];for(const t of F.th){const c=F.core(t,f.y),p=P(...c);g.fillStyle='rgba(216,68,47,.30)';g.beginPath();g.arc(p[0],p[1],t.R*k*1.2,0,7);g.fill()}F.rings.forEach((r,i)=>{if(i<f.step)return;const p=P(r.position.x,r.position.z);g.strokeStyle=i===f.step?'#c77d00':'#fff';g.lineWidth=2.4;g.beginPath();g.arc(p[0],p[1],4.4,0,7);g.stroke()});const p=P(...F.LAND);g.fillStyle='#c23b2a';g.beginPath();g.arc(p[0],p[1],4.6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],2,0,7);g.fill();g.restore();g.fillStyle='#12332a';g.beginPath();g.moveTo(150,146);g.lineTo(163,182);g.lineTo(150,173);g.lineTo(137,182);g.fill();g.strokeStyle='#12332a';g.lineWidth=6;g.beginPath();g.arc(150,150,146,0,7);g.stroke();
+ /* wind arrow */const a=Math.atan2(F.wind[0],-F.wind[1])-f.hd;g.save();g.translate(150+Math.sin(a+Math.PI)*118,150-Math.cos(a+Math.PI)*118);g.rotate(a);g.fillStyle='#1f6fd1';g.beginPath();g.moveTo(0,-15);g.lineTo(10,11);g.lineTo(0,5);g.lineTo(-10,11);g.fill();g.restore()};
+const hudOn=v=>{for(const i of['#hud','#mm','#pad','#var'])$(i).hidden=!v;if(!v)$('#aim').hidden=true};
+const play=m=>{cur=m;audio();$('#start').hidden=$('#end').hidden=true;shown=false;tip=0;hudOn(true);$('#run').hidden=false;$('#fl').hidden=true;for(const k in key)key[k]=0;u.look.y=u.look.p=0;F.start(m);F.cut();say(m.free?'Vítr je dobrý, křídlo je nad hlavou. Můžete se rozběhnout.':m.d,7000)};
+const menu=()=>{F.stop();list();hudOn(false);$('#start').hidden=false;$('#end').hidden=true;$('#cap').classList.remove('show')};
+$('#mis').onclick=e=>{const b=e.target.closest('[data-m]');if(b)play(MISSIONS.find(m=>m.id===b.dataset.m))};$('#menu1').onclick=$('#menu2').onclick=menu;$('#again').onclick=()=>play(cur);$('#next').onclick=()=>play(MISSIONS[(MISSIONS.indexOf(cur)+1)%MISSIONS.length]);
+const run=()=>{F.go();$('#run').hidden=true;$('#fl').hidden=false};$('#run').onclick=run;const camS=()=>{f.eyes=!f.eyes;$('#cam').textContent=f.eyes?'Pohled zezadu':'Pohled z očí'};$('#cam').onclick=camS;
+$('#shr').onclick=async()=>{const r=F.res,t=`Paragliding nad Krupkou, mise ${cur.n}: ${r.md>=0?MD[r.md]+', ':''}${r.val!==undefined?val(cur,r.val):r.t}. Zkusíte to líp?`,l=location.href.split('?')[0];try{if(navigator.share)await navigator.share({title:'Paragliding nad Krupkou',text:t,url:l});else{await navigator.clipboard.writeText(t+' '+l);$('#shr').textContent='Zkopírováno'}}catch(e){}};
+for(const [i,n] of [['#lft','l'],['#rgt','r'],['#brk','b'],['#spd','s']]){const b=$(i);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);key[n]=1;b.classList.add('on')});for(const v of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(v,()=>{key[n]=0;b.classList.remove('on')});b.addEventListener('contextmenu',e=>e.preventDefault())}
+const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowDown:'b',s:'b',S:'b',' ':'b',ArrowUp:'s',w:'s',W:'s'};
+addEventListener('keydown',e=>{if(f.mode==='idle'||!$('#end').hidden)return;if(f.mode==='stand'&&(e.key===' '||e.key==='Enter'||e.key==='ArrowUp')){e.preventDefault();if(!e.repeat)run();return}if(KM[e.key]){key[KM[e.key]]=1;e.preventDefault()}if(e.key==='c'&&!e.repeat)camS();if(e.key==='r'&&!e.repeat)play(cur)});addEventListener('keyup',e=>{if(KM[e.key])key[KM[e.key]]=0});addEventListener('blur',()=>{for(const k in key)key[k]=0});
+const over=()=>{const r=F.res;if(shown||!r)return;shown=true;for(const k in key)key[k]=0;setTimeout(()=>{if(!F.res)return;hudOn(false);$('#cap').classList.remove('show');$('#em').innerHTML=r.md>=0?`<i class="md m${r.md}"></i>${MD[r.md][0].toUpperCase()+MD[r.md].slice(1)}`:'';$('#et').textContent=r.t;$('#ed').textContent=r.d;const s=store.get('kr-pg',{})[cur.id];$('#er').textContent=s&&cur.md?`Váš rekord: ${val(cur,s.v)}. Zlato je do ${val(cur,cur.md[2])}.`:'';$('#shr').textContent='Pochlubit se';$('#end').hidden=false;$('#again').focus()},r.ok?1500:1900)};
+const v3=new w.T.Vector3;const hud=()=>{const st=f.mode==='stand'||f.mode==='run';$('#h1').textContent=st?nf(f.y)+' m n. m.':nf(Math.max(0,f.agl))+' m nad zemí';$('#h2').textContent=`${nf(f.y)} m n. m. · ${nf(f.v*3.6)} km/h`;$('#h3').textContent=`${f.vs>=0?'▲':'▼'} ${de(Math.abs(f.vs))} m/s · ${Math.floor(f.t/60)}:${String(Math.floor(f.t%60)).padStart(2,'0')}`;const h=clamp(f.vs/5,-1,1)*50;const i=$('#var i');i.style.height=Math.abs(h)+'%';i.style.bottom=h>=0?'50%':50+h+'%';i.style.background=h>=0?'#5fc47f':'#e0735f';
+ const a=F.aim(),A=$('#aim');if(!a||st){A.hidden=true;$('#h4').textContent='';return}const d=Math.hypot(a.x-f.x,a.z-f.z);$('#h4').textContent=(F.rings[f.step]?`kruh ${f.step+1} z ${F.rings.length}: `:cur.alt?'nejbližší stoupák: ':cur.over?'vížka: ':'přistání: ')+(d>=1000?de(d/1000)+' km':nf(d)+' m');v3.set(a.x,a.y,a.z).project(cam);const off=v3.z>1||Math.abs(v3.x)>.9||Math.abs(v3.y)>.8;A.hidden=!off;if(off){const b=Math.atan2(a.x-f.x,-(a.z-f.z))-f.hd+u.look.y;A.firstElementChild.style.transform=`rotate(${b}rad)`}};
+const tips=()=>{if(f.mode!=='fly')return;if(tip<1&&f.air>2){tip=1;say(cur.alt||cur.over?'Leťte k červeným kruhům na mapce. Tam stoupá vzduch a pípá variometr.':'Letíte! Držte se u svahu, vítr vás nadnáší.',6500)}if(tip<2&&f.agl<28&&f.air>25&&w.canopy(f.x,f.z)<3){tip=2;say('Srovnejte křídlo a těsně nad zemí podržte brzdu.',5000)}if(f.edge&&performance.now()>capT)say('Tady končí podrobná mapa, otáčím vás zpět.',2500);if(f.hit){f.hit=0;if(ac&&snd){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.09);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(ac.destination);o.start();o.stop(t+.4)}if(F.rings[f.step])say(`Kruh ${f.step} z ${F.rings.length}`,1600);else if(cur.land)say('Všechny kruhy máte. Teď přistaňte na louce v Bohosudově.',5000)}};
+let n=0;const tick=dt=>{time+=dt;L.place(time*2.5,0,time);if(f.mode!=='idle'){F.step(dt);F.camera(dt,u.look);if(++n%3===0){hud();map()}tips();if(F.res)over()}
+ else{idle+=dt*(w.calm?0:.016);const a=idle+.35,X=4350+Math.sin(a)*620,Z=3900+Math.cos(a)*620;cam.position.set(X,Math.max(w.H(X,Z)+75,690),Z);cam.lookAt(4300,560,4300)}
+ hum();F.clouds.update();w.labels.on=u.labels&&f.mode!=='idle'&&f.mode!=='stand';w.update(dt,f.mode==='idle'?null:v3.set(f.x,f.y,f.z));if(capT&&performance.now()>capT){$('#cap').classList.remove('show');capT=0}};
+let pt=performance.now(),hold=false;const loop=t=>{requestAnimationFrame(loop);if(hold||document.hidden){pt=t;hum();return}const dt=(t-pt)/1000;pt=t;tick(Math.min(.05,dt));w.draw();w.watch(dt)};
+F.start(MISSIONS[0]);F.step(.01);F.stop();$('#ld').textContent='Vyberte si misi. Startuje se ze skutečného startoviště nad Horní Krupkou, 636 m n. m.';$('.bar').hidden=true;$('#pick').hidden=false;requestAnimationFrame(loop);
+window.sim={w,F,L,play:i=>play(MISSIONS.find(m=>m.id===i)),run,hold:v=>hold=v,tick,step:(d,k=1)=>{for(let i=0;i<k;i++)tick(d);w.draw()},look:u.look};
+if(q.get('mise')&&MISSIONS.some(m=>m.id===q.get('mise')))sim.play(q.get('mise'));
+}catch(e){fail(e,$)}
+</script>
+</body>
+</html>

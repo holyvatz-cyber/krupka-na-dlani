@@ -17,9 +17,10 @@ Pak otevřete `http://localhost:8000`.
 ## Obsah
 
 - `index.html`: celá stránka
-- `simulace.html`: 3D jízda lanovkou a let paraglidem
+- `simulace.html`: 3D jízda lanovkou
+- `paragliding.html`: hra Paragliding nad Krupkou
 - `map.json`: mapová data
-- `sim/`: výšková data pro 3D terén
+- `sim/`: 3D krajina (`krajina.js`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky
 - `vendor/`: knihovna three.js
 - `sw.js`, `manifest.webmanifest`: instalace na plochu a režim bez signálu (po každé změně webu zvyšte číslo verze v `sw.js`)
 - `img/`: fotografie, v `img/t/` jejich náhledy
@@ -27,6 +28,7 @@ Pak otevřete `http://localhost:8000`.
 ## Zdroje
 
 - Mapová data: © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright)
-- Výšková data: Mapzen Terrain Tiles (SRTM)
+- Letecké snímky a výškové modely ve 3D: © [ČÚZK](https://geoportal.cuzk.gov.cz/)
+- Okolní terén ve 3D: Mapzen Terrain Tiles (SRTM)
 - 3D zobrazení: [three.js](https://threejs.org/), licence MIT
 - Fotografie: [Wikimedia Commons](https://commons.wikimedia.org/), autoři a licence jsou uvedeni na stránce

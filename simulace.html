@@ -13,14 +13,13 @@
 </head>
 <body>
 <canvas id="c" aria-label="3D pohled ze sedačky lanovky. Tažením se rozhlížíte."></canvas>
-<div class="top"><a class="b" href="./#lanovka">← Zpět</a><div class="seg"><button id="set" aria-expanded="false" aria-controls="panel">Počasí a grafika</button></div></div>
+<div class="top" id="top" hidden><button class="ib" id="menu1" aria-label="Nabídka" title="Nabídka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg><span>Nabídka</span></button><div class="hud" id="hud"><b id="h1"></b><span id="h2"></span><span id="h3"></span></div><div class="seg"><button class="ib" id="set" aria-expanded="false" aria-controls="panel" aria-label="Nastavení" title="Nastavení"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Nastavení</span></button></div></div>
 <div class="panel" id="panel" hidden></div>
-<div class="hud" id="hud" hidden><b id="h1"></b><span id="h2"></span><span id="h3"></span></div>
 <div class="cap" id="cap" aria-live="polite"></div>
 <div class="bot" id="ride" hidden>
  <input type="range" id="pos" min="0" max="1000" value="0" aria-label="Poloha na trati">
- <div class="row"><button id="play" aria-label="Pauza">❚❚</button><button data-sp="1">1×</button><button data-sp="3" class="on">3×</button><button data-sp="8">8×</button><button data-v="bok">Do strany</button><button data-v="vpred">Vpřed</button><button data-v="vzad">Dozadu</button><button id="menu1">Nabídka</button></div></div>
-<div id="start"><div class="box"><h1>Lanovkou na Komáří vížku</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
+ <div class="row"><button id="play" aria-label="Pauza">❚❚</button><button id="spd" aria-label="Rychlost jízdy">3×</button><div class="sgm"><button data-v="vzad">Dozadu</button><button data-v="bok">Do strany</button><button data-v="vpred">Vpřed</button></div></div></div>
+<div id="start"><div class="box"><a class="hm" href="./#lanovka">‹ Krupka na dlani</a><h1>Lanovkou na Komáří vížku</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
  <div class="row" id="pick" hidden><button class="go" data-go="up">Jet nahoru</button><button class="go" data-go="down">Jet dolů</button><a class="b" href="paragliding.html">Paragliding</a></div>
  <small>Terén, stromy a výšky domů vycházejí z laserového měření, krajina z leteckých snímků. Podpěry stojí na skutečných místech, jejich výšky a detaily jsou přibližné.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div>
 <div id="end" hidden><div class="box"><h2 id="et"></h2><p id="ed"></p><div class="row"><button class="go" id="again">Ještě jednou</button><button id="menu3">Nabídka</button><a class="b" href="paragliding.html">Slétnout paraglidem</a></div></div></div>
@@ -46,11 +45,11 @@ let vy=0,vyT=0;
 const head=(x,z)=>Math.atan2(-x,-z),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const ang=v=>{const b=head(line.rx*dir,line.rz*dir);if(v==='bok')return 0;const k=v==='vpred'?dir:-dir;return wrap(head(line.ux*k,line.uz*k)-b)*.94};
 const setV=(v,snap)=>{look.y=look.p=0;$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));vyT=ang(v);if(snap)vy=vyT};
-const go=m=>{$('#start').hidden=$('#end').hidden=true;$('#hud').hidden=$('#ride').hidden=false;mode='lift';last=m;dir=m==='up'?1:-1;s=dir>0?NL:LEN-NL;play=true;$('#play').textContent='❚❚';done.clear();setV('vpred',1);if(dir>0)setTimeout(()=>{if(mode==='lift'&&last==='up'&&(s-NL)<120&&!look.used)setV('vzad')},4200);look.used=false;L.own.visible=L.ownL.visible=true};
-const menu=()=>{mode='idle';$('#start').hidden=false;$('#end').hidden=$('#hud').hidden=$('#ride').hidden=true;L.own.visible=L.ownL.visible=false;$('#cap').classList.remove('show')};
+const go=m=>{$('#start').hidden=$('#end').hidden=true;$('#top').hidden=$('#ride').hidden=false;mode='lift';last=m;dir=m==='up'?1:-1;s=dir>0?NL:LEN-NL;play=true;$('#play').textContent='❚❚';done.clear();setV('vpred',1);if(dir>0)setTimeout(()=>{if(mode==='lift'&&last==='up'&&(s-NL)<120&&!look.used)setV('vzad')},4200);look.used=false;L.own.visible=L.ownL.visible=true};
+const menu=()=>{mode='idle';$('#start').hidden=false;$('#end').hidden=$('#top').hidden=$('#ride').hidden=$('#panel').hidden=true;L.own.visible=L.ownL.visible=false;$('#cap').classList.remove('show')};
 const finish=()=>{mode='end';$('#et').textContent=dir>0?'Jste nahoře':'Jste dole';$('#ed').textContent=dir>0?'Vystoupili jste u Komáří vížky. Ve skutečnosti trvá cesta asi čtvrt hodiny a stojí za to.':'Jste zpátky v Bohosudově, kousek od poutní baziliky.';$('#end').hidden=false;$('#cap').classList.remove('show');$('#again').focus()};
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('#menu1').onclick=$('#menu3').onclick=menu;$('#again').onclick=()=>go(last);
-$$('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;$$('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))});$$('[data-v]').forEach(b=>b.onclick=()=>{look.used=true;setV(b.dataset.v)});
+$('#spd').onclick=()=>{speed=speed===1?3:speed===3?8:1;$('#spd').textContent=speed+'×'};$$('[data-v]').forEach(b=>b.onclick=()=>{look.used=true;setV(b.dataset.v)});
 const pp=()=>{play=!play;$('#play').textContent=play?'❚❚':'▶';$('#play').setAttribute('aria-label',play?'Pauza':'Pokračovat')};$('#play').onclick=pp;
 $('#pos').oninput=e=>{const d=e.target.value/1000*L.span;s=dir>0?NL+d:LEN-NL-d;done.clear();for(const c of dir>0?CU:CD)if(dir>0?c[0]*LEN<s-60:c[0]*LEN>s+60)done.add(c)};
 addEventListener('keydown',e=>{if(mode==='lift'&&e.key===' '&&!e.target.closest('button,input,select')){pp();e.preventDefault()}});

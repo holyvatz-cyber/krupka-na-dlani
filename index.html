@@ -200,12 +200,42 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .mfigs span{font-size:14px;color:var(--mut)}
 .msub{font-size:clamp(24px,2.6vw,30px);margin:clamp(36px,5vw,60px) 0 8px}
 .xs{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);margin-top:18px;align-items:start}
-.xfig{border-radius:16px;overflow-x:auto;border:1px solid var(--line);background:light-dark(#dfeef5,#0c1420)}
-.xfig svg{display:block;width:100%;min-width:640px;height:auto}
-.hs{cursor:pointer}
-.hs circle{transition:r .2s}
-.hs:focus{outline:none}
-.hs:focus-visible circle.k{stroke:#e0a526;stroke-width:5}
+.xfig{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#cfdde4 url(img/dul.jpg) center/cover;aspect-ratio:16/10;touch-action:pan-y;user-select:none;-webkit-user-select:none;contain:content}
+.xfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;cursor:grab}
+.xfig.live canvas{opacity:1}
+.xfig.drag canvas{cursor:grabbing}
+.xfig svg#xsec{display:none}
+.xfig.flat{background:light-dark(#dfeef5,#0c1420);overflow-x:auto;aspect-ratio:auto;touch-action:auto}
+.xfig.flat svg#xsec{display:block;width:100%;min-width:640px;height:auto}
+.xfig.flat>:not(svg#xsec){display:none}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;transition:opacity .25s}
+.pin i{font:700 15px/1 Inter,sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffdf8;color:#8f3524;border:2px solid #a8432f;box-shadow:0 2px 8px #0007;transition:transform .15s}
+.pin span{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);white-space:nowrap;font:600 13px/1 Inter,sans-serif;background:#14110dee;color:#fff;padding:7px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin:hover span,.pin:focus-visible span{opacity:1}
+.pin:hover i{transform:scale(1.12)}
+.pin.on i{background:#a8432f;color:#fff;border-color:#fff}
+.pin.off{opacity:0;pointer-events:none;visibility:hidden}
+.pin:focus-visible{outline:none}
+.pin:focus-visible i,.xbar button:focus-visible{outline:3px solid #e8b23e;outline-offset:2px}
+.xbar{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.xbar button,.xback{height:44px;min-width:44px;border:0;border-radius:11px;background:#14110dcc;color:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.xbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xbar button[aria-pressed=true]{background:#e8b23e;color:#1d1500}
+.xback{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;font:600 14px Inter,sans-serif}
+.xback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.xback:focus-visible{outline:3px solid #e8b23e;outline-offset:2px}
+.xph{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#14110ddd;color:#fff;font:600 14px/1.3 Inter,sans-serif;padding:9px 13px;border-radius:10px;pointer-events:none;transition:opacity .25s}
+.xph:empty,.xfig:not(.live) :is(.xbar,.xback,.pin){opacity:0;pointer-events:none}
+.xnote{font-size:13.5px;color:var(--mut);margin-top:10px}
+.xs :is([hidden]){display:none!important}
+.xgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.xgo .btn[disabled]{opacity:.45;cursor:default}
+.xcard .st{font-size:13.5px;font-weight:600;color:light-dark(#8f3524,#f0a08c);margin:0 0 6px}
+html:has(.xs.full){overflow:hidden}
+.xs.full{position:fixed;inset:0;z-index:1200;margin:0;gap:0;background:var(--bg);grid-template-columns:minmax(0,1fr) 360px;align-items:stretch}
+.xs.full .xfig{border:0;border-radius:0;aspect-ratio:auto;height:100%}
+.xs.full .xside{overflow:auto;padding:18px}
+.xs.full .xnote{display:none}
 .xcard{border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:18px 20px;min-height:190px}
 .xcard .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#a8432f;color:#fff;font-weight:700;margin-right:8px}
 .xcard h4{display:flex;align-items:center;font:700 22px Bitter,serif;margin:0 0 6px}
@@ -248,13 +278,14 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .tr p{margin:4px 0 0;font-size:15px;color:var(--mut)}
 .tr ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}
 @media(max-width:980px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.xs,.mcols,.mhead{grid-template-columns:minmax(0,1fr)}.xcard{min-height:0}}
+@media(max-width:820px){.xs,.mcols,.mhead{grid-template-columns:minmax(0,1fr)}.xcard{min-height:0}.xfig{aspect-ratio:1/1.12;max-height:76vh;width:100%}.xfig.flat{max-height:none}.xs.full{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.xs.full .xfig{max-height:none}.xs.full .xside{max-height:42vh;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}.xs.full .xlist{display:none}.xs.full .xcard{border:0;padding:4px 2px}}
+@media(max-width:900px) and (max-height:480px){.xs.full{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(0,1fr)}.xs.full .xside{max-height:none}}
 @media(max-width:600px){.revs,.gloss{grid-template-columns:minmax(0,1fr)}}
 @keyframes flow{to{stroke-dashoffset:-36}}
 .flow{animation:flow 1.2s linear infinite}
 @keyframes fl{from{opacity:.65}to{opacity:1}}
 .flame{animation:fl .5s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.flow,.flame{animation:none}.cart{display:none}}
+@media(prefers-reduced-motion:reduce){.flow,.flame{animation:none}.cart{display:none}.xfig canvas,.pin,.pin i,.xph{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mosaic img{transition:none}}
 @media(max-width:980px){.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.today .tcard:last-child{grid-column:1/-1}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.detail{position:static}.tl{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.credits{columns:1}}
@@ -360,11 +391,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     </div>
 
     <h3 class="msub">Jak se dobýval cín</h3>
-    <p class="lede">Řez horou od města až na hřeben. Klepněte na číslo a uvidíte, k čemu která část dolu sloužila.</p>
-    <div class="xs">
-      <div class="xfig"><svg id="xsec" viewBox="0 0 1000 560" role="img" aria-label="Řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></svg></div>
+    <p class="lede">Řez horou od města až na hřeben. Klepněte na číslo a podívejte se zblízka, jak se v dole pracovalo.</p>
+    <div class="xs" id="xs">
+      <div class="xfig" id="xfig"><canvas id="dul" role="img" aria-label="Pohyblivý trojrozměrný řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></canvas><div id="pins"></div><button class="xback" id="xback" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Celý řez</button><div class="xbar" id="xbar"></div><div class="xph" id="xph"></div><svg id="xsec" viewBox="0 0 1000 560" role="img" aria-label="Řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></svg></div>
       <div class="xside"><div class="xcard" id="xcard" aria-live="polite"></div><div class="xlist" id="xlist"></div></div>
     </div>
+    <p class="xnote">Zjednodušené schéma, které skládá dohromady postupy z různých století. Není v měřítku a nezobrazuje jeden konkrétní důl.</p>
 
     <h3 class="msub">Čtyři historické revíry</h3>
     <div class="revs" id="revs"></div>
@@ -1004,13 +1036,42 @@ const drawXS=()=>{const terr='M0 440 L180 432 L300 420 L420 360 L560 252 L700 16
  <g transform="translate(40 440)">${[0,1,2].map(i=>`<g transform="translate(${i*26} ${-i*2})"><rect x="-10" y="-16" width="20" height="16" fill="light-dark(#efe6d2,#5d5a50)"/><path d="M-12 -16 0 -26 12 -16Z" fill="light-dark(#9c4a32,#4a2a22)"/></g>`).join('')}</g>
  <g class="cart"><rect x="0" y="-14" width="22" height="12" rx="2" fill="#8a6a4a"/><circle cx="5" cy="0" r="3" fill="#333"/><circle cx="17" cy="0" r="3" fill="#333"/><animateTransform attributeName="transform" type="translate" values="500 298;670 298;500 298" dur="9s" repeatCount="indefinite"/></g>`;
  o+=HS.map((h,i)=>`<g class="hs" tabindex="0" role="button" aria-label="${i+1}. ${esc(h.n)}" data-hs="${h.id}" transform="translate(${h.x} ${h.y})"><circle class="ring" r="${h.id===hsOn?27:0}" fill="#a8432f" opacity=".3"/><circle class="k" r="17" fill="${h.id===hsOn?'#a8432f':'light-dark(#fff,#13211c)'}" stroke="#a8432f" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Inter" font-weight="700" font-size="17" fill="${h.id===hsOn?'#fff':'#a8432f'}">${i+1}</text></g>`).join('');
- XS.innerHTML=o;
- const h=HS.find(x=>x.id===hsOn);$('#xcard').innerHTML=`<h4><span class="n">${HS.indexOf(h)+1}</span>${esc(h.n)}</h4><p>${esc(h.d)}</p>`;
- $('#xlist').innerHTML=HS.map((x,i)=>`<button class="${x.id===hsOn?'on':''}" data-hs="${x.id}">${i+1}. ${esc(x.n)}</button>`).join('')};
-let hsOn='zila';
-document.addEventListener('click',e=>{const h=e.target.closest('[data-hs]');if(h){hsOn=h.dataset.hs;drawXS();const n=document.querySelector(`#xsec [data-hs="${hsOn}"]`);if(e.target.closest('#xsec')&&n)n.focus()}});
-XS.addEventListener('keydown',e=>{const h=e.target.closest('[data-hs]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hsOn=h.dataset.hs;drawXS();const n=XS.querySelector(`[data-hs="${hsOn}"]`);n&&n.focus()}});
-drawXS();
+ XS.innerHTML=o};
+let hsOn=null;
+{/* the way of the ore: six stops from the vein to the metal */
+const CR=[['zila','Horník sleduje žílu mlátkem a želízkem. Úder za úderem odlamuje kusy rudy.'],['dobyvka','Tvrdou skálu nejdřív rozpálí oheň. Pak na ni dopadne studená voda a hornina popraská.'],['hunt','Ruda se veze vozíkem štolou ven, na denní světlo.'],['stezka','Po hornické stezce putuje z kopce dolů k městu.'],['stoupa','Voda roztáčí kolo, kolo zvedá pěchy a ty rudu rozdrtí. V prádle proud odplaví lehčí hlušinu a těžký cínovec zůstane.'],['hut','V peci s dřevěným uhlím se koncentrát roztaví. Z formy vychází hotový cín.']];
+let crOn=-1,mine=null,flat=false;const xfig=$('#xfig'),xs=$('#xs'),pinEl={},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let play=!calm,night=false,seen=false,raf=0,last=0,idle=0,starting=0;
+const drawCard=()=>{const h=HS.find(x=>x.id===hsOn),s=CR[crOn];
+ $('#xcard').innerHTML=s?`<p class="st">Cesta rudy, ${crOn+1}. zastavení z ${CR.length}</p><h4><span class="n">${HS.indexOf(h)+1}</span>${esc(h.n)}</h4><p>${esc(s[1])}</p><div class="xgo"><button class="btn ghost" data-cr="${crOn-1}" ${crOn?'':'disabled'}>Zpět</button>${crOn<CR.length-1?`<button class="btn" data-cr="${crOn+1}">Další zastavení</button>`:'<button class="btn" data-cr="-1">Dokončit</button>'}</div>`
+ :h?`<h4><span class="n">${HS.indexOf(h)+1}</span>${esc(h.n)}</h4><p>${esc(h.d)}</p>`
+ :`<h4>Od žíly k cínu</h4><p>Pod zemí se rozbíjí skála, koně táhnou okov z šachty, voda pohání stoupu a v huti se taví cín. Projděte celou cestu rudy, nebo si vyberte místo sami.</p><div class="xgo"><button class="btn" data-cr="0">Projít cestu rudy</button></div>`;
+ $('#xlist').innerHTML=HS.map((x,i)=>`<button class="${x.id===hsOn?'on':''}" aria-pressed="${x.id===hsOn}" data-hs="${x.id}">${i+1}. ${esc(x.n)}</button>`).join('');$('#xback').hidden=!hsOn;for(const k in pinEl)pinEl[k].classList.toggle('on',k===hsOn);if(flat)drawXS()};
+const wake=()=>{idle=0;loop()};
+const goHs=(id,cr=-1)=>{hsOn=id;crOn=cr;mine&&mine.focus(id,calm,!play);drawCard();ambient();wake()};
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hs]'),c=e.target.closest('[data-cr]');if(h){goHs(h.dataset.hs===hsOn&&!e.target.closest('#xlist')&&mine?hsOn:h.dataset.hs);if(e.target.closest('#xlist')&&innerWidth<=820&&!xs.classList.contains('full'))xfig.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});if(e.target.closest('#xsec')){const n=XS.querySelector(`[data-hs="${hsOn}"]`);n&&n.focus()}}else if(c){const i=+c.dataset.cr;i<0?goHs(null):goHs(CR[i][0],i);const b=$('#xcard .xgo .btn:not(.ghost)');b&&b.focus({preventScroll:true});if(innerWidth<=820&&!xs.classList.contains('full')){const q=xfig.getBoundingClientRect();if(q.top<-q.height*.25||q.bottom>innerHeight+q.height*.25)xfig.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}}});
+XS.addEventListener('keydown',e=>{const h=e.target.closest('[data-hs]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goHs(h.dataset.hs);const n=XS.querySelector(`[data-hs="${hsOn}"]`);n&&n.focus()}});
+$('#xback').addEventListener('click',()=>{const p=pinEl[hsOn];goHs(null);if(p){p.classList.remove('off');p.focus({preventScroll:true})}});
+/* sound, made on the spot, off until asked for */
+let ac=null,snd=false,nb,amb,ambF;const ambient=()=>{if(!ac)return;const w={stoupa:[.10,900],dedicna:[.07,1300],dobyvka:[.05,500],hut:[.06,420],stezka:[.02,700]}[hsOn]||[.018,600],on=snd&&play&&seen;amb.gain.setTargetAtTime(on?w[0]:0,ac.currentTime,.25);ambF.frequency.setTargetAtTime(w[1],ac.currentTime,.25)};
+const sndOn=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=nb;s.loop=true;amb=ac.createGain();amb.gain.value=0;ambF=ac.createBiquadFilter();ambF.type='lowpass';s.connect(ambF).connect(amb).connect(ac.destination);s.start()};
+const burst=(ty,f,v,l)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;q.type=ty;q.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);s.connect(q).connect(g).connect(ac.destination);s.start(n,Math.random());s.stop(n+l)},tone=(f,f2,v,l)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f2,n+l);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+l)};
+const hit=k=>{if(!snd||!ac||!seen)return;const at={ham:'zila',pick:'dobyvka',stamp:'stoupa',crash:'pinka'}[k],v=hsOn===at?1:hsOn?0:.16;if(!v)return;if(k==='stamp'){tone(120,48,.34*v,.16);burst('lowpass',700,.16*v,.10)}else if(k==='crash'){burst('lowpass',320,.9*v,2.4);tone(70,30,.4*v,1.2)}else{tone(k==='ham'?2350:1500,k==='ham'?2200:1300,.07*v,.11);burst('highpass',2600,.12*v,.05)}};
+/* the 3D section starts only when it comes into view */
+const ic={play:'<path d="M8 5.5v13l11-6.5Z"/>',pause:'<path d="M8.5 5v14M15.5 5v14"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',snd:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5ZM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5ZM16 9.5l5 5M21 9.5l-5 5"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>'},bar=()=>{const b=(k,i,l,p)=>`<button type="button" data-x="${k}" aria-label="${l}" title="${l}"${p===undefined?'':` aria-pressed="${p}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></button>`,f=xs.classList.contains('full');$('#xbar').innerHTML=b('play',play?'pause':'play',play?'Zastavit pohyb':'Spustit pohyb')+b('night','moon','Noc',night)+b('snd',snd?'snd':'mute','Zvuk',snd)+b('full',f?'close':'full',f?'Zavřít celou obrazovku':'Na celou obrazovku')};
+const full=on=>{xs.classList.toggle('full',on);bar();mine&&mine.resize();wake()};
+$('#xbar').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;if(k==='play')play=!play;if(k==='night'){night=!night;mine.setNight(night)}if(k==='snd'){snd=!snd;if(snd&&!ac)sndOn();ac&&ac.resume()}if(k==='full')full(!xs.classList.contains('full'));bar();ambient();wake();const n=$(`#xbar [data-x="${k}"]`);n&&n.focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&xs.classList.contains('full'))full(false)});
+const pins=()=>{for(const h of HS){const p=mine.project(h.id),b=pinEl[h.id],o=!p[2]||(hsOn&&h.id===hsOn);b.classList.toggle('off',!!o);if(p[2])b.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`}};
+const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(.1,(n-last)/1000||.016);last=n;mine.step(dt,play);pins();idle=play||mine.moving?0:idle+1;if(idle<12)loop()};
+const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
+document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
+const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+ cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
+{let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
+ let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});
+ const end=e=>{xfig.classList.remove('drag');if(d&&!d.m&&e.type==='pointerup'&&mine&&!hsOn){const b=cv.getBoundingClientRect();let q=64,k=null;for(const h of HS){const p=mine.project(h.id),l=Math.hypot(p[0]+b.left-e.clientX,p[1]+b.top-e.clientY);if(p[2]&&l<q){q=l;k=h.id}}k&&goHs(k)}d=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
+bar();drawCard()}
 $('#revs').innerHTML=REV.map(r=>`<article class="rev"><div class="de">${esc(r.de)}</div><h4>${esc(r.n)}</h4><p>${esc(r.d)}</p><div class="tags">${r.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="btn ghost" data-showp="${r.p}">Ukázat na mapě</button></article>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-showp]');if(b){pcOn=null;selectPlace(b.dataset.showp,true)}});
 $('#mtl').innerHTML=MEV.map(([y,t])=>`<li><b>${esc(y)}</b><p>${esc(t)}</p></li>`).join('');

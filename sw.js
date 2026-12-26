@@ -1,6 +1,6 @@
 /* Zvyšte verzi po každé změně webu. */
-const V='krupka-3';
-const CORE=['./','map.json','manifest.webmanifest','img/ikona-192.png','img/simulace.jpg','img/paragliding.jpg','img/t/p00.jpg','img/t/p01.jpg','img/t/p02.jpg','img/t/p03.jpg','img/t/p04.jpg','img/t/p05.jpg','img/t/p06.jpg','img/t/p07.jpg','img/t/p09.jpg','img/t/p10.jpg','img/t/p11.jpg','img/t/p12.jpg','img/t/p13.jpg','img/t/p14.jpg','img/t/p16.jpg','img/t/p17.jpg','img/t/p18.jpg','img/t/p19.jpg','img/t/p20.jpg','img/t/p21.jpg','img/t/p22.jpg','img/t/p23.jpg','img/t/p24.jpg','img/t/p25.jpg','img/t/p26.jpg'];
+const V='krupka-4';
+const CORE=['./','map.json','manifest.webmanifest','img/ikona-192.png','img/simulace.jpg','img/paragliding.jpg','img/dul.jpg','img/t/p00.jpg','img/t/p01.jpg','img/t/p02.jpg','img/t/p03.jpg','img/t/p04.jpg','img/t/p05.jpg','img/t/p06.jpg','img/t/p07.jpg','img/t/p09.jpg','img/t/p10.jpg','img/t/p11.jpg','img/t/p12.jpg','img/t/p13.jpg','img/t/p14.jpg','img/t/p16.jpg','img/t/p17.jpg','img/t/p18.jpg','img/t/p19.jpg','img/t/p20.jpg','img/t/p21.jpg','img/t/p22.jpg','img/t/p23.jpg','img/t/p24.jpg','img/t/p25.jpg','img/t/p26.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('krupka-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const put=(req,r)=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(req,c))}return r};

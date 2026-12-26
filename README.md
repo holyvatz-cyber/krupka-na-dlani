@@ -20,6 +20,7 @@ Pak otevřete `http://localhost:8000`.
 - `simulace.html`: 3D jízda lanovkou
 - `paragliding.html`: hra Paragliding nad Krupkou
 - `map.json`: mapová data
+- `sim/dul.js`: pohyblivý 3D řez dolem v části Hornictví (bez WebGL 2 se ukáže původní kreslené schéma), `img/dul.jpg` je obrázek před načtením
 - `sim/`: 3D krajina (`krajina.js`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky
 - `vendor/`: knihovna three.js
 - `sw.js`, `manifest.webmanifest`: instalace na plochu a režim bez signálu (po každé změně webu zvyšte číslo verze v `sw.js`)

@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#173f30">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css">
+<link rel="stylesheet" href="sim/sim.css?v=8">
+<script src="sim/oprava.js?v=8"></script>
 </head>
 <body>
 <canvas id="c" aria-label="3D hra. Šipkami zatáčíte, mezerníkem brzdíte."></canvas>
@@ -26,10 +27,10 @@
  <small>Startoviště a přistávací louka jsou na skutečných místech. Je to hra, ne výcvik: ke skutečnému létání patří kurz a pilotní průkaz.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Letět znovu</button><button id="next">Další mise</button><button id="menu2">Mise</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createWorld,clamp,store} from './sim/krajina.js';
-import {createFlight,MISSIONS,MD} from './sim/let.js';
-import {createLift} from './sim/lanovka.js';
-import {ui,fail} from './sim/ui.js';
+import {createWorld,clamp,store} from './sim/krajina.js?v=8';
+import {createFlight,MISSIONS,MD} from './sim/let.js?v=8';
+import {createLift} from './sim/lanovka.js?v=8';
+import {ui,fail} from './sim/ui.js?v=8';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),progress:p=>{$('#lb').style.width=p*100+'%'}});await new Promise(r=>setTimeout(r,20));
@@ -66,7 +67,7 @@ let pt=performance.now(),hold=false;const loop=t=>{requestAnimationFrame(loop);i
 F.start(MISSIONS[0]);F.step(.01);F.stop();$('#ld').textContent='Vyberte si misi. Startuje se ze skutečného startoviště nad Horní Krupkou, 636 m n. m.';$('.bar').hidden=true;$('#pick').hidden=false;requestAnimationFrame(loop);
 window.sim={w,F,L,play:i=>play(MISSIONS.find(m=>m.id===i)),run,hold:v=>hold=v,tick,step:(d,k=1)=>{for(let i=0;i<k;i++)tick(d);w.draw()},look:u.look};
 if(q.get('mise')&&MISSIONS.some(m=>m.id===q.get('mise')))sim.play(q.get('mise'));
-}catch(e){fail(e,$)}
+}catch(e){if(/WebGL|old browser/i.test(e)||!window.oprava||!await window.oprava())fail(e,$)}
 </script>
 </body>
 </html>

@@ -36,3 +36,7 @@ Pak otevřete `http://localhost:8000`.
 - Okolní terén ve 3D: Mapzen Terrain Tiles (SRTM)
 - 3D zobrazení: [three.js](https://threejs.org/), licence MIT
 - Fotografie: [Wikimedia Commons](https://commons.wikimedia.org/), autoři a licence jsou uvedeni na stránce
+
+## Zveřejnění změny
+
+Před každým zveřejněním spusťte `python3 nastroje/verze.py`. Zvýší číslo verze v `sw.js` i za skripty (`?v=…`), aby prohlížeč nesmíchal novou stránku se staršími uloženými soubory. Kdyby se to přesto stalo, `sim/oprava.js` uložené soubory jednou smaže a stránku načte znovu.

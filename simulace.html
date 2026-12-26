@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#173f30">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css">
+<link rel="stylesheet" href="sim/sim.css?v=8">
+<script src="sim/oprava.js?v=8"></script>
 <script>if(new URLSearchParams(location.search).get('rezim')==='pg')location.replace('paragliding.html')</script>
 </head>
 <body>
@@ -24,9 +25,9 @@
  <small>Terén, stromy a výšky domů vycházejí z laserového měření, krajina z leteckých snímků. Podpěry stojí na skutečných místech, jejich výšky a detaily jsou přibližné.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div>
 <div id="end" hidden><div class="box"><h2 id="et"></h2><p id="ed"></p><div class="row"><button class="go" id="again">Ještě jednou</button><button id="menu3">Nabídka</button><a class="b" href="paragliding.html">Slétnout paraglidem</a></div></div></div>
 <script type="module">
-import {createWorld,clamp,lerp,LL} from './sim/krajina.js';
-import {createLift} from './sim/lanovka.js';
-import {ui,fail} from './sim/ui.js';
+import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=8';
+import {createLift} from './sim/lanovka.js?v=8';
+import {ui,fail} from './sim/ui.js?v=8';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);
@@ -66,7 +67,7 @@ let pt=performance.now(),hold=false;const loop=t=>{requestAnimationFrame(loop);i
 $('#ld').textContent='Usaďte se. Cesta vede nad lesem, starými doly a chalupami až na hřeben Krušných hor.';$('.bar').hidden=true;$('#pick').hidden=false;requestAnimationFrame(loop);
 window.sim={w,L,go,hold:v=>hold=v,tick,step:(d,n=1)=>{for(let i=0;i<n;i++)tick(d);w.draw()},setS:v=>{s=NL+v*L.span;speed=0},view:v=>setV(v,1),look,mode:()=>mode};
 if(['up','down'].includes(q.get('rezim')))go(q.get('rezim'));
-}catch(e){fail(e,$)}
+}catch(e){if(/WebGL|old browser/i.test(e)||!window.oprava||!await window.oprava())fail(e,$)}
 </script>
 </body>
 </html>

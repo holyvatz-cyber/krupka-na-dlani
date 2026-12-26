@@ -1,6 +1,6 @@
 /* Paraglid: vrchlík, šňůry a pilot; kupovitá oblačnost */
-import {T,Parts} from './krajina.js';
-import {pilot} from './lide.js';
+import {T,Parts} from './krajina.js?v=8';
+import {pilot} from './lide.js?v=8';
 export function createWing(w){const g=new T.Group;g.rotation.order='YXZ';const N=46,SD=4,M=22,A=1.03,Rw=5.5,Y0=1.35;
  const chord=u=>2.75*Math.sqrt(Math.max(.02,1-.86*u*u))*(1-.06*u*u),foil=t=>5*.17*(.2969*Math.sqrt(t)-.126*t-.3516*t*t+.2843*t*t*t-.1015*t*t*t*t);
  /* s from -1 (trailing edge, top) over the nose to 1 (trailing edge, bottom) */

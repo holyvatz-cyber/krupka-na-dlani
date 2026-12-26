@@ -1,0 +1,15 @@
+/* Diváci podél trati a v cíli */
+import {T,Parts} from './krajina.js';
+import {LOOKS} from './lide.js';
+const cap=(r,l,s=8)=>new T.CapsuleGeometry(r,l,3,s);
+const limb=(P,a,b,r,c)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),g=cap(r,d.length());g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate((A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2);P.raw(g.toNonIndexed(),c)};
+/* stands at the origin and looks along +z; pose 0 clapping, 1 arms up, 2 cowbell */
+const person=(o,pose)=>{const P=new Parts,{jk,pt,hr,sk='#d9a583',hat}=o;for(const s of[-1,1]){limb(P,[s*.09,.92,0],[s*.10,.48,.03],.078,pt);limb(P,[s*.10,.48,.03],[s*.11,.10,-.02],.058,pt);P.add(cap(.048,.13),'#2b2724',s*.115,.05,.05,Math.PI/2)}
+ P.add(cap(.165,.32,12),jk,0,1.17,0,0,0,0,[1.12,1,.78]).add(cap(.055,.05),sk,0,1.44,.01).add(new T.SphereGeometry(.110,14,11),sk,0,1.60,.02,0,0,0,[.88,1.12,1]).add(new T.SphereGeometry(.121,14,9,0,6.3,0,1.75),hat||hr,0,1.63,0,-.3,0,0,[.93,1.08,1.05]).add(new T.SphereGeometry(.02,6,5),sk,0,1.59,.13);
+ const A=pose===1?[[.27,1.62,.05],[.24,1.93,.10]]:pose===2?[[.27,1.20,.16],[.20,1.42,.36]]:[[.25,1.15,.14],[.05,1.27,.34]];for(const s of[-1,1]){const q=pose===2&&s<0?[[.27,1.10,.02],[.24,.86,.10]]:A;limb(P,[s*.205,1.36,0],[s*q[0][0],q[0][1],q[0][2]],.052,jk);limb(P,[s*q[0][0],q[0][1],q[0][2]],[s*q[1][0],q[1][1],q[1][2]],.043,jk);P.add(new T.SphereGeometry(.045,8,6),sk,s*q[1][0],q[1][1]+.03,q[1][2]+.02)}
+ if(pose===2)P.add(new T.CylinderGeometry(.035,.07,.13,8),'#d9a62e',.20,1.38,.42).add(new T.SphereGeometry(.03,6,5),'#8a6a1e',.20,1.31,.42);return P.geo()};
+export function buildFans(w,t){const{pos,head,ground,FIN,FE,G}=t,sh=!!w.Q.shadow,kinds=[];for(let i=0;i<6;i++)kinds.push(person(LOOKS[i],i%3));const m=w.std({vertexColors:true,roughness:.9},{key:'lide'}),list=kinds.map(()=>[]);let n=0;const put=(s,o)=>{const[x,z]=pos(s,o),h=head(s);list[(n*5+(n/6|0))%6].push({x,z,y:ground(x,z)-.02,r:-h+Math.PI+(o>0?-1:1)*(.9+(n%3)*.2),s,p:n*1.7,k:.94+(n%5)*.03});n++};
+ for(const f of FE)if((f.t==='gap'||f.t==='step'||f.h>1.4)&&f.s<FIN-60)for(const q of[[.35,4.3],[.42,4.9],[.6,-4.4],[.52,4.5]])put(f.s+f.l*q[0]+(n%3)*.6,q[1]);put(290,4.6);put(292,4.9);put(1376,-4.7);put(1378,-4.5);
+ for(let i=0;i<(w.Q.hi?26:14);i++)put(FIN-30+i*1.55+(i%3)*.3,(i%2?-1:1)*(4.1+(i%4)*.45));
+ const o=list.map((l,i)=>{const q=new T.InstancedMesh(kinds[i],m,Math.max(1,l.length));q.count=l.length;q.castShadow=sh;q.receiveShadow=sh;q.frustumCulled=false;G.add(q);return q}),M=new T.Matrix4,Q=new T.Quaternion,up=new T.Vector3(0,1,0),a=new T.Vector3,b=new T.Vector3;let tm=0,first=true;
+ return{near:0,update(dt,s){tm+=dt;let nr=0;list.forEach((l,i)=>{l.forEach((f,j)=>{const d=Math.abs(f.s-s),on=d<45;if(on)nr=Math.max(nr,1-d/45);if(!on&&!first&&d>50)return;const y=on?Math.abs(Math.sin(tm*6.5+f.p))*.16:0;Q.setFromAxisAngle(up,f.r+(on?Math.sin(tm*3+f.p)*.12:0));M.compose(a.set(f.x,f.y+y,f.z),Q,b.setScalar(f.k));o[i].setMatrixAt(j,M)});o[i].instanceMatrix.needsUpdate=true});this.near=nr;first=false}}}

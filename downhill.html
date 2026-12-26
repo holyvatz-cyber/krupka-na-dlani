@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Downhill z Komáří vížky</title>
+<meta name="description" content="Hra: sjezd na kole z Komáří vížky k lanovce v Bohosudově. Skoky, klopenky, kamenné lavice, závod na čas a medaile.">
+<meta property="og:type" content="website"><meta property="og:title" content="Downhill z Komáří vížky"><meta property="og:description" content="Sjeďte na kole z Vížky až k lanovce v Bohosudově. Skoky, klopenky a kamenné lavice."><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/downhill.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173f30">
+<link rel="icon" href="img/ikona-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sim/sim.css">
+<style>
+.hud b{font-size:30px}
+.hud .df{font-weight:600}.hud .df.g{color:#7fdc9c}.hud .df.r{color:#ff9d8c}
+.pts{position:fixed;left:50%;top:21%;transform:translate(-50%,8px);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;text-shadow:0 2px 10px #0009}
+.pts.show{opacity:1;transform:translate(-50%,0)}
+.pts b{display:block;font:800 40px/1 Bitter,Georgia,serif;color:var(--och)}.pts span{font-weight:600;font-size:15px}
+.cnt{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:800 min(38vw,190px)/1 Bitter,Georgia,serif;color:var(--och);text-shadow:0 6px 34px #000a}
+.prog{position:fixed;left:12px;top:calc(182px + env(safe-area-inset-top));width:8px;height:150px;border-radius:4px;background:#12332acc;pointer-events:none}
+.prog i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:var(--och)}.prog u{position:absolute;left:-3px;right:-3px;height:2px;background:#fff}
+.pad .sd{display:grid;gap:10px;justify-items:center}
+#jmp{width:84px;height:84px;border-radius:50%}#brk{width:84px;height:60px;border-radius:30px;min-width:0}
+.pad .mid{align-self:end}.pad .mid .row{gap:6px}
+@media(max-width:560px){.pad{gap:8px}.pad .mid button{padding:0 10px}}
+@media(min-width:760px){.cap{bottom:auto;top:calc(64px + env(safe-area-inset-top));width:auto;max-width:min(520px,calc(100vw - 420px))}}
+@media(max-width:560px){#jmp{width:76px;height:76px}#brk{width:76px;height:54px}.prog{top:calc(168px + env(safe-area-inset-top));height:120px}.cap{bottom:calc(210px + env(safe-area-inset-bottom))}}
+@media(max-height:480px){#jmp{width:66px;height:66px}#brk{width:66px;height:46px}.prog{height:70px;top:150px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D hra. Šipkami zatáčíte, mezerníkem skáčete, šipkou dolů brzdíte."></canvas>
+<div class="top"><a class="b" href="./#downhill">← Zpět</a><div class="seg"><button id="snd" aria-pressed="true">Zvuk</button><button id="set" aria-expanded="false" aria-controls="panel">Počasí a grafika</button></div></div>
+<div class="panel" id="panel" hidden></div>
+<div class="hud" id="hud" hidden><b id="h1"></b><span id="h2"></span><span id="h3" class="df"></span><span id="h4"></span></div>
+<div class="prog" id="prog" hidden aria-hidden="true"><i></i></div>
+<canvas class="mm" id="mm" width="300" height="300" hidden aria-label="Mapka trati"></canvas>
+<div class="cnt" id="cnt" hidden aria-live="assertive"></div>
+<div class="pts" id="pts" aria-live="polite"><b></b><span></span></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="pad" id="pad" hidden><div class="row" style="flex-wrap:nowrap;gap:10px"><button class="st l" id="lft" aria-label="Zatočit vlevo">◀</button><button class="st r" id="rgt" aria-label="Zatočit vpravo">▶</button></div><div class="mid"><div class="row"><button id="cam" aria-label="Přepnout pohled">Pohled</button><button id="rst" aria-label="Vrátit na trať">Na trať</button><button id="menu1">Menu</button></div></div><div class="sd"><button id="jmp">Skok</button><button id="brk">Brzda</button></div></div>
+<div id="start"><div class="box wide"><h1>Downhill z Komáří vížky</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
+ <div id="pick" hidden><div class="mis" id="mis"></div>
+ <details><summary>Jak se jezdí</summary><p>Zatáčejte tlačítky ◀ ▶ nebo šipkami, kolo samo šlape. Před ostrou zatáčkou přibrzděte (šipka dolů nebo S) a najeďte na klopenku. Skok (mezerník) stiskněte na hraně můstku, poletíte dál. Ve vzduchu můžete kolo vytočit do strany, před dopadem ho ale srovnejte. Klávesa C přepne pohled, R vás vrátí na trať.</p></details>
+ <small>Krajina, převýšení a stromy odpovídají skutečnosti, trať je vymyšlená pro hru. Skutečná sjezdovka z Komáří vížky má podle propozic převýšení 480 metrů a v roce 2005 ji nejrychlejší závodníci Českého poháru jeli kolem 3 minut 45 sekund (<a href="https://dolekop.com/clanek/750-cp-dh-no.-1-report">reportáž dolekop.com</a>).<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
+<div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Jet znovu</button><button id="next">Další závod</button><button id="menu2">Menu</button><button id="shr">Pochlubit se</button></div></div></div>
+<script type="module">
+import {createWorld,clamp,store,sst} from './sim/krajina.js';
+import {buildTrail,clear,pos,LEN,FIN,PARTS,SPLITS,head} from './sim/trat.js';
+import {createRide,RACES,MD} from './sim/kolo.js';
+import {createLift} from './sim/lanovka.js';
+import {ui,fail} from './sim/ui.js';
+const $=s=>document.querySelector(s);
+try{
+const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),clear,progress:p=>{$('#lb').style.width=p*92+'%'}});await new Promise(r=>setTimeout(r,20));
+const L=createLift(w),t=buildTrail(w);await new Promise(r=>setTimeout(r,20));const F=createRide(w,t),u=ui(w,$,{theme:'podzim'}),{f,key}=F,cam=w.camera;w.fov=a=>a<1?74:64;w.resize();$('#lb').style.width='100%';
+let time=0,capT=0,ptT=0,shown=false,cur=RACES[1],idle=0,part=-1,tip=store.get('kr-dh-tip',0);const nf=n=>Math.round(n).toLocaleString('cs-CZ'),de=(n,k=1)=>n.toFixed(k).replace('.',','),tm=(v,k=2)=>`${Math.floor(v/60)}:${(v%60).toFixed(k).padStart(k?3+k:2,'0').replace('.',',')}`,val=(m,v)=>m.score?nf(v)+' bodů':tm(v);
+const say=(x,ms=4500)=>{$('#cap').textContent=x;$('#cap').classList.add('show');capT=performance.now()+ms};
+const list=()=>{const s=store.get('kr-dh',{});$('#mis').innerHTML=RACES.map(m=>{const r=s[m.id];return `<button data-m="${m.id}"><i class="md m${r?r.m:-1}" aria-label="${r&&r.m>=0?MD[r.m]:'bez medaile'}"></i><span><b>${m.n}</b><span>${m.d}</span>${m.md?`<em>${r?'Rekord '+val(m,r.v)+' · ':''}zlato ${m.score?'od '+nf(m.md[2])+' bodů':'do '+tm(m.md[2],0)}</em>`:''}</span></button>`}).join('')};list();
+/* ---- sound ---- */
+let ac=null,snd=store.get('kr-zvuk',true),nb,wg,wf,tg,tf,bg_,cg,hubT=0,bellT=0;$('#snd').classList.toggle('on',snd);$('#snd').setAttribute('aria-pressed',snd);
+const audio=()=>{if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext);const n=ac.sampleRate*2;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const lp=(ty,fr,Q)=>{const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;fl.type=ty;fl.frequency.value=fr;fl.Q.value=Q;g.gain.value=0;s.connect(fl).connect(g).connect(ac.destination);s.start(0,Math.random());return[g,fl]};[wg,wf]=lp('bandpass',500,.5);[tg,tf]=lp('lowpass',240,.8);[bg_]=lp('bandpass',2300,9);[cg]=lp('bandpass',900,.7)}catch(e){ac=null}};
+const burst=(ty,fr,v,l)=>{if(!ac||!snd)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;b.type=ty;b.frequency.value=fr;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);s.connect(b).connect(g).connect(ac.destination);s.start(n,Math.random());s.stop(n+l)},tone=(a,b,v,l,ty='sine',at=0)=>{if(!ac||!snd)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+l);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+l+.02)};
+const hum=()=>{if(!ac)return;const n=ac.currentTime,on=snd&&(f.mode==='ride'||f.mode==='done')&&!document.hidden&&!hold,v=f.v,gnd=!f.air&&!f.crash;wg.gain.setTargetAtTime(on?clamp((v-3)*.0085,0,.17):0,n,.12);wf.frequency.setTargetAtTime(260+v*55,n,.15);tg.gain.setTargetAtTime(on&&gnd?clamp(v*.018,0,.24)*(f.kind===1?1.35:f.kind===2?1.2:f.off?1.25:.85):0,n,.03);tf.frequency.setTargetAtTime(f.kind===2?420:f.kind===1?330:f.off?520:210+v*9,n,.05);bg_.gain.setTargetAtTime(on&&gnd&&key.b&&v>4?.022:0,n,.04);cg.gain.setTargetAtTime(on?t.fans.near*.045:0,n,.3);
+ if(on&&v>2&&(f.air||key.b||v>10)){if(n>hubT){burst('highpass',4200,f.air?.030:.014,.012);hubT=n+clamp(.42/v,.018,.12)}}if(on&&t.fans.near>.3&&n>bellT){const p=780+Math.random()*340;tone(p,p*.98,.030*t.fans.near,.22,'triangle');tone(p*2.7,p*2.6,.012*t.fans.near,.12);bellT=n+.12+Math.random()*.25}};
+$('#snd').onclick=()=>{snd=!snd;store.set('kr-zvuk',snd);$('#snd').classList.toggle('on',snd);$('#snd').setAttribute('aria-pressed',snd);audio()};
+/* ---- small map ---- */
+const mm=$('#mm'),mg=mm.getContext('2d'),X0=2850,Z0=2500,mk=.34,mb=document.createElement('canvas');mb.width=1330*mk;mb.height=2260*mk;{const g=mb.getContext('2d');g.scale(mk,mk);g.translate(-X0,-Z0);g.fillStyle='#cfdcb8';g.fillRect(X0,Z0,1330,2260);const tr=(l,c,wd)=>{g.beginPath();for(const a of l||[]){g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1])}if(wd){g.strokeStyle=c;g.lineWidth=wd;g.stroke()}else{g.fillStyle=c;g.fill('evenodd')}};const M=w.map.layers;tr(M.forest,'#7fa06f');tr(M.build,'#b58f78');tr(M.track,'#d8c49a',4);for(const k of['service','minor','tertiary'])tr(M[k],'#fffaf0',7);tr(M.aerial,'#a8432f',4);g.beginPath();for(let s=0;s<=LEN;s+=5){const p=pos(s);s?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.lineJoin='round';g.strokeStyle='#4a2d10';g.lineWidth=13;g.stroke();g.strokeStyle='#e8b23e';g.lineWidth=7;g.stroke()}
+const map=()=>{const g=mg,s=2.6;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,300,300);g.save();g.beginPath();g.arc(150,150,147,0,7);g.clip();g.fillStyle='#b9c9b0';g.fillRect(0,0,300,300);g.translate(150,190);g.rotate(-f.hd);g.scale(s,s);g.drawImage(mb,(X0-f.x)*mk,(Z0-f.z)*mk);if(F.ghost.g.visible){const p=F.ghost.g.position;g.fillStyle='#35b7e0';g.beginPath();g.arc((p.x-f.x)*mk,(p.z-f.z)*mk,4,0,7);g.fill()}g.restore();g.fillStyle='#12332a';g.beginPath();g.moveTo(150,170);g.lineTo(163,206);g.lineTo(150,197);g.lineTo(137,206);g.fill();g.strokeStyle='#12332a';g.lineWidth=6;g.beginPath();g.arc(150,150,146,0,7);g.stroke()};
+$('#prog').insertAdjacentHTML('beforeend',SPLITS.map(s=>`<u style="top:${s/FIN*100}%"></u>`).join(''));
+const hudOn=v=>{for(const i of['#hud','#mm','#pad','#prog'])$(i).hidden=!v;if(!v)$('#cnt').hidden=true};
+const play=m=>{cur=m;audio();$('#start').hidden=$('#end').hidden=true;shown=false;part=-1;hudOn(true);for(const k in key)key[k]=0;u.look.y=u.look.p=0;$('#h3').textContent='';F.start(m);const n=Math.ceil(f.cnt);$('#cnt').hidden=!!m.free;$('#cnt').textContent=n;if(!m.free)tone(440,440,.09,.16);say(tip<1?'Zatáčejte ◀ ▶, na hraně můstku dejte Skok, před zatáčkou přibrzděte.':m.d,5200);store.set('kr-dh-tip',++tip)};
+const menu=()=>{F.stop();list();hudOn(false);$('#start').hidden=false;$('#end').hidden=true;$('#cap').classList.remove('show')};
+$('#mis').onclick=e=>{const b=e.target.closest('[data-m]');if(b)play(RACES.find(m=>m.id===b.dataset.m))};$('#menu1').onclick=$('#menu2').onclick=menu;$('#again').onclick=()=>play(cur);$('#next').onclick=()=>play(RACES[(RACES.indexOf(cur)+1)%RACES.length]);$('#rst').onclick=()=>F.reset();
+const camS=()=>{f.eyes=!f.eyes;$('#cam').classList.toggle('on',f.eyes);F.cut();store.set('kr-dh-oci',f.eyes)};$('#cam').onclick=camS;if(store.get('kr-dh-oci',false))camS();
+$('#shr').onclick=async()=>{const r=F.res,x=`Downhill z Komáří vížky, ${cur.n}: ${r.md>=0?MD[r.md]+', ':''}${val(cur,r.val)}. Zkusíte to líp?`,l=location.href.split('?')[0];try{if(navigator.share)await navigator.share({title:'Downhill z Komáří vížky',text:x,url:l});else{await navigator.clipboard.writeText(x+' '+l);$('#shr').textContent='Zkopírováno'}}catch(e){}};
+for(const [i,n] of [['#lft','l'],['#rgt','r'],['#brk','b'],['#jmp','j']]){const b=$(i);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);key[n]=1;b.classList.add('on')});for(const v of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(v,()=>{key[n]=0;b.classList.remove('on')});b.addEventListener('contextmenu',e=>e.preventDefault())}
+const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowDown:'b',s:'b',S:'b',ArrowUp:'p',w:'p',W:'p',' ':'j'};
+addEventListener('keydown',e=>{if(f.mode==='idle'||!$('#end').hidden)return;if(KM[e.key]){key[KM[e.key]]=1;e.preventDefault()}if((e.key==='c'||e.key==='C')&&!e.repeat)camS();if((e.key==='r'||e.key==='R')&&!e.repeat)F.reset();if(e.key==='Escape')menu()});addEventListener('keyup',e=>{if(KM[e.key])key[KM[e.key]]=0});addEventListener('blur',()=>{for(const k in key)key[k]=0});
+const pts=(a,b)=>{const p=$('#pts');p.firstElementChild.textContent=a;p.lastElementChild.textContent=b;p.classList.add('show');ptT=performance.now()+1300};
+const events=()=>{for(const e of f.ev.splice(0)){if(e[0]==='beep'){tone(440,440,.09,.16);$('#cnt').textContent=Math.ceil(f.cnt)}else if(e[0]==='go'){$('#cnt').textContent='Jeď!';if(!cur.free)tone(880,880,.11,.42);setTimeout(()=>$('#cnt').hidden=true,650)}
+ else if(e[0]==='hop')burst('lowpass',500,.10,.10);else if(e[0]==='land'){const i=e[1];if(e[2]>.12){burst('lowpass',210,clamp(i*.055,0,.5),.20);tone(78,42,clamp(i*.04,0,.32),.16);burst('highpass',2200,clamp(i*.008,0,.06),.07);F.bump(clamp(i*.10,0,1))}}
+ else if(e[0]==='pts'){const m=de(e[2],1)+' s ve vzduchu'+(e[3]>.35?', vytočení '+Math.round(e[3]*57)+'°':'')+(e[4]?', čistý dopad':'');if(cur.score)pts('+'+nf(e[1]),m);else if(e[2]>.75)pts(de(e[2],1)+' s','ve vzduchu')}
+ else if(e[0]==='crash'){burst('lowpass',300,.5,.5);tone(110,40,.3,.35);burst('bandpass',1400,.16,.25);say(e[1]+'. Za chvíli jedete dál.',1800)}else if(e[0]==='out')say('Mimo trať, vracím vás zpátky.',1800)
+ else if(e[0]==='split'){tone(990,990,.07,.12);const d=e[3],h=$('#h3');h.textContent=d===null?`${e[1]}. mezičas ${tm(e[2])}`:`${d<=0?'−':'+'}${de(Math.abs(d),2)} s proti rekordu`;h.className='df '+(d===null?'':d<=0?'g':'r')}}};
+const over=()=>{const r=F.res;if(shown||!r)return;shown=true;for(const k in key)key[k]=0;tone(660,660,.09,.14);tone(880,880,.09,.14,'sine',.15);tone(1320,1320,.10,.4,'sine',.30);setTimeout(()=>{if(!F.res)return;hudOn(false);$('#cap').classList.remove('show');$('#em').innerHTML=r.md>=0?`<i class="md m${r.md}"></i>${MD[r.md][0].toUpperCase()+MD[r.md].slice(1)}`:'';const m=cur;$('#et').textContent=m.free?'Dole!':m.score?`${nf(r.val)} bodů`:tm(r.val);$('#ed').textContent=`Nejvyšší rychlost ${nf(f.top*3.6)} km/h, nejdelší skok ${de(f.best,1)} s, ${f.crashes?`pády: ${f.crashes}`:'bez pádu'}.`;$('#er').textContent=m.free?'':r.rec?(r.old===null||r.old===undefined?'První zapsaný výsledek. Příště pojedete proti němu.':`Nový rekord! Předchozí byl ${val(m,r.old)}.`)+(r.md<2?` Zlato je ${m.score?'od '+nf(m.md[2])+' bodů':'do '+tm(m.md[2],0)}.`:''):`Váš rekord: ${val(m,r.old)}. Zlato je ${m.score?'od '+nf(m.md[2])+' bodů':'do '+tm(m.md[2],0)}.`;$('#shr').textContent='Pochlubit se';$('#shr').hidden=!!m.free;$('#end').hidden=false;$('#again').focus()},2100)};
+const hud=()=>{$('#h1').textContent=cur.score?nf(f.pts)+' b':cur.free?nf(f.v*3.6)+' km/h':tm(f.t,1);$('#h2').textContent=cur.free?`${nf(f.y)} m n. m.`:`${nf(f.v*3.6)} km/h · ${nf(f.y)} m n. m.`;$('#h4').textContent=`do cíle ${nf(Math.max(0,cur.b-f.s))} m`;$('#prog i').style.height=clamp(f.s/FIN*100,0,100)+'%';let p=0;while(p<PARTS.length-1&&PARTS[p+1][0]<=f.s)p++;if(p!==part&&f.mode==='ride'){part=p;if(f.t>3)say(PARTS[p][1],1900)}};
+/* ---- autopilot, used for testing and for the menu backdrop ---- */
+let auto=false;const drive=()=>{const v=f.v,la=clamp(v*.55,3,11),s=f.s,[x,z]=pos(clamp(s+la,0,LEN)),a=Math.atan2(x-f.x,-(z-f.z)),d=Math.atan2(Math.sin(a-f.hd),Math.cos(a-f.hd));key.l=d<-.045?1:0;key.r=d>.045?1:0;let lim=99;for(let i=2;i<v*2.2+6;i+=2){const h0=head(clamp(s+i-3,0,LEN)),h1=head(clamp(s+i+3,0,LEN)),k=Math.abs(h1-h0)/6,vm=Math.sqrt((auto===2?14:11.5)/Math.max(k,.004));lim=Math.min(lim,Math.sqrt(vm*vm+2*4.2*Math.max(0,i-3)))}key.b=v>Math.min(lim,auto===2?21:18)?1:0;key.p=1;if(f.air){key.l=key.r=0}};
+let hold=false,n=0;const v3=new w.T.Vector3;const tick=dt=>{time+=dt;L.place(time*2.5,0,time);if(f.mode!=='idle'){if(auto)drive();F.step(dt);events();if(Math.abs(u.look.y)>.001&&!u.drag&&f.v>4){u.look.y*=1-dt*1.2;u.look.p*=1-dt*1.2}F.camera(dt,u.look);if(++n%3===0){hud();map()}if(F.res)over()}
+ else{idle+=dt*(w.calm?0:6);const s=30+idle%(FIN-90),a=pos(s,Math.sin(s*.02)*2),b=pos(s+13);v3.set(a[0],0,a[1]);cam.fov=cam.aspect<1?74:62;cam.updateProjectionMatrix();cam.position.set(a[0],t.yc(s)+2.6,a[1]);cam.lookAt(b[0],t.yc(s+13)+1.1,b[1])}
+ t.update(dt,f.mode==='idle'?-999:f.s);hum();w.labels.on=false;w.update(dt,f.mode==='idle'?null:v3.set(f.x,f.y,f.z));const q=performance.now();if(capT&&q>capT){$('#cap').classList.remove('show');capT=0}if(ptT&&q>ptT){$('#pts').classList.remove('show');ptT=0}};
+let pt=performance.now();const loop=T_=>{requestAnimationFrame(loop);if(hold||document.hidden){pt=T_;hum();return}const dt=(T_-pt)/1000;pt=T_;tick(Math.min(.05,dt));w.draw();w.watch(dt)};
+$('#ld').textContent=`Z Vížky k lanovce, ${nf(LEN-30)} metrů po trati a ${nf(t.yc(4)-t.yc(FIN))} metrů převýšení. Vyberte si závod.`;$('.bar').hidden=true;$('#pick').hidden=false;requestAnimationFrame(loop);
+window.sim={w,F,L,t,drive,play:i=>play(RACES.find(m=>m.id===i)),hold:v=>hold=v,auto:v=>auto=v,tick,step:(d,k=1)=>{for(let i=0;i<k;i++)tick(d);w.draw()},look:u.look};
+if(q.get('zavod')&&RACES.some(m=>m.id===q.get('zavod')))sim.play(q.get('zavod'));
+}catch(e){fail(e,$)}
+</script>
+</body>
+</html>

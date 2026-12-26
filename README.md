@@ -19,6 +19,7 @@ Pak otevřete `http://localhost:8000`.
 - `index.html`: celá stránka
 - `simulace.html`: 3D jízda lanovkou
 - `paragliding.html`: hra Paragliding nad Krupkou
+- `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` trať, `sim/kolo.js` kolo a jízdní model, `sim/fanousci.js` diváci)
 - `map.json`: mapová data
 - `sim/dul.js`: pohyblivý 3D řez dolem v části Hornictví (bez WebGL 2 se ukáže původní kreslené schéma), `img/dul.jpg` je obrázek před načtením
 - `sim/`: 3D krajina (`krajina.js`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky

@@ -1,5 +1,5 @@
 /* Společné ovládání: rozhlížení, počasí, grafika */
-import {THEMES,QN,store} from './krajina.js?v=8';
+import {THEMES,QN,store} from './krajina.js?v=9';
 export const fail=(e,$)=>{console.error(e);const m=String(e&&e.message||e),L=$('#ld');if(/WebGL|old browser/i.test(m)){L.textContent='Tento prohlížeč na 3D krajinu nestačí. Zkuste prosím novější prohlížeč nebo jiný telefon.';return}
  L.textContent=navigator.onLine===false?'Jste bez připojení a krajina tu ještě není uložená. Připojte se a zkuste to znovu.':'Krajinu se nepodařilo spustit.';$('.bar').hidden=true;
  L.insertAdjacentHTML('afterend','<div class="row"><button class="go" id="znovu">Zkusit znovu</button></div><small id="det"></small>');$('#det').textContent='Podrobnosti: '+m.slice(0,140);$('#znovu').onclick=()=>location.reload()};

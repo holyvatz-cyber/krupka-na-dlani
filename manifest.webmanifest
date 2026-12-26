@@ -32,5 +32,51 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Cínový důl",
+   "url": "dul/",
+   "icons": [
+    {
+     "src": "dul/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Lanovka ve 3D",
+   "url": "simulace.html",
+   "icons": [
+    {
+     "src": "img/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Paragliding",
+   "url": "paragliding.html",
+   "icons": [
+    {
+     "src": "img/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Downhill",
+   "url": "downhill.html",
+   "icons": [
+    {
+     "src": "img/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }

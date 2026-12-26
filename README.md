@@ -21,6 +21,8 @@ Pak otevřete `http://localhost:8000`.
 - `paragliding.html`: hra Paragliding nad Krupkou
 - `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` trať, `sim/kolo.js` kolo a jízdní model, `sim/fanousci.js` diváci)
 - `map.json`: mapová data
+- `dul/`: samostatná celoobrazovková aplikace Cínový důl (`dul/texty.js` texty, obraz bere ze `sim/dul.js`)
+- `img/k-*.jpg`: obrázky čtyř karet „Zažijte Krupku ve 3D“ na úvodní stránce
 - `sim/dul.js`: pohyblivý 3D řez dolem v části Hornictví (bez WebGL 2 se ukáže původní kreslené schéma), `img/dul.jpg` je obrázek před načtením
 - `sim/`: 3D krajina (`krajina.js`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky
 - `vendor/`: knihovna three.js

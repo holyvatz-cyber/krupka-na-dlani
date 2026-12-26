@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cínový důl pod Krupkou</title>
+<meta name="description" content="Pohyblivý 3D řez krušnohorským cínovým dolem. Sledujte cestu rudy od žíly až po hotový cín.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/dul.jpg"><meta property="og:title" content="Cínový důl pod Krupkou"><meta property="og:description" content="Pohyblivý 3D řez dolem: žíla, sázení ohněm, koňský trejv, stoupa a huť.">
+<meta name="theme-color" content="#14110d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14110d;--pan:#1c1712;--ink:#f5eee1;--mut:#c4b8a5;--line:#3a3026;--och:#e8b23e;--ochi:#1f1600;--red:#a8432f;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 16px Inter,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--och);color:var(--ochi);font-weight:700}
+.btn.g{background:#2b231b;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;overflow:hidden;background:#cfdde4 url(../img/dul.jpg) 62% center/cover;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;cursor:grab}
+.live #stage canvas{opacity:1}#stage.drag canvas{cursor:grabbing}
+.pin{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;padding:0;display:grid;place-items:center;transition:opacity .25s}
+.pin i{font:700 16px/1 Inter,sans-serif;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fffdf8;color:#8f3524;border:2px solid var(--red);box-shadow:0 2px 9px #0008;transition:transform .15s}
+.pin span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;font:600 14px/1 Inter,sans-serif;background:#14110def;color:#fff;padding:8px 11px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin:hover span,.pin:focus-visible span{opacity:1}.pin:hover i{transform:scale(1.12)}
+.pin.off,.intro .pin,.open .pin{opacity:0;pointer-events:none;visibility:hidden}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(12px + var(--st)) 12px 0;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.top>*{display:flex;gap:7px;pointer-events:auto}
+.ib{height:46px;min-width:46px;border:0;border-radius:12px;background:#14110dd9;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 11px}
+#home{position:absolute;z-index:2;left:12px;top:calc(12px + var(--st));text-decoration:none;font-weight:600}#home{gap:5px}#home svg{margin-right:3px}.near #home,.open #home{visibility:hidden}@media(max-width:480px){#app:not(.intro) #home span{display:none}}
+.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib[aria-pressed=true]{background:var(--och);color:var(--ochi)}
+.ph{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#14110de6;font:600 15px/1.3 Inter,sans-serif;padding:10px 14px;border-radius:11px;pointer-events:none;transition:opacity .25s}
+.ph:empty,.intro .ph,.intro .top{opacity:0;pointer-events:none}
+#sheet{background:var(--pan);border-top:1px solid var(--line);padding:16px 18px calc(16px + var(--sb));max-height:46dvh;overflow:auto}
+.intro #sheet{display:none}
+#sheet .st{margin:0 0 6px;font-size:14px;font-weight:600;color:#f0a08c}
+#sheet h2{font-size:25px;display:flex;align-items:center;gap:10px}
+#sheet h2 i{flex:none;font:700 16px/1 Inter,sans-serif;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+#sheet p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dots{display:flex;gap:5px;margin:0 0 12px}.dots b{height:5px;flex:1;border-radius:3px;background:#453a2e;overflow:hidden}.dots b.on{background:var(--och)}.dots b u{display:block;height:100%;width:0;background:var(--och)}
+#intro{position:absolute;inset:0;display:grid;align-content:end;justify-items:start;padding:24px 22px calc(26px + var(--sb));background:linear-gradient(#14110d00 22%,#14110dcc 62%,#14110df5)}
+#intro h1{font-size:clamp(42px,11vw,76px);letter-spacing:-.025em;text-shadow:0 3px 24px #000a}
+#intro p{margin:12px 0 0;max-width:42ch;font-size:18px;color:#efe5d4}
+#intro .row{margin-top:20px}
+#ld{height:50px;display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:600;color:#efe5d4}#ld::before{content:'';width:22px;height:22px;border-radius:50%;border:3px solid #ffffff40;border-top-color:var(--och);animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+#menu{position:absolute;inset:0;background:#14110d8c;display:grid;justify-items:end}
+#menu>div{width:min(430px,100%);height:100%;background:var(--pan);border-left:1px solid var(--line);overflow:auto;overscroll-behavior:contain;padding:calc(12px + var(--st)) 18px calc(26px + var(--sb))}
+#menu header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#menu header h2{font-size:27px}
+#menu h3{font-size:21px;margin:26px 0 8px}
+#menu p{margin:0 0 10px;color:var(--mut)}#menu a{color:var(--och)}
+.pl{display:grid;gap:7px}.pl button{display:flex;align-items:center;gap:12px;text-align:left;min-height:50px;padding:8px 13px;border-radius:12px;border:1px solid var(--line);background:#241d17}
+.pl button i{flex:none;font:700 15px/1 Inter,sans-serif;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.pl button.on{border-color:var(--och)}
+dl{margin:0}dt{font-weight:700;margin-top:13px}dd{margin:2px 0 0;color:var(--mut)}
+@media(min-width:860px){#app{display:block}#stage{position:absolute;inset:0}#sheet{position:absolute;left:22px;bottom:22px;width:410px;max-height:calc(100dvh - 120px);border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:#1c1712f2}.ph{left:auto;right:22px;bottom:22px}.top{padding:calc(20px + var(--st)) 22px 0}#home{left:22px;top:calc(20px + var(--st))}#intro{padding:0 7vw 8vh;background:linear-gradient(75deg,#14110df2 8%,#14110d99 42%,#14110d00 70%)}#intro p{font-size:20px}}
+@media(max-height:480px) and (max-width:900px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 290px;display:grid}#stage{position:relative;inset:auto}#sheet{position:static;width:auto;max-height:none;border-radius:0;border:0;border-left:1px solid var(--line);padding:14px}.intro#app{grid-template-columns:minmax(0,1fr)}#intro h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="intro">
+ <main id="stage"><canvas id="c" role="img" aria-label="Pohyblivý trojrozměrný řez cínovým dolem: žíla, štola, šachta s koňmi, dobývka s ohněm, pinka, halda, dědičná štola, stoupa a huť"></canvas><div id="pins"></div>
+  <div class="top"><div><button class="ib" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Celý řez</button></div><div id="bar"></div></div><div class="ph" id="ph" aria-live="polite"></div></main>
+ <section id="sheet" aria-live="polite"></section>
+ <a class="ib" id="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Krupka<span>na dlani</span></a>
+ <div id="intro"><h1>Cínový důl pod&nbsp;Krupkou</h1><p>Koně táhnou okov z šachty, oheň láme skálu, voda drtí rudu. Podívejte se, jak se z hory dostal cín.</p><div id="ld">Otevírám důl…</div><div class="row" id="go" hidden><button class="btn" id="g1">Projít cestu rudy</button><button class="btn g" id="g2">Prozkoumat důl</button></div></div>
+ <div id="menu" hidden><div role="dialog" aria-modal="true" aria-label="Nabídka"><header><h2>Důl</h2><button class="ib" id="mx" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="row" style="margin:0 0 6px"><button class="btn" id="m1">Cesta rudy</button><button class="btn g" id="m2">Přehrát samo</button></div><p style="font-size:14px">Samočinné přehrávání běží dokola, dokud ho nezastavíte.</p>
+  <h3>Místa v dole</h3><div class="pl" id="pl"></div><h3>Hornický slovník</h3><dl id="gl"></dl>
+  <h3>O aplikaci</h3><p>Zjednodušené schéma skládá dohromady postupy z různých století. Není v měřítku a nezobrazuje jeden konkrétní důl.</p><p>Skutečnou štolu Starý Martin, pinky a hornickou stezku najdete v průvodci <a href="../#hornictvi">Krupka na dlani</a>.</p><p>3D zobrazení: three.js, licence MIT.</p><p>Zdař Bůh!</p></div></div>
+</div>
+<script type="module">
+import {HS,CR,GLOSS} from './texty.js';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),app=$('#app'),stage=$('#stage'),cv=$('#c'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sv=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('dul-'+k));localStorage.setItem('dul-'+k,JSON.stringify(v))}catch(e){return null}};
+let mine=null,on=null,step=-1,play=!calm,night=!!sv('noc'),snd=false,auto=0,at=0,raf=0,last=0,idle=0,intro=true;const pin={};
+/* ---- sound, made on the spot ---- */
+let ac=null,nb,amb,ambF;const ambient=()=>{if(!ac)return;const w={stoupa:[.10,900],dedicna:[.07,1300],dobyvka:[.05,500],hut:[.06,420],stezka:[.02,700]}[on]||[.018,600];amb.gain.setTargetAtTime(snd&&play&&!document.hidden?w[0]:0,ac.currentTime,.25);ambF.frequency.setTargetAtTime(w[1],ac.currentTime,.25)};
+const sndOn=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=nb;s.loop=true;amb=ac.createGain();amb.gain.value=0;ambF=ac.createBiquadFilter();ambF.type='lowpass';s.connect(ambF).connect(amb).connect(ac.destination);s.start()};
+const burst=(ty,f,v,l)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;q.type=ty;q.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);s.connect(q).connect(g).connect(ac.destination);s.start(n,Math.random());s.stop(n+l)},tone=(f,f2,v,l)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f2,n+l);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+l);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+l)};
+const hit=k=>{if(!snd||!ac)return;const p={ham:'zila',pick:'dobyvka',stamp:'stoupa',crash:'pinka'}[k],v=on===p?1:on?0:.16;if(!v)return;if(k==='stamp'){tone(120,48,.34*v,.16);burst('lowpass',700,.16*v,.10)}else if(k==='crash'){burst('lowpass',320,.9*v,2.4);tone(70,30,.4*v,1.2)}else{tone(k==='ham'?2350:1500,k==='ham'?2200:1300,.07*v,.11);burst('highpass',2600,.12*v,.05)}};
+/* ---- buttons ---- */
+const ic={play:'<path d="M8 5.5v13l11-6.5Z"/>',pause:'<path d="M8.5 5v14M15.5 5v14"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',snd:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5ZM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5ZM16 9.5l5 5M21 9.5l-5 5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const bar=()=>{const b=(k,i,l,p)=>`<button class="ib" data-x="${k}" aria-label="${l}" title="${l}"${p===undefined?'':` aria-pressed="${p}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></button>`;$('#bar').innerHTML=b('play',play?'pause':'play',play?'Zastavit pohyb':'Spustit pohyb')+b('night','moon','Noc',night)+b('snd',snd?'snd':'mute','Zvuk',snd)+b('menu','menu','Nabídka')};
+$('#bar').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;if(k==='menu')return menu(true);if(k==='play')play=!play;if(k==='night'){night=!night;sv('noc',night);mine&&mine.setNight(night)}if(k==='snd'){snd=!snd;if(snd&&!ac)sndOn();ac&&ac.resume()}bar();ambient();wake();$(`[data-x=${k}]`).focus({preventScroll:true})};
+/* ---- text panel ---- */
+const N=CR.length,card=()=>{const h=HS.find(x=>x.id===on),s=CR[step];$('#sheet').innerHTML=s?`<div class="dots" aria-hidden="true">${CR.map((_,i)=>`<b class="${i<step||i===step&&!auto?'on':''}">${i===step&&auto?'<u id="u"></u>':''}</b>`).join('')}</div><p class="st" style="margin:0 0 6px;color:#f0a08c">Cesta rudy, ${step+1}. zastavení z ${N}</p><h2><i>${HS.indexOf(h)+1}</i>${esc(h.n)}</h2><p>${esc(s[1])}</p><div class="row"><button class="btn g" data-s="${step-1}" ${step?'':'disabled'}>Zpět</button>${step<N-1?`<button class="btn" data-s="${step+1}">Další</button>`:'<button class="btn" data-s="-1">Dokončit</button>'}${auto?'<button class="btn g" data-a="0">Zastavit</button>':''}</div>`
+ :h?`<h2><i>${HS.indexOf(h)+1}</i>${esc(h.n)}</h2><p>${esc(h.d)}</p>`:`<h2>${auto?'Celý důl':'Vyberte si místo'}</h2><p>${auto?'Od hřebene s koňským trejvem až po huť ve městě.':'Klepněte na číslo v řezu, nebo projděte celou cestu rudy od žíly k cínu.'}</p><div class="row">${auto?'<button class="btn g" data-a="0">Zastavit</button>':'<button class="btn" data-s="0">Projít cestu rudy</button>'}</div>`;
+ $('#back').hidden=!on;app.classList.toggle('near',!!on);for(const k in pin)pin[k].classList.toggle('on',k===on);$('#pl').innerHTML=HS.map((x,i)=>`<button data-h="${x.id}" class="${x.id===on?'on':''}"><i>${i+1}</i>${esc(x.n)}</button>`).join('')};
+const go=(id,s=-1)=>{on=id;step=s;at=0;mine&&mine.focus(id,calm,!play);card();$('#sheet').scrollTop=0;fit();ambient();wake()};
+const enter=()=>{intro=false;app.classList.remove('intro');$('#intro').hidden=true;fit()};
+const tour=(i,a=0)=>{auto=a;if(a&&!play){play=true;bar()}enter();menu(false);i<0?go(null):go(CR[i][0],i)};
+document.addEventListener('click',e=>{const h=e.target.closest('[data-h]'),s=e.target.closest('[data-s]'),a=e.target.closest('[data-a]');if(h){auto=0;enter();menu(false);go(h.dataset.h)}else if(s){const i=+s.dataset.s;auto=0;i<0?go(null):go(CR[i][0],i);const b=$('#sheet .btn:not(.g)');b&&b.focus({preventScroll:true})}else if(a){auto=0;card()}});
+$('#g1').onclick=()=>tour(0);$('#g2').onclick=()=>tour(-1);$('#m1').onclick=()=>tour(0);$('#m2').onclick=()=>tour(0,1);$('#back').onclick=()=>{auto=0;const p=pin[on];go(null);if(p){p.classList.remove('off');p.focus({preventScroll:true})}};
+let mf=null;const menu=o=>{if(o===!$('#menu').hidden)return;$('#menu').hidden=!o;app.classList.toggle('open',o);if(o){mf=document.activeElement;$('#mx').focus()}else if(mf&&mf.isConnected)mf.focus({preventScroll:true})};$('#mx').onclick=()=>menu(false);$('#menu').addEventListener('pointerdown',e=>{if(e.target.id==='menu')menu(false)});
+$('#gl').innerHTML=GLOSS.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden)menu(false);else if(on)$('#back').click()}if(intro||!$('#menu').hidden||/^(BUTTON|A)$/.test(e.target.tagName)&&e.key===' ')return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){if(step>=0){const i=step+d;if(i>=0&&i<N){auto=0;go(CR[i][0],i)}}else if(mine){mine.drag(-d*70,0);wake()}}if(e.key===' '){e.preventDefault();$('[data-x=play]').click()}});
+/* ---- drawing ---- */
+const pins=()=>{for(const h of HS){const p=mine.project(h.id),b=pin[h.id];b.classList.toggle('off',!p[2]||on===h.id);if(p[2])b.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`}};
+const SHOW=['dobyvka','sachta','stoupa','zila',null];let si=0,sT=0;
+const frame=n=>{raf=0;if(!mine||document.hidden)return;const dt=Math.min(.1,(n-last)/1000||.016);last=n;if(intro&&play&&!$('#go').hidden){sT+=dt;if(sT>7){sT=0;mine.focus(SHOW[si++%SHOW.length])}}
+ if(auto&&!intro&&$('#menu').hidden&&play){at+=dt;const T=on?15:9,u=$('#u');if(u)u.style.width=Math.min(100,at/T*100)+'%';if(at>T){if(step<0)go(CR[0][0],0);else if(step<N-1)go(CR[step+1][0],step+1);else go(null)}}
+ mine.step(dt,play);pins();idle=play||mine.moving?0:idle+1;if(idle<12)loop()};
+const loop=()=>{if(!raf&&mine&&!document.hidden)raf=requestAnimationFrame(frame)},wake=()=>{idle=0;loop()};let fw=0,fh=0;const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(mine&&(w!==fw||h!==fh)){fw=w;fh=h;mine.resize();wake()}};
+document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
+/* drag to look around, tap to choose the nearest place */
+{let d=null;cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;stage.classList.add('drag');if(!on)$('#ph').textContent=''}if(d.m){mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});
+ const end=e=>{stage.classList.remove('drag');if(d&&!d.m&&e.type==='pointerup'&&mine&&!on){const b=cv.getBoundingClientRect();let q=64,k=null;for(const h of HS){const p=mine.project(h.id),l=Math.hypot(p[0]+b.left-e.clientX,p[1]+b.top-e.clientY);if(p[2]&&l<q){q=l;k=h.id}}if(k){auto=0;go(k)}}d=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
+/* ---- start ---- */
+const flat=()=>{mine=null;app.classList.remove('live');$('#ld').hidden=true;$('#go').hidden=false;$('#bar').querySelectorAll('[data-x=play],[data-x=night],[data-x=snd]').forEach(b=>b.remove());$('#ph').textContent='3D obraz tady nejde zobrazit, texty fungují.'};
+bar();card();
+(async()=>{try{const t=document.createElement('canvas').getContext('webgl2');if(!t)throw 0;const x=t.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('../sim/dul.js');mine=await M.createMine(cv,{calm,night,phase:s=>$('#ph').textContent=s,hit});cv.addEventListener('webglcontextlost',flat);
+ $('#pins').innerHTML=HS.map((h,i)=>`<button class="pin off" data-h="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('.pin').forEach(b=>pin[b.dataset.h]=b);mine.focus(on,true,!play);mine.step(.016,play);pins();app.classList.add('live');new ResizeObserver(fit).observe(stage);$('#ld').hidden=true;$('#go').hidden=false;$('#g1').focus({preventScroll:true});last=performance.now();loop()}catch(e){console.warn(e);flat()}})();
+</script>
+</body>
+</html>

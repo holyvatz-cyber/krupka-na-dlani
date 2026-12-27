@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Výprava do dolu</title>
 <meta name="description" content="Hra: starý havíř se nevrátil ze šichty. Vezměte lucernu a najděte ho v krupském cínovém dole.">
+<meta property="og:type" content="website"><meta property="og:title" content="Výprava do dolu"><meta property="og:description" content="Starý havíř se nevrátil ze šichty. Vezměte lucernu a najděte ho v krupském cínovém dole."><meta property="og:image" content="https://krupkanadlani.cz/img/vyprava.jpg">
 <meta name="theme-color" content="#0b0806">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="sim/oprava.js?v=13"></script>
+<script src="pocitadlo.js?v=13"></script>
 <style>
 :root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08b0;--ba:#ff7a4d;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -58,7 +61,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0 4px}.min{display:grid;grid
  <small>Příběh je vymyšlený. Jména štol a šachet jsou skutečná krupská, podoba chodeb ne. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
 <div id="konec" hidden><div class="box"><h2 id="kt"></h2><p id="kp"></p><div class="min" id="km"></div><div class="row"><button class="go" id="kz">Hrát znovu</button><button id="kn">Kapitoly</button><button id="ks">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createPodzemi} from './sim/podzemi3d.js';import {zvuk} from './sim/zvuk3d.js';import {KAPITOLY,NEROSTY} from './sim/vyprava.js';
+import {createPodzemi} from './sim/podzemi3d.js?v=13';import {zvuk} from './sim/zvuk3d.js?v=13';import {KAPITOLY,NEROSTY} from './sim/vyprava.js?v=13';
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();let E,mode='menu',raf=0,last=0,kap=0,co=null,ceka=0,jdu=0,recT=0,kap0=0,ts=0,stuj=0;
 const icS=()=>{$('#snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z"/>${Z.on?'<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="m16 9.500 5 5M21 9.500l-5 5"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',Z.on)};icS();$('#snd').onclick=()=>{Z.prepni();icS()};
@@ -97,7 +100,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Z.ac)Z.
 const fail=e=>{console.error(e);const m=String(e&&e.message||e),L=$('#ld');$('.bar').hidden=true;if(/WebGL/i.test(m)){L.textContent='Tento prohlížeč na 3D důl nestačí. Zkuste prosím novější prohlížeč nebo jiný telefon.';return}L.textContent=navigator.onLine===false?'Jste bez připojení a důl tu ještě není uložený. Připojte se a zkuste to znovu.':'Důl se nepodařilo otevřít.';L.insertAdjacentHTML('afterend','<div class="row"><button class="go" onclick="location.reload()">Zkusit znovu</button></div><small id="det"></small>');$('#det').textContent='Podrobnosti: '+m.slice(0,140)};
 try{E=await createPodzemi(cv,{calm,progress:p=>{$('#lb').style.width=p*100+'%'},thud:s=>Z.nz('lowpass',260+Math.random()*200,.10+Math.min(.25,s),.13)});window.sim=E;H.E=E;
  for(const k of KAPITOLY)k.priprav&&k.priprav(E,H,Z);await E.uroven('u1');E.postav('vchod',.3,0);E.st.lampa=1;await E.priprav();$('#lb').style.width='100%';
- window.hra={H,Z,spust,tick,krok,get mode(){return mode},set jdu(v){jdu=v},get co(){return co},get kap(){return kap},stop(){stuj=1},vez,ulo,menu};$('#ld').hidden=$('.bar').hidden=true;$('#pick').hidden=false;$('#start').classList.add('rd');menu();cv.addEventListener('webglcontextlost',()=>location.reload());last=performance.now();loop()}catch(e){fail(e)}
+ window.hra={H,Z,spust,tick,krok,get mode(){return mode},set jdu(v){jdu=v},get co(){return co},get kap(){return kap},stop(){stuj=1},vez,ulo,menu};$('#ld').hidden=$('.bar').hidden=true;$('#pick').hidden=false;$('#start').classList.add('rd');menu();cv.addEventListener('webglcontextlost',()=>location.reload());last=performance.now();loop()}catch(e){if(/WebGL/i.test(e)||!window.oprava||!await window.oprava())fail(e)}
 </script>
 </body>
 </html>

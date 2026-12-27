@@ -46,6 +46,17 @@
    ]
   },
   {
+   "name": "Den havíře",
+   "url": "havir.html",
+   "icons": [
+    {
+     "src": "img/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Lanovka ve 3D",
    "url": "simulace.html",
    "icons": [

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Výprava do dolu</title>
+<meta name="description" content="Hra: starý havíř se nevrátil ze šichty. Vezměte lucernu a najděte ho v krupském cínovém dole.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="img/ikona-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08b0;--ba:#ff7a4d;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0806;color:var(--on);font:16px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,a.b{font:600 16px/1.2 Inter,system-ui,sans-serif;color:var(--on);background:#2b2018;border:1px solid #ffffff30;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--och);outline-offset:3px}
+.go{background:var(--och);border-color:var(--och);color:#231603}.big{font-size:18px;min-height:56px;padding:0 26px}
+h1,h2{font:800 32px/1.05 Bitter,Georgia,serif;margin:0 0 10px;letter-spacing:-.02em}
+#top{position:fixed;left:12px;right:12px;top:calc(12px + var(--st));display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:5}
+#top button{pointer-events:auto;width:46px;min-height:46px;padding:0;background:var(--gl);flex:none;display:grid;place-items:center}
+#top svg,#jit svg,#akc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ukol{flex:1;text-align:center;font-weight:600;font-size:15px;line-height:1.35;text-shadow:0 1px 6px #000,0 0 14px #000;padding:11px 2px 0;transition:opacity .5s}
+#rec{position:fixed;left:50%;translate:-50% 0;bottom:calc(196px + var(--sb));width:min(560px,calc(100vw - 32px));text-align:center;pointer-events:none;z-index:4;font-size:17px;line-height:1.4;text-shadow:0 1px 5px #000,0 0 16px #000,0 0 2px #000;opacity:0;transition:opacity .35s}#rec.on{opacity:1}#rec b{color:var(--och)}
+#jit{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--sb));width:92px;height:92px;border-radius:50%;background:#140d08a0;border:2px solid #ffffff55;display:grid;place-items:center;align-content:center;gap:1px;z-index:5;touch-action:none;font-size:15px;padding:0}#jit svg{width:32px;height:32px}#jit.dn{background:#f0b44ad9;color:#231603;border-color:#ffe0a0}#jit.puls{animation:pu 1.2s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 14px #f0b44a40;border-color:var(--och)}}
+#akc{position:fixed;left:50%;translate:-50% 0;bottom:calc(38px + var(--sb));z-index:5;min-height:56px;padding:0 24px;box-shadow:0 6px 24px #000a}
+@media(max-width:560px){#akc{left:16px;translate:none;max-width:calc(100vw - 140px)}#akc.str{left:50%;translate:-50% 0}}
+#mer{position:fixed;left:50%;translate:-50% 0;bottom:calc(120px + var(--sb));width:min(330px,72vw);z-index:4;text-align:center;font-weight:600;font-size:15px;text-shadow:0 1px 6px #000;pointer-events:none}#mer i{display:block;position:relative;height:12px;border-radius:8px;background:#140d08c0;border:1px solid #ffffff50;overflow:hidden;margin-top:7px}#mer i u{position:absolute;inset:0 auto 0 0;background:var(--och)}#mer i u.ru{width:12px;margin-left:-6px;background:#fff;border-radius:6px;box-shadow:0 0 0 2px #140d08}#mer i s{position:absolute;top:0;bottom:0;background:#6fcf7dcc}
+#bod{position:fixed;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}#bod i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:2.5px solid #ffe7b8;box-shadow:0 0 14px #f0b44a,inset 0 0 8px #f0b44a90;animation:bo 1.4s infinite}@keyframes bo{50%{scale:1.25;opacity:.65}}
+@keyframes pz{from{scale:.3;opacity:1}to{scale:1.5;opacity:0}}.pz{position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;border:4px solid #ffd98a;z-index:3;pointer-events:none;animation:pz .65s ease-out forwards}.pz.ja{border-color:#fff;width:80px;height:80px;margin:-40px}
+#clona{position:fixed;inset:0;background:#070504;z-index:7;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s}#clona.on{opacity:1}#clona.bila{background:#efe9dd;color:#2a1c10}#clona.bila p{color:#5a4632}#clona div{max-width:460px}#clona p{color:var(--mu);font-size:18px;margin:0}#clona h2{font-size:40px}
+#start,#konec,#nal{position:fixed;inset:0;z-index:10;overflow:auto;display:grid;place-items:end center;padding:max(16px,var(--st)) 16px calc(16px + var(--sb));background:linear-gradient(#0b080600 20%,#0b0806c0 70%)}
+#start:not(.rd){background:#0b0806 url(img/vyprava.jpg) 50% 30%/cover}
+.box{width:min(520px,100%);background:#1a120ce0;border:1px solid #ffffff22;border-radius:20px;padding:20px;box-shadow:0 18px 60px #000a}.box p{color:var(--mu);margin:0 0 14px}.box small{display:block;color:#a99b86;font-size:13.5px;margin-top:14px}.box small a{color:inherit}.hm{color:var(--mu);text-decoration:none;font-weight:600;font-size:15px;display:inline-block;margin-bottom:8px}
+.bar{height:6px;border-radius:4px;background:#ffffff22;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--och);transition:width .3s}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#kap{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}#kap button{min-height:44px;padding:0 13px;font-size:14.5px}#kap button[disabled]{opacity:.4;cursor:default}
+summary{cursor:pointer;font-weight:600;padding:12px 0 4px}.min{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 14px}.min i{aspect-ratio:1;border-radius:10px;background:#0006 50%/86% no-repeat;filter:grayscale(1) brightness(.3)}.min i.y{filter:none;background-color:#ffffff12}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle,#0000 35%,#100 95%)}
+@media(max-height:480px){#rec{bottom:calc(96px + var(--sb))}#mer{bottom:calc(84px + var(--sb))}#start,#konec{place-items:center}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Pohled do dolu"></canvas><div id="vig"></div><div id="bod" hidden><i></i></div>
+<div id="top" hidden><button id="zpet" aria-label="Zpět do nabídky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7"/></svg></button><div id="ukol" aria-live="polite"></div><button id="snd" aria-label="Zvuk"></button></div>
+<div id="rec" aria-live="polite"></div>
+<div id="mer" hidden><span></span><i><s></s><u></u></i></div>
+<button id="akc" class="go" hidden></button>
+<button id="jit" hidden aria-label="Jít dopředu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c2 0 2.600 2 2.400 4.500C10.200 11 9.800 12 8 12s-2.500-1.500-2.500-4S6 4 8 4ZM6.300 14.500h3.200c.3 2-.2 3.500-1.500 3.500s-2-1.500-1.700-3.500ZM16 7c2 0 2.600 2 2.400 4.500-.2 2.500-.6 3.500-2.400 3.500s-2.500-1.500-2.500-4S14 7 16 7ZM14.300 17.500h3.200c.3 2-.2 3.500-1.500 3.500s-2-1.500-1.700-3.500Z"/></svg>Jít</button>
+<div id="clona"><div><h2></h2><p></p></div></div>
+<div id="start"><div class="box"><a class="hm" href="./">‹ Krupka na dlani</a><h1>Výprava do dolu</h1><p id="ld">Rozsvěcím lampy…</p><div class="bar"><i id="lb"></i></div>
+ <div id="pick" hidden><p>Starý havíř Vendelín se nevrátil ze šichty. Vezměte lucernu a najděte ho.</p><div class="row"><button class="go big" id="hrat">Vejít do štoly</button></div><div id="kap"></div>
+ <details><summary>Jak se hraje</summary><p>Držte <b>Jít</b> a půjdete tam, kam se díváte. Tahem prstu se rozhlížíte. Co se dá vzít nebo použít, to se rozsvítí kroužkem.</p><p>Na počítači: šipky nebo W A S D, myší se rozhlížíte, mezerník použije věc.</p></details>
+ <small>Příběh je vymyšlený a důl nezobrazuje jedno skutečné místo. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
+<div id="konec" hidden><div class="box"><h2 id="kt"></h2><p id="kp"></p><div class="min" id="km"></div><div class="row"><button class="go" id="kz">Hrát znovu</button><button id="kn">Kapitoly</button><button id="ks">Pochlubit se</button></div></div></div>
+<script type="module">
+import {createPodzemi} from './sim/podzemi3d.js';import {zvuk} from './sim/zvuk3d.js';import {KAPITOLY,NEROSTY} from './sim/vyprava.js';
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();let E,mode='menu',raf=0,last=0,kap=0,co=null,ceka=0,jdu=0,recT=0,kap0=0,ts=0;
+const icS=()=>{$('#snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z"/>${Z.on?'<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="m16 9.500 5 5M21 9.500l-5 5"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',Z.on)};icS();$('#snd').onclick=()=>{Z.prepni();icS()};
+/* what the chapters can use */
+const ulo=()=>store.get('kr-vyprava',{k:0,n:{}});
+const H={calm,ukol(t){const u=$('#ukol');if(u.textContent!==t){u.style.opacity=0;setTimeout(()=>{u.textContent=t;u.style.opacity=1},u.textContent?260:0)}},rekni(t,s=4){const r=$('#rec');r.innerHTML=t;r.classList.add('on');recT=s},mlc(){recT=.01},
+ akce(t,f,str){const a=$('#akc');H.af=t?f:null;H.at=t;a.hidden=!t;if(t){if(a.textContent!==t)a.textContent=t;a.classList.toggle('str',!!str)}},merak(t,v=0,a=0,b=0,ruc=0){const m=$('#mer');m.hidden=t===null;if(t===null)return;m.firstChild.textContent=t;const [z,u]=m.lastChild.children;u.className=ruc?'ru':'';if(ruc){u.style.width='';u.style.left=clamp(v,.02,.98)*100+'%'}else{u.style.left='0';u.style.width=clamp(v,0,1)*100+'%'}z.style.left=a*100+'%';z.style.width=(b-a)*100+'%'},
+ jit(v,p){$('#jit').hidden=!v;$('#jit').classList.toggle('puls',!!p);if(!v){jdu=0;$('#jit').classList.remove('dn')}},clona(h,p,b){const c=$('#clona');if(h!==null)c.classList.toggle('bila',!!b);if(h===null){c.classList.remove('on');return}c.querySelector('h2').textContent=h||'';c.querySelector('p').textContent=p||'';c.classList.add('on')},vin(v){$('#vig').style.opacity=v},
+ mer(){const u=ulo();return Object.keys(u.n).length},nerost(k){const u=ulo(),nw=!u.n[k];u.n[k]=1;store.set('kr-vyprava',u);Z.nalez();const N=NEROSTY[k];H.rekni(`<b>${N.n}</b> ${N.t}`,7);return nw},mam:k=>!!ulo().n[k],pulz(p,ja){const e=document.createElement('div');e.className='pz'+(ja?' ja':'');e.style.left=p[0]+'px';e.style.top=p[1]+'px';document.body.append(e);setTimeout(()=>e.remove(),700)},tah:null,klep:null,get jdu(){return jdu},vibr(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}};
+/* chapters are generators: yield seconds or a condition */
+const krok=dt=>{let i=0;while(co&&i++<20){if(typeof ceka==='function'){if(!ceka(dt))return}else if(ceka>0){ceka-=dt;if(ceka>0)return}const c=co,r=c.next();if(co!==c){dt=0;continue}if(r.done){co=null;dalsi();return}ceka=r.value??0;dt=0}};
+const spust=(i,bod=0)=>{kap=i;kap0=bod;H.akce(null);H.merak(null);H.jit(0);H.ukol('');H.mlc();H.tah=H.klep=H.tik=H.pust=H.stisk=null;H.kt=0;H.vlast=0;H.vz1=0;H.stale=null;H.vin(0);E.veci.length=0;E.zaves=null;E.RU.l=E.RU.p=null;E.hR.visible=false;E.krum.visible=E.kbel.visible=E.mlat.visible=false;E.lucerna=1;E.permik(null);Object.assign(E.st,{trest:0,hukot:0,fov:0,hz:0,barva:1,dym:.02,zar:.5,ohen:0,ohenV:1,heat:0,char:0,broke:0,voda:0,niz:0,sila:1,lampyK:1,hemi:0,bezLucerny:0,hak:null,svetlo:null,expo:1.5,kape:1.2,dohled:34,tahX:0,tahZ:0,mlhaD:7,denI:6});Object.assign(E.P1,{oci:1.56,vm:1.75,zamek:0,jinak:0,naklon:0});Z.ticho();mode='play';$('#start').hidden=$('#konec').hidden=true;$('#top').hidden=false;ceka=0;co=KAPITOLY[i].hra(E,H,Z,bod);const u=ulo();if(i>u.k){u.k=i;store.set('kr-vyprava',u)}};
+H.znovu=(b,t)=>{const i=kap;ceka=0;co=(function*(){Z.uf();H.clona('',t);yield 1.9;spust(i,b)})();H.jit(0);H.akce(null);H.merak(null)};
+const dalsi=()=>{if(kap+1<KAPITOLY.length)spust(kap+1);else konec()};
+const konec=()=>{mode='konec';H.jit(0);H.akce(null);$('#top').hidden=true;H.clona(null);const n=H.mer();$('#kt').textContent='Vendelín je venku';$('#kp').textContent=n<6?`Našli jste ${n} ze 6 krupských nerostů. Ty zbylé čekají v postranních chodbách.`:'Našli jste všech 6 krupských nerostů. Sbírka je kompletní.';nerK('#km');const u=ulo();u.hotovo=1;store.set('kr-vyprava',u);$('#konec').hidden=false};
+const nerK=s=>{const u=ulo();$(s).innerHTML=Object.keys(NEROSTY).map(k=>`<i class="${u.n[k]?'y':''}" title="${NEROSTY[k].n}" style="background-image:url(${NEROSTY[k].o||''})"></i>`).join('')};
+const menu=()=>{mode='menu';co=null;H.jit(0);H.akce(null);H.merak(null);H.clona(null);$('#rec').classList.remove('on');$('#top').hidden=true;$('#konec').hidden=true;Z.ticho();const u=ulo();$('#kap').innerHTML=u.k?KAPITOLY.map((k,i)=>`<button data-i="${i}" ${i<=u.k||u.hotovo?'':'disabled'}>${i+1}. ${k.n}</button>`).join(''):'';$('#hrat').textContent=u.k&&!u.hotovo?`Pokračovat: ${KAPITOLY[u.k].n}`:'Vejít do štoly';$('#start').hidden=false};
+$('#zpet').onclick=menu;$('#kn').onclick=menu;$('#kz').onclick=()=>spust(0);$('#hrat').onclick=()=>{Z.start();const u=ulo();spust(u.hotovo?0:u.k)};$('#kap').onclick=e=>{const b=e.target.closest('button');if(b){Z.start();spust(+b.dataset.i)}};
+$('#ks').onclick=async()=>{const t=`Našli jsme havíře Vendelína v krupském dole a ${H.mer()} ze 6 nerostů. Zkusíte to taky?`,u='https://holyvatz-cyber.github.io/krupka-na-dlani/vyprava.html';try{if(navigator.share)await navigator.share({title:'Výprava do dolu',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('#ks').textContent='Zkopírováno'}}catch(e){}};
+/* fingers, mouse, keys */
+const F=new Map,kl={};const vez=()=>{if($('#akc').hidden||!H.af)return;const f=H.af;f()};$('#akc').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();Z.start();H.akDn=1;vez()});addEventListener('pointerup',()=>{H.akDn=0});addEventListener('pointercancel',()=>{H.akDn=0});$('#akc').addEventListener('click',e=>{if(e.detail===0)vez()});
+const dn=(e,w)=>{Z.start();F.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),w,m:0});if(w)jdu=1};
+const mv=e=>{const f=F.get(e.pointerId);if(!f||mode!=='play')return;const dx=e.clientX-f.x,dy=e.clientY-f.y;f.x=e.clientX;f.y=e.clientY;f.m=Math.max(f.m,Math.hypot(f.x-f.x0,f.y-f.y0));if(f.m<6)return;if(H.tah&&!f.w&&H.tah(f.x,f.y,dx,dy,f)===true)return;E.rozhled(dx,dy)};
+const upp=e=>{const f=F.get(e.pointerId);if(!f)return;F.delete(e.pointerId);if(f.w){jdu=0;$('#jit').classList.remove('dn')}else if(f.m<9&&performance.now()-f.t<450&&mode==='play'){if(H.klep&&H.klep(f.x0,f.y0)===true)return;const v=E.nejbliz();if(v){const p=E.project(v.p);if(Math.hypot(p[0]-f.x0,p[1]-f.y0)<110)vez()}}if(H.pust)H.pust(f)};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);dn(e,0);if(H.stisk)H.stisk(e.clientX,e.clientY)});$('#jit').addEventListener('pointerdown',e=>{e.preventDefault();$('#jit').setPointerCapture(e.pointerId);$('#jit').classList.add('dn');dn(e,1)});for(const o of[cv,$('#jit')]){o.addEventListener('pointermove',mv);o.addEventListener('pointerup',upp);o.addEventListener('pointercancel',upp);o.addEventListener('contextmenu',e=>e.preventDefault())}
+addEventListener('keydown',e=>{if(mode!=='play')return;const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)&&!/^BUTTON|^A$/.test(e.target.tagName))e.preventDefault();if((k===' '||k==='e')&&!e.repeat&&!/^BUTTON|^A$/.test(e.target.tagName)){H.akDn=1;if(!$('#akc').hidden)vez();else if(H.klep)H.klep(innerWidth/2,innerHeight/2)}kl[k]=1});addEventListener('keyup',e=>{const k=e.key.toLowerCase();kl[k]=0;if(k===' '||k==='e')H.akDn=0});addEventListener('blur',()=>{for(const k in kl)kl[k]=0;jdu=0});
+H.kl=kl;
+const tick=dt=>{const kv=(kl.w||kl.arrowup?1:0)-(kl.s||kl.arrowdown?.7:0),kt=(kl.a||kl.arrowleft?1:0)-(kl.d||kl.arrowright?1:0);if(kt&&mode==='play'&&!H.kt)E.P1.yaw+=kt*dt*2.1,E.P1.otoc=0;H.kx=kt;const v=$('#jit').hidden?0:clamp(jdu+kv,-1,1);H.v=v;
+ if(mode==='play'){krok(dt);if(H.stale&&mode==='play')H.stale(dt);if(H.tik&&mode==='play')H.tik(dt)}
+ E.update(dt,mode==='play'?v:0);if(E.P1.krok>.78){E.P1.krok=0;Z.krok(E.P1.vm>2.4?1.5:1)}if(E.P1.naraz)E.P1.naraz=0;const cp=E.cam.position;Z.L.pos=[cp.x,cp.y,cp.z];Z.L.yaw=E.P1.yaw;
+ if(recT>0&&(recT-=dt)<=0)$('#rec').classList.remove('on');
+ if(mode==='play'&&!H.vlast){const n=E.nejbliz(),b=$('#bod');b.hidden=!n;if(n){const p=E.project(n.p);b.style.transform=`translate(${p[0]}px,${p[1]}px)`;b.style.display=p[2]?'':'none';if(H.at!==n.t||H.af!==n.f)H.akce(n.t,n.f);H.zv=1}else if(H.zv){H.zv=0;H.akce(null)}}else $('#bod').hidden=true;
+ ts-=dt;if(ts<0){ts=1.5+Math.random()*4;const a=Math.random()*6.28;Z.kapka({p:[cp.x+Math.cos(a)*4,0,cp.z+Math.sin(a)*4]})}};
+const frame=n=>{raf=0;if(document.hidden)return;const dt=Math.min(.1,(n-last)/1000||.016);last=n;tick(dt);E.draw();E.jede(dt);loop()},loop=()=>{if(!raf&&E&&!document.hidden)raf=requestAnimationFrame(frame)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Z.ac)Z.ac.suspend();jdu=0}else{last=performance.now();if(Z.ac)Z.ac.resume();loop()}});let rw=0;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>E&&E.resize(),120)});
+const fail=e=>{console.error(e);const m=String(e&&e.message||e),L=$('#ld');$('.bar').hidden=true;if(/WebGL/i.test(m)){L.textContent='Tento prohlížeč na 3D důl nestačí. Zkuste prosím novější prohlížeč nebo jiný telefon.';return}L.textContent=navigator.onLine===false?'Jste bez připojení a důl tu ještě není uložený. Připojte se a zkuste to znovu.':'Důl se nepodařilo otevřít.';L.insertAdjacentHTML('afterend','<div class="row"><button class="go" onclick="location.reload()">Zkusit znovu</button></div><small id="det"></small>');$('#det').textContent='Podrobnosti: '+m.slice(0,140)};
+try{E=await createPodzemi(cv,{calm,progress:p=>{$('#lb').style.width=p*100+'%'},thud:s=>Z.nz('lowpass',260+Math.random()*200,.10+Math.min(.25,s),.13)});window.sim=E;H.E=E;
+ for(const k of KAPITOLY)k.priprav&&k.priprav(E,H,Z);await E.uroven('u1');E.postav('vchod',.3,0);E.st.lampa=1;await E.priprav();$('#lb').style.width='100%';
+ window.hra={H,Z,spust,tick,krok,get mode(){return mode},set jdu(v){jdu=v},get co(){return co},get kap(){return kap},stop(){raf=1},vez,ulo,menu};$('#ld').hidden=$('.bar').hidden=true;$('#pick').hidden=false;$('#start').classList.add('rd');menu();cv.addEventListener('webglcontextlost',()=>location.reload());last=performance.now();loop()}catch(e){fail(e)}
+</script>
+</body>
+</html>

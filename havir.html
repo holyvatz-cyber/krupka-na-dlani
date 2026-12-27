@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Šichta havíře</title>
-<meta name="description" content="Hra: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Čtyři šichty z pohledu horníka.">
+<meta name="description" content="Hra: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Jedna mistrovská šichta z pohledu horníka.">
 <meta property="og:type" content="website"><meta property="og:title" content="Šichta havíře"><meta property="og:description" content="Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Hra z pohledu horníka v krupském cínovém dole."><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/havir.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120d09">
 <link rel="icon" href="img/ikona-192.png">
@@ -19,9 +19,8 @@ canvas#c{cursor:default;opacity:0;transition:opacity 1.2s}.on canvas#c{opacity:1
 button,a.b{background:#2b2018;border-color:#ffffff2e}
 .box p,.box small,.hm,.mis span span,.box small a{color:var(--mu)}.box small{color:#a99b86}
 .mis button{background:#2a1f17}.mis button[disabled]{opacity:.5;cursor:default}.mis button[disabled]:hover{border-color:#ffffff30}
-#start,#end,#ukol{position:fixed;inset:0;display:grid;place-items:center;padding:max(16px,var(--st)) 16px;overflow:auto;z-index:10;background:linear-gradient(#0b080655,#0b0806b0)}
+#start,#end{position:fixed;inset:0;display:grid;place-items:center;padding:max(16px,var(--st)) 16px;overflow:auto;z-index:10;background:linear-gradient(#0b080655,#0b0806b0)}
 #start:not(.rd){background:#0b0806 url(img/havir.jpg) 50% 35%/cover}
-#ukol{place-items:end center;padding-bottom:calc(20px + var(--sb));background:linear-gradient(#0b080600 30%,#0b0806c9 72%)}
 .box{box-shadow:0 18px 60px #000a}
 /* heads-up */
 .top{align-items:center!important}
@@ -56,7 +55,6 @@ button,a.b{background:#2b2018;border-color:#ffffff2e}
 #cap{z-index:4;background:#140d08c9!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(460px,calc(100vw - 32px))!important;text-align:center!important;top:calc(70px + var(--st))!important;bottom:auto!important;font-size:15px!important;padding:9px 14px!important}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at 50% 45%,#0000 25%,#0a0502e0 85%)}
 /* result */
-.hv{display:flex;gap:4px;margin:2px 0 10px}.hv svg{width:46px;height:46px;fill:#ffffff14;stroke:#ffffff45;stroke-width:1.4}.hv .y{fill:var(--och);stroke:#ffe0a0;animation:pop .5s}
 .ci{width:150px;height:150px;flex:none;background:url(sim/havir/cin.webp) 0 0/400% 100%}.res{display:flex;align-items:center;gap:14px}.res>div{flex:1}
 .res #eu{white-space:nowrap}.res .big2{display:block;font:800 46px/1 Bitter,Georgia,serif;color:var(--och)}
 .pol{display:flex;gap:6px;margin:0 0 14px}.pol i{flex:1;max-width:84px;aspect-ratio:1;border-radius:10px;background:#0006 url(sim/havir/cin.webp) 0 0/400% 100%;filter:brightness(.28) grayscale(1)}.pol i.y{filter:none;background-color:#ffffff12}
@@ -78,36 +76,25 @@ button,a.b{background:#2b2018;border-color:#ffffff2e}
 <div id="act" hidden><button class="go" id="actb"></button></div>
 <div id="tabs" hidden></div>
 <div id="start"><div class="box wide"><a class="hm" href="./">‹ Krupka na dlani</a><h1>Šichta havíře</h1><p id="ld">Sestupuji do dolu…</p><div class="bar"><i id="lb"></i></div>
- <div id="pick" hidden><div class="pol" id="pol" aria-label="Police s cínovým nádobím"></div><div class="mis" id="mis"></div>
+ <div id="pick" hidden><p style="margin:0 0 14px">Lámejte cínovou rudu, a přitom hlídejte vodu, vzduch i světlo. Za rudu si odlijete nádobí na polici.</p><div class="pol" id="pol"></div><p id="rek" hidden></p><div class="row" style="margin:0 0 14px"><button class="go big" id="ub">Začít šichtu</button></div>
  <details><summary>Jak se hraje</summary><p>Dole přecházíte mezi místy v dole. Kroužek kolem každého ukazuje, kolik zbývá světla a vzduchu a jak vysoko je voda.</p><p><b>Čelba:</b> klepněte na skálu, když se kroužek stáhne k puklině. <b>Voda:</b> táhněte pákou dolů a nahoru, nebo jen klepejte. <b>Vzduch:</b> držte, dokud se měch nenaplní, a pusťte. <b>Kahan:</b> držte a dolévejte olej k zelené značce. <b>Oheň:</b> zapalte dřevo a polijte skálu ve chvíli, kdy je nejžhavější.</p><p>Na klávesnici: 1 až 5 mění místo, mezerník pracuje.</p></details>
  <small>Hra je zjednodušená, skládá dohromady postupy z různých století a neukazuje jeden konkrétní důl. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
-<div id="ukol" hidden><div class="box"><p style="margin:0 0 4px;color:var(--och);font-weight:600" id="un"></p><h2 id="ut"></h2><p id="ud"></p><div class="row"><button class="go big" id="ub">Zdař Bůh, jdu na to</button></div></div></div>
-<div id="end" hidden><div class="box"><div class="res"><div><h2 id="et"></h2><div class="hv" id="eh"></div><span class="big2" id="eo"></span> <span id="eu"></span></div><div class="ci" id="ec"></div></div><p id="ed" style="margin-top:14px"></p><p id="ef"></p><div class="row"><button class="go" id="nx">Další šichta</button><button id="ag">Znovu</button><button id="mn">Šichty</button><button id="shr">Pochlubit se</button></div></div></div>
+<div id="end" hidden><div class="box"><div class="res"><div><h2 id="et"></h2><span class="big2" id="eo"></span> <span id="eu"></span></div><div class="ci" id="ec"></div></div><div class="pol" id="eh" style="margin:14px 0 0"></div><p id="ed" style="margin-top:12px"></p><p id="ef"></p><div class="row"><button class="go" id="ag">Ještě jednou</button><button id="mn">Zpět</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
 import {createHavir,MISTA} from './sim/havir3d.js?v=10';
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,Q=new URLSearchParams(location.search);
-/* ---------- the four shifts; numbers = how fast things get worse in one second ---------- */
-const DNY=[
- {n:'První šichta',s:'Žíla a kahan',T:75,m:['celba','kahan'],lamp:1/40,voda:0,vzduch:0,g:[60,120,170],zivot:1.5,
-  d:'Hutman vám dal mlátek, želízko a kahan. Sledujte žílu: tmavé krystaly jsou cínovec, ruda, ze které se taví cín. Klepněte vždy ve chvíli, kdy se kroužek stáhne k puklině.',
-  z:'Odlili jste cínovou lžíci.',f:'Cínovec je těžký. Stoupa rudu rozdrtila, voda v prádle odplavila lehčí hlušinu a v huti z něj vytekl cín.'},
- {n:'Voda v dole',s:'Přibývá pumpa',T:90,m:['celba','voda','kahan'],lamp:1/46,voda:1/44,vzduch:0,g:[70,130,185],zivot:1.32,
-  d:'Ze skály bez přestání prosakuje voda. Když nebudete pumpovat, zatopí čelbu a práce se zastaví. Přecházejte mezi místy dole na obrazovce.',
-  z:'Odlili jste cínový talíř.',f:'Nejníže položená štola se jmenuje dědičná a odváděla vodu z celého dolu. V Krupce ji připomíná dědičná štola Dürrholz, od roku 2015 kulturní památka.'},
- {n:'Oheň a kouř',s:'Přibývá oheň a měch',T:110,m:['celba','ohen','voda','vzduch','kahan'],lamp:1/55,voda:1/70,vzduch:1/62,g:[80,130,170],zivot:1.22,
-  d:'Nejtvrdší skálu nejdřív rozpálíte ohněm a pak polijete vodou, až popraská. Ruda se pak sype sama. Oheň ale bere vzduch, proto musíte větrat měchem.',
-  z:'Odlili jste cínovou konvici.',f:'Sázení ohněm se v krušnohorských dolech používalo po staletí, než přišel střelný prach.'},
- {n:'Mistrovská šichta',s:'Všechno najednou a rychleji',T:130,m:['celba','ohen','voda','vzduch','kahan'],lamp:1/42,voda:1/46,vzduch:1/50,g:[90,150,205],zivot:1.06,
-  d:'Voda stoupá rychleji, vzduchu ubývá a žíla je bohatá. Teď se ukáže, jestli jste havíř.',
-  z:'Odlili jste cínový svícen.',f:'Skutečné podzemí si můžete projít s průvodcem ve štole Starý Martin.'}];
+/* ---------- the shift; numbers = how fast things get worse in one second ---------- */
+const D={T:130,m:['celba','ohen','voda','vzduch','kahan'],lamp:1/42,voda:1/46,vzduch:1/50,zivot:1.06},
+ CIN=[[80,'cínovou lžíci','lžíci'],[140,'cínový talíř','talíř'],[190,'cínovou konvici','konvici'],[240,'cínový svícen','svícen']],
+ FAKTA=['Skutečné podzemí si můžete projít s průvodcem ve štole Starý Martin.','Cínovec je těžký. Stoupa rudu rozdrtila, voda v prádle odplavila lehčí hlušinu a v huti z něj vytekl cín.','Nejníže položená štola se jmenuje dědičná a odváděla vodu z celého dolu. V Krupce ji připomíná dědičná štola Dürrholz, od roku 2015 kulturní památka.','Sázení ohněm se v krušnohorských dolech používalo po staletí, než přišel střelný prach.'];
 const JM={celba:'Čelba',ohen:'Oheň',voda:'Voda',vzduch:'Vzduch',kahan:'Kahan'},IK={
  celba:'<path d="m22 42 17-17M35 20l9 9-4 4-9-9ZM42 42 27 27M20 26l6-6"/>',
  ohen:'<path d="M32 19c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5 1-5-1-9 2-14Z"/>',
  voda:'<path d="M32 19c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17ZM28 37a4 4 0 0 0 4 4"/>',
  vzduch:'<path d="M20 28h16a4.500 4.500 0 1 0-4.500-4.500M20 34h22a4.500 4.500 0 1 1-4.500 4.500M20 40h10"/>',
  kahan:'<path d="M26 27h12v15H26ZM24 42h16M27 27l2-5h6l2 5M32 22v-3M32 38c-2 0-3-1-3-3 0-2 3-2 3-5 1 2 3 3 3 5s-1 3-3 3Z"/>'};
-let h,D=DNY[0],di=0,mode='menu',G=null,at='celba',ring=null,combo=0,tm=0,last=0,raf=0,hold=false,capT=0,pour=null,auto=0;const seen={};
+let h,mode='menu',G=null,at='celba',ring=null,combo=0,tm=0,last=0,raf=0,hold=false,capT=0,pour=null,auto=0;const seen={};
 const say=(t,ms=3600)=>{const c=$('#cap');c.textContent=t;c.classList.add('show');capT=performance.now()+ms};
 
 /* ---------- sound with the echo of the drift ---------- */
@@ -153,20 +140,22 @@ const cv=$('#c');cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.po
 addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;if(/^[1-5]$/.test(e.key)){const k=D.m[+e.key-1];if(k)jdi(k)}else if(e.key===' '&&!/^BUTTON|^A$/.test(e.target.tagName)){e.preventDefault();if(!$('#act').hidden)$('#actb').click();else down(-999,0)}});addEventListener('keyup',e=>{if(e.key===' '&&mode==='play')up()});
 
 /* ---------- one shift ---------- */
-const begin=i=>{di=i;D=DNY[i];mode='intro';for(const x of['#start','#end'])$(x).hidden=true;$('#top').hidden=$('#tabs').hidden=true;$('#un').textContent=`Šichta ${i+1} ze 4`;$('#ut').textContent=D.n;$('#ud').textContent=D.d;$('#ukol').hidden=false;at='celba';h.reset();Object.assign(h.st,{lamp:1,water:.04,air:1,fire:0,heat:0,char:0,broke:0,wood:1,pour:0,flow:0});h.go('celba',1);pour=null;act(null);mer(null);rkClear();ring=null;$('#ub').focus({preventScroll:true})};
-const play=()=>{audio();Z.bell();mode='play';$('#ukol').hidden=true;$('#top').hidden=$('#tabs').hidden=false;combo=0;bel=pv=0;auto=0;tm=0;G={t:0,ore:0,lamp:.8,voda:.12,air:1,fire:0,heat:0,ft:0,rt:.8,gn:14+Math.random()*6,out:0,hits:0,rich:0};$('#h1').textContent='0';tabs();mark();const nw={1:'voda',2:'ohen'}[di];if(nw)setTimeout(()=>TB[nw]&&TB[nw].classList.add('new'),2500);say('Klepněte, když se kroužek stáhne k puklině.',4200)};
-const finish=()=>{mode='end';ring=null;rkClear();act(null);mer(null);h.gnome(null);if(pour)endPour(true);G.lamp=Math.max(G.lamp,.5);$('#top').hidden=$('#tabs').hidden=true;Z.bell();const st=D.g.filter(g=>G.ore>=g).length,s=store.get('kr-havir',{}),o=s[di]||{h:0,o:0},rec=G.ore>o.o;s[di]={h:Math.max(o.h,st),o:Math.max(o.o,G.ore)};store.set('kr-havir',s);
- $('#et').textContent=['Šichta skončila','Dobrá práce','Výborně, havíři','Mistrovská práce'][st];$('#eh').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<st?'y':''}" style="animation-delay:${i*.18}s" aria-hidden="true"><path d="M12 2.600l2.900 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9Z"/></svg>`).join('');$('#eh').setAttribute('aria-label',`${st} ze 3 hvězd`);$('#eo').textContent=G.ore;$('#eu').textContent=`kusů rudy${rec&&o.o?', nový rekord':''}`;const c=$('#ec');c.hidden=!st;c.style.backgroundPosition=di*33.333+'% 0';
- $('#ed').textContent=st?D.z+(DNY.every((d,i)=>s[i]&&s[i].h)&&di===3?' Police je plná.':'')+(st<3?` Na ${st+1}. hvězdu je potřeba ${D.g[st]} kusů.`:''):`Na cínové nádobí to ještě nestačí. Potřebujete aspoň ${D.g[0]} kusů rudy.`;$('#ef').textContent=D.f;$('#nx').hidden=di>2||!st;$('#ag').classList.toggle('go',!st);$('#end').hidden=false;list()};
-const list=()=>{const s=store.get('kr-havir',{});$('#mis').innerHTML=DNY.map((d,i)=>{const r=s[i],ok=!i||s[i-1]&&s[i-1].h>0||Q.has('vse');return `<button data-m="${i}" ${ok?'':'disabled'}><i class="md m${r&&r.h?r.h-1:-1}" aria-label="${r?r.h:0} ze 3 hvězd"></i><span><b>${i+1}. ${d.n}</b><span>${d.s}</span><em>${r&&r.o?`Nejvíc ${r.o} kusů rudy, `:''}${ok?`tři hvězdy od ${d.g[2]}`:'Odemkne se po předchozí šichtě'}</em></span></button>`}).join('');$('#pol').innerHTML=DNY.map((d,i)=>`<i class="${s[i]&&s[i].h?'y':''}" style="background-position:${i*33.333}% 0"></i>`).join('')};list();
-$('#mis').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){audio();begin(+b.dataset.m)}};$('#ub').onclick=play;$('#ag').onclick=()=>begin(di);$('#nx').onclick=()=>begin(di+1);const menu=()=>{mode='menu';G=null;pour=null;if(h){h.st.pour=h.st.flow=0;h.gnome(null)}ring=null;rkClear();act(null);mer(null);$('#top').hidden=$('#tabs').hidden=$('#end').hidden=$('#ukol').hidden=true;$('#cap').classList.remove('show');list();$('#start').hidden=false};$('#mn').onclick=$('#menu1').onclick=menu;
-$('#shr').onclick=async()=>{const t=`Šichta havíře v krupském cínovém dole: „${D.n}“, ${G?G.ore:0} kusů rudy. Kdo dá víc?`,u='https://holyvatz-cyber.github.io/krupka-na-dlani/havir.html';try{if(navigator.share)await navigator.share({title:'Šichta havíře',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('#shr').textContent='Zkopírováno'}}catch(e){}};
+const begin=()=>{audio();Z.bell();for(const x of['#start','#end'])$(x).hidden=true;at='celba';h.reset();Object.assign(h.st,{lamp:1,water:.04,air:1,fire:0,heat:0,char:0,broke:0,wood:1,pour:0,flow:0});h.go('celba',1);pour=null;act(null);mer(null);rkClear();ring=null;mode='play';$('#top').hidden=$('#tabs').hidden=false;combo=0;bel=pv=0;auto=0;tm=0;G={t:0,ore:0,lamp:.8,voda:.12,air:1,fire:0,heat:0,ft:0,rt:.8,gn:14+Math.random()*6,out:0,hits:0,rich:0,tip:store.get('kr-sichta',null)?9:0};$('#h1').textContent='0';tabs();mark();say('Klepněte, když se kroužek stáhne k puklině.',4200)};
+/* the first time the places are introduced one after another */
+const TIPY=[[7,'voda','Kroužky dole hlásí, co dochází. Vodu odčerpáte tady.'],[15,'ohen','Oheň rozbije nejtvrdší skálu. Zapalte ho a pak polijte vodou.']];
+const polF=o=>CIN.map((c,i)=>`<i class="${o>=c[0]?'y':''}" style="background-position:${i*33.333}% 0" title="${c[0]} kusů rudy"></i>`).join('');
+const finish=()=>{mode='end';ring=null;rkClear();act(null);mer(null);h.gnome(null);if(pour)endPour(true);G.lamp=Math.max(G.lamp,.5);$('#top').hidden=$('#tabs').hidden=true;Z.bell();const n=CIN.filter(c=>G.ore>=c[0]).length,s=store.get('kr-sichta',null)||{o:0,n:0},rec=G.ore>s.o&&s.o;store.set('kr-sichta',{o:Math.max(s.o,G.ore),n:s.n+1});
+ $('#et').textContent=['Šichta skončila','Slušný začátek','Dobrá práce','Výborně, havíři','Mistrovská práce'][n];$('#eo').textContent=G.ore;$('#eu').textContent=`kusů rudy${rec?', nový rekord':''}`;const c=$('#ec');c.hidden=!n;c.style.backgroundPosition=(n-1)*33.333+'% 0';$('#eh').innerHTML=polF(G.ore);
+ $('#ed').textContent=n?`Odlili jste ${CIN[n-1][1]}.${n<4?` Na ${CIN[n][2]} je potřeba ${CIN[n][0]} kusů rudy.`:' Police je plná.'}`:`Na cínové nádobí to ještě nestačí. Na lžíci je potřeba ${CIN[0][0]} kusů rudy.`;$('#ef').textContent=FAKTA[s.n%4];$('#end').hidden=false;list()};
+const list=()=>{const s=store.get('kr-sichta',null),o=s?s.o:0;$('#pol').innerHTML=polF(o);$('#rek').hidden=!s;$('#rek').textContent=`Nejvíc za šichtu: ${o} kusů rudy`};list();
+$('#ub').onclick=$('#ag').onclick=begin;const menu=()=>{mode='menu';G=null;pour=null;if(h){h.st.pour=h.st.flow=0;h.gnome(null)}ring=null;rkClear();act(null);mer(null);$('#top').hidden=$('#tabs').hidden=$('#end').hidden=true;$('#cap').classList.remove('show');list();$('#start').hidden=false};$('#mn').onclick=$('#menu1').onclick=menu;
+$('#shr').onclick=async()=>{const t=`Šichta havíře v krupském cínovém dole: ${G?G.ore:0} kusů rudy. Kdo dá víc?`,u='https://holyvatz-cyber.github.io/krupka-na-dlani/havir.html';try{if(navigator.share)await navigator.share({title:'Šichta havíře',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('#shr').textContent='Zkopírováno'}}catch(e){}};
 
 /* ---------- time ---------- */
 const warn=(k,c,t)=>{G.w=G.w||{};if(c&&!G.w[k]){G.w[k]=1;say(t);Z.bad()}else if(!c&&G.w[k])G.w[k]=0};
-const logic=dt=>{G.t+=dt;const left=D.T-G.t;{const c=Math.ceil(Math.max(0,left));$('#h2').textContent=`${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`};$('#h3').style.width=clamp(left/D.T,0,1)*100+'%';if(left<=0)return finish();
- if(!pour)G.lamp=Math.max(0,G.lamp-dt*D.lamp);G.voda=Math.min(1,G.voda+dt*D.voda);G.air=clamp(G.air-dt*(D.vzduch+(G.fire===1?.030:0)),0,1);if(G.voda>.12)G.dry=0;
- const s=h.st;s.lamp=pour?pour.lv:G.lamp;s.water=D.voda?G.voda:.04;s.air=D.vzduch?G.air:1;$('#vig').style.opacity=clamp((.35-G.air)*2.4,0,.9);
+const logic=dt=>{G.t+=dt;const left=D.T-G.t;{const c=Math.ceil(Math.max(0,left));$('#h2').textContent=`${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`};$('#h3').style.width=clamp(left/D.T,0,1)*100+'%';if(left<=0)return finish();const tp=TIPY[G.tip],kr=Math.min(1,.55+G.t/60);if(tp&&G.t>tp[0]){G.tip++;if(at!==tp[1]){TB[tp[1]].classList.add('new');say(tp[2],5200)}}
+ if(!pour)G.lamp=Math.max(0,G.lamp-dt*D.lamp*kr);G.voda=Math.min(1,G.voda+dt*D.voda*kr);G.air=clamp(G.air-dt*(D.vzduch*kr+(G.fire===1?.030:0)),0,1);if(G.voda>.12)G.dry=0;
+ const s=h.st;s.lamp=pour?pour.lv:G.lamp;s.water=G.voda;s.air=G.air;$('#vig').style.opacity=clamp((.35-G.air)*2.4,0,.9);
  gauge('kahan',pour?pour.lv:G.lamp,G.lamp<.25&&!pour);gauge('voda',G.voda,G.voda>.7);gauge('vzduch',G.air,G.air<.3);
  warn('l',G.lamp<.22&&!pour,'Kahan dohasíná. Dolijte olej.');warn('v',G.voda>.72,'Voda stoupá. K pumpě!');warn('a',G.air<.28&&at!=='vzduch','Těžko se dýchá. Pusťte se do větrání.');if(G.air<.3){puls-=dt;if(puls<0){puls=1.5;Z.breath()}}
  /* out of air: a short break outside */
@@ -192,7 +181,7 @@ let rw=0;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>h&&h.
 /* ---------- start ---------- */
 const fail=e=>{console.error(e);const m=String(e&&e.message||e),L=$('#ld');if(/WebGL/i.test(m)){L.textContent='Tento prohlížeč na 3D důl nestačí. Zkuste prosím novější prohlížeč nebo jiný telefon.';$('.bar').hidden=true;return}L.textContent=navigator.onLine===false?'Jste bez připojení a důl tu ještě není uložený. Připojte se a zkuste to znovu.':'Důl se nepodařilo otevřít.';$('.bar').hidden=true;L.insertAdjacentHTML('afterend','<div class="row"><button class="go" id="znovu">Zkusit znovu</button></div><small id="det"></small>');$('#det').textContent='Podrobnosti: '+m.slice(0,140);$('#znovu').onclick=()=>location.reload()};
 try{h=await createHavir(cv,{calm,progress:p=>{$('#lb').style.width=p*100+'%'},hit:k=>Z.ham(k),thud:s=>Z.thud(s),crack:()=>Z.crack(),arrive:k=>{if(mode==='play'&&!seen[k]){seen[k]=1;say(NAV[k])}G&&(G.rt=.35)}});
- window.sim=h;window.hra={get G(){return G},get pour(){return pour},begin,play,tick,jdi,down,up,get ring(){return ring},get mode(){return mode},stop(){raf=1}};$('#ld').hidden=$('.bar').hidden=true;$('#pick').hidden=false;$('#start').classList.add('rd');document.body.classList.add('on');cv.addEventListener('webglcontextlost',()=>location.reload());last=performance.now();loop();
+ window.sim=h;window.hra={get G(){return G},get pour(){return pour},begin,tick,jdi,down,up,get ring(){return ring},get mode(){return mode},stop(){raf=1}};$('#ld').hidden=$('.bar').hidden=true;$('#pick').hidden=false;$('#start').classList.add('rd');document.body.classList.add('on');cv.addEventListener('webglcontextlost',()=>location.reload());last=performance.now();loop();
 }catch(e){if(/WebGL/i.test(e)||!window.oprava||!await window.oprava())fail(e)}
 </script>
 </body>

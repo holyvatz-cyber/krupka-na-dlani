@@ -1,5 +1,6 @@
 /* Počítadlo návštěv. Počítá příchod na web (úvod i hry), ne přecházení mezi stránkami ani obnovení.
    Nic neukládá do prohlížeče. Čísla drží bezplatná služba Abacus (abacus.jasoncameron.dev). */
+if(location.protocol==="http:"&&location.hostname==="krupkanadlani.cz")location.replace("https:"+location.href.slice(5));
 (async()=>{
 const base=new URL('.',document.currentScript.src).href,A='https://abacus.jasoncameron.dev/',K='holyvatz-cyber.github.io/krupka-na-dlani';
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague'}).format(new Date());

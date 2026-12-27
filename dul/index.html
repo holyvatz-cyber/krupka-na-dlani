@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cínový důl pod Krupkou</title>
 <meta name="description" content="Pohyblivý 3D řez krušnohorským cínovým dolem. Sledujte cestu rudy od žíly až po hotový cín.">
-<meta property="og:type" content="website"><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/dul.jpg"><meta property="og:title" content="Cínový důl pod Krupkou"><meta property="og:description" content="Pohyblivý 3D řez dolem: žíla, sázení ohněm, koňský trejv, stoupa a huť.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://krupkanadlani.cz/img/dul.jpg"><meta property="og:title" content="Cínový důl pod Krupkou"><meta property="og:description" content="Pohyblivý 3D řez dolem: žíla, sázení ohněm, koňský trejv, stoupa a huť.">
 <meta name="theme-color" content="#14110d">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../sim/oprava.js?v=10"></script>
-<script src="../pocitadlo.js?v=10"></script>
+<script src="../sim/oprava.js?v=12"></script>
+<script src="../pocitadlo.js?v=12"></script>
 <style>
 :root{color-scheme:dark;--bg:#14110d;--pan:#1c1712;--ink:#f5eee1;--mut:#c4b8a5;--line:#3a3026;--och:#e8b23e;--ochi:#1f1600;--red:#a8432f;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
@@ -81,7 +81,7 @@ dl{margin:0}dt{font-weight:700;margin-top:13px}dd{margin:2px 0 0;color:var(--mut
   <h3>O aplikaci</h3><p>Zjednodušené schéma skládá dohromady postupy z různých století. Není v měřítku a nezobrazuje jeden konkrétní důl.</p><p>Skutečnou štolu Starý Martin, pinky a hornickou stezku najdete v průvodci <a href="../#hornictvi">Krupka na dlani</a>.</p><p>3D zobrazení: three.js, licence MIT.</p><p>Zdař Bůh!</p></div></div>
 </div>
 <script type="module">
-import {HS,CR,GLOSS} from './texty.js?v=10';
+import {HS,CR,GLOSS} from './texty.js?v=12';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),app=$('#app'),stage=$('#stage'),cv=$('#c'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sv=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('dul-'+k));localStorage.setItem('dul-'+k,JSON.stringify(v))}catch(e){return null}};
 let mine=null,on=null,step=-1,play=!calm,night=!!sv('noc'),snd=false,auto=0,at=0,raf=0,last=0,idle=0,intro=true;const pin={};
@@ -120,7 +120,7 @@ document.addEventListener('visibilitychange',()=>{ambient();last=performance.now
 /* ---- start ---- */
 const flat=()=>{mine=null;app.classList.remove('live');$('#ld').hidden=true;$('#go').hidden=false;$('#bar').querySelectorAll('[data-x=play],[data-x=night],[data-x=snd]').forEach(b=>b.remove());$('#ph').textContent='3D obraz tady nejde zobrazit, texty fungují.'};
 bar();card();
-(async()=>{try{const t=document.createElement('canvas').getContext('webgl2');if(!t)throw 0;const x=t.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('../sim/dul.js?v=10');mine=await M.createMine(cv,{calm,night,phase:s=>$('#ph').textContent=s,hit});cv.addEventListener('webglcontextlost',flat);
+(async()=>{try{const t=document.createElement('canvas').getContext('webgl2');if(!t)throw 0;const x=t.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('../sim/dul.js?v=12');mine=await M.createMine(cv,{calm,night,phase:s=>$('#ph').textContent=s,hit});cv.addEventListener('webglcontextlost',flat);
  $('#pins').innerHTML=HS.map((h,i)=>`<button class="pin off" data-h="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('.pin').forEach(b=>pin[b.dataset.h]=b);mine.focus(on,true,!play);mine.step(.016,play);pins();app.classList.add('live');new ResizeObserver(fit).observe(stage);$('#ld').hidden=true;$('#go').hidden=false;$('#g1').focus({preventScroll:true});last=performance.now();loop()}catch(e){console.warn(e);if(e!==0&&window.oprava&&await window.oprava())return;flat()}})();
 </script>
 </body>

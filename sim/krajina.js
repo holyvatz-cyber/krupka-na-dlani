@@ -1,7 +1,7 @@
 /* Krajina Krupky: společný grafický základ pro lanovku a paragliding.
    Osy: x = metry na východ, z = metry na jih, y = nadmořská výška. */
 import * as T from '../vendor/three.module.min.js';
-import {buildBasilica} from './bazilika.js?v=10';
+import {buildBasilica} from './bazilika.js?v=12';
 export {T};
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 export const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

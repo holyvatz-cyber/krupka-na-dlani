@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Šichta havíře</title>
 <meta name="description" content="Hra: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Jedna mistrovská šichta z pohledu horníka.">
-<meta property="og:type" content="website"><meta property="og:title" content="Šichta havíře"><meta property="og:description" content="Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Hra z pohledu horníka v krupském cínovém dole."><meta property="og:image" content="https://holyvatz-cyber.github.io/krupka-na-dlani/img/havir.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Šichta havíře"><meta property="og:description" content="Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Hra z pohledu horníka v krupském cínovém dole."><meta property="og:image" content="https://krupkanadlani.cz/img/havir.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120d09">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=10">
-<script src="sim/oprava.js?v=10"></script>
-<script src="pocitadlo.js?v=10"></script>
+<link rel="stylesheet" href="sim/sim.css?v=12">
+<script src="sim/oprava.js?v=12"></script>
+<script src="pocitadlo.js?v=12"></script>
 <style>
 :root{--sp:#1d1610;--on:#f6eee0;--gl:#140d08a6;--och:#f0b44a;--mu:#cdbfa9;--zl:#7fd08a;--ba:#ff7a4d}
 html,body{background:#0b0806}
@@ -81,7 +81,7 @@ button,a.b{background:#2b2018;border-color:#ffffff2e}
  <small>Hra je zjednodušená, skládá dohromady postupy z různých století a neukazuje jeden konkrétní důl. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="res"><div><h2 id="et"></h2><span class="big2" id="eo"></span> <span id="eu"></span></div><div class="ci" id="ec"></div></div><div class="pol" id="eh" style="margin:14px 0 0"></div><p id="ed" style="margin-top:12px"></p><p id="ef"></p><div class="row"><button class="go" id="ag">Ještě jednou</button><button id="mn">Zpět</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createHavir,MISTA} from './sim/havir3d.js?v=10';
+import {createHavir,MISTA} from './sim/havir3d.js?v=12';
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,Q=new URLSearchParams(location.search);
 /* ---------- the shift; numbers = how fast things get worse in one second ---------- */
@@ -149,7 +149,7 @@ const finish=()=>{mode='end';ring=null;rkClear();act(null);mer(null);h.gnome(nul
  $('#ed').textContent=n?`Odlili jste ${CIN[n-1][1]}.${n<4?` Na ${CIN[n][2]} je potřeba ${CIN[n][0]} kusů rudy.`:' Police je plná.'}`:`Na cínové nádobí to ještě nestačí. Na lžíci je potřeba ${CIN[0][0]} kusů rudy.`;$('#ef').textContent=FAKTA[s.n%4];$('#end').hidden=false;list()};
 const list=()=>{const s=store.get('kr-sichta',null),o=s?s.o:0;$('#pol').innerHTML=polF(o);$('#rek').hidden=!s;$('#rek').textContent=`Nejvíc za šichtu: ${o} kusů rudy`};list();
 $('#ub').onclick=$('#ag').onclick=begin;const menu=()=>{mode='menu';G=null;pour=null;if(h){h.st.pour=h.st.flow=0;h.gnome(null)}ring=null;rkClear();act(null);mer(null);$('#top').hidden=$('#tabs').hidden=$('#end').hidden=true;$('#cap').classList.remove('show');list();$('#start').hidden=false};$('#mn').onclick=$('#menu1').onclick=menu;
-$('#shr').onclick=async()=>{const t=`Šichta havíře v krupském cínovém dole: ${G?G.ore:0} kusů rudy. Kdo dá víc?`,u='https://holyvatz-cyber.github.io/krupka-na-dlani/havir.html';try{if(navigator.share)await navigator.share({title:'Šichta havíře',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('#shr').textContent='Zkopírováno'}}catch(e){}};
+$('#shr').onclick=async()=>{const t=`Šichta havíře v krupském cínovém dole: ${G?G.ore:0} kusů rudy. Kdo dá víc?`,u='https://krupkanadlani.cz/havir.html';try{if(navigator.share)await navigator.share({title:'Šichta havíře',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('#shr').textContent='Zkopírováno'}}catch(e){}};
 
 /* ---------- time ---------- */
 const warn=(k,c,t)=>{G.w=G.w||{};if(c&&!G.w[k]){G.w[k]=1;say(t);Z.bad()}else if(!c&&G.w[k])G.w[k]=0};

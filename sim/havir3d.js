@@ -1,4 +1,4 @@
-/* Podzemí hry Den havíře: skála ze skutečných skenů, předpočítané světlo, lucerna se stíny, kouř, voda a oheň.
+/* Podzemí hry Šichta havíře: skála ze skutečných skenů, předpočítané světlo, lucerna se stíny, kouř, voda a oheň.
    Souřadnice v metrech: x doprava, y nahoru, čelba leží směrem k -z. */
 import * as T from '../vendor/three.module.min.js';
 const {sin,cos,PI,abs,max,min,hypot,floor,sqrt,exp,pow,atan2}=Math,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};

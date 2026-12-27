@@ -1,6 +1,6 @@
 /* Diváci podél trati a v cíli */
-import {T,Parts} from './krajina.js?v=9';
-import {LOOKS} from './lide.js?v=9';
+import {T,Parts} from './krajina.js?v=10';
+import {LOOKS} from './lide.js?v=10';
 const cap=(r,l,s=8)=>new T.CapsuleGeometry(r,l,3,s);
 const limb=(P,a,b,r,c)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),g=cap(r,d.length());g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate((A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2);P.raw(g.toNonIndexed(),c)};
 /* stands at the origin and looks along +z; pose 0 clapping, 1 arms up, 2 cowbell */

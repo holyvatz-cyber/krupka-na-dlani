@@ -20,7 +20,7 @@ Pak otevřete `http://localhost:8000`.
 - `simulace.html`: 3D jízda lanovkou
 - `paragliding.html`: hra Paragliding nad Krupkou
 - `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` trať, `sim/kolo.js` kolo a jízdní model, `sim/fanousci.js` diváci)
-- `havir.html`: hra Den havíře z pohledu horníka (`img/havir.jpg` titulní obrázek, `sim/havir3d.js` podzemí a obraz, `sim/havir/` textury a `podzemi.bin` s předpočítaným modelem a světlem)
+- `havir.html`: hra Šichta havíře z pohledu horníka (`img/havir.jpg` titulní obrázek, `sim/havir3d.js` podzemí a obraz, `sim/havir/` textury a `podzemi.bin` s předpočítaným modelem a světlem)
 - `map.json`: mapová data
 - `dul/`: samostatná celoobrazovková aplikace Cínový důl (`dul/texty.js` texty, obraz bere ze `sim/dul.js`)
 - `img/k-*.jpg`: obrázky menších karet „Zažijte Krupku ve 3D“ na úvodní stránce
@@ -35,7 +35,7 @@ Pak otevřete `http://localhost:8000`.
 - Mapová data: © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Letecké snímky a výškové modely ve 3D: © [ČÚZK](https://geoportal.cuzk.gov.cz/)
 - Okolní terén ve 3D: Mapzen Terrain Tiles (SRTM)
-- Skeny kamene, dřeva a nářadí ve hře Den havíře: [Poly Haven](https://polyhaven.com/), CC0
+- Skeny kamene, dřeva a nářadí ve hře Šichta havíře: [Poly Haven](https://polyhaven.com/), CC0
 - 3D zobrazení: [three.js](https://threejs.org/), licence MIT
 - Fotografie: [Wikimedia Commons](https://commons.wikimedia.org/), autoři a licence jsou uvedeni na stránce
 

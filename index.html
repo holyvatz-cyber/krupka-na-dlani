@@ -366,7 +366,7 @@ html:has(.xs.full){overflow:hidden}
     <div class="zaz">
       <h2>Zažijte Krupku ve 3D</h2>
       <div class="atr">
-        <a href="havir.html"><img src="img/havir.jpg" width="1280" height="720" alt=""><span><b>Den havíře</b><small>Hra: odpracujte šichtu v dole</small></span></a>
+        <a href="havir.html"><img src="img/havir.jpg" width="1280" height="720" alt=""><span><b>Šichta havíře</b><small>Hra: lámejte rudu a hlídejte vodu</small></span></a>
         <a href="dul/"><img src="img/k-dul.jpg" width="640" height="508" alt=""><span><b>Cínový důl</b><small>Projděte cestu rudy</small></span></a>
         <a href="simulace.html"><img src="img/k-lanovka.jpg" width="640" height="508" alt=""><span><b>Lanovka</b><small>Vyjeďte na hřeben</small></span></a>
         <a href="paragliding.html"><img src="img/k-paragliding.jpg" width="640" height="508" alt=""><span><b>Paragliding</b><small>Vzlétněte nad město</small></span></a>
@@ -416,7 +416,7 @@ html:has(.xs.full){overflow:hidden}
       <div class="xfig" id="xfig"><canvas id="dul" role="img" aria-label="Pohyblivý trojrozměrný řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></canvas><div id="pins"></div><button class="xback" id="xback" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Celý řez</button><div class="xbar" id="xbar"></div><div class="xph" id="xph"></div><svg id="xsec" viewBox="0 0 1000 560" role="img" aria-label="Řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></svg></div>
       <div class="xside"><div class="xcard" id="xcard" aria-live="polite"></div><div class="xlist" id="xlist"></div></div>
     </div>
-    <p class="xfull"><a class="btn" href="havir.html">Zahrát si Den havíře</a> <a class="btn ghost" href="dul/">Otevřít důl na celou obrazovku</a></p>
+    <p class="xfull"><a class="btn" href="havir.html">Zahrát si Šichtu havíře</a> <a class="btn ghost" href="dul/">Otevřít důl na celou obrazovku</a></p>
     <p class="xnote">Zjednodušené schéma, které skládá dohromady postupy z různých století. Není v měřítku a nezobrazuje jeden konkrétní důl.</p>
 
     <h3 class="msub">Čtyři historické revíry</h3>
@@ -598,7 +598,7 @@ html:has(.xs.full){overflow:hidden}
 </section>
 
 <footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
-<script src="pocitadlo.js?v=9"></script>
+<script src="pocitadlo.js?v=10"></script>
 
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie"><img id="lbi" alt=""><div class="cap" id="lbc"></div><button id="lbx" aria-label="Zavřít">×</button><button id="lbp" aria-label="Předchozí">‹</button><button id="lbn" aria-label="Další">›</button></div>
@@ -968,7 +968,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 const IDX=[...EV.map(e=>({t:(e.y>0?e.y+' · ':'')+e.t,s:'Historie',x:e.d,go:()=>{setEra('');go('historie');setTimeout(()=>{const n=document.getElementById('ev-'+e.y);n&&n.scrollIntoView({block:'center'})},50)}})),
  ...PL.map(p=>({t:p.n,s:'Místo · '+PCAT[p.c].n,x:p.d+' '+p.s,go:()=>{pcOn=null;selectPlace(p.id,true)}})),
- ...WALKS.map(w=>({t:w.n,s:'Procházka · '+km(w.len),x:w.d+' trasa procházka výlet',go:()=>startWalk(w.id)})),{t:'Jízda lanovkou ve 3D',s:'Simulace',x:'lanovka simulace video sedačka',go:()=>go('lanovka')},{t:'Den havíře',s:'Hra',x:'havíř horník důl cín ruda šichta hra kahan pumpa permoník',go:()=>location.href='havir.html'},{t:'Paragliding nad Krupkou',s:'Hra',x:'paraglide paraglid létání hra startoviště termika',go:()=>go('paragliding')},{t:'Downhill z Komáří vížky',s:'Hra',x:'downhill sjezd kolo bike dh mtb horské kolo skoky závod hra',go:()=>go('downhill')},
+ ...WALKS.map(w=>({t:w.n,s:'Procházka · '+km(w.len),x:w.d+' trasa procházka výlet',go:()=>startWalk(w.id)})),{t:'Jízda lanovkou ve 3D',s:'Simulace',x:'lanovka simulace video sedačka',go:()=>go('lanovka')},{t:'Šichta havíře',s:'Hra',x:'havíř horník důl cín ruda šichta hra kahan pumpa permoník',go:()=>location.href='havir.html'},{t:'Paragliding nad Krupkou',s:'Hra',x:'paraglide paraglid létání hra startoviště termika',go:()=>go('paragliding')},{t:'Downhill z Komáří vížky',s:'Hra',x:'downhill sjezd kolo bike dh mtb horské kolo skoky závod hra',go:()=>go('downhill')},
  ...PEOPLE.map(p=>({t:p[0],s:'Osobnost · '+p[1],x:p[2],go:()=>go('osobnosti')})),
  ...CAL.map(e=>({t:e.t,s:'Kalendář · '+(e.d?e.d+'. '+MONG[e.m-1]:MON[e.m-1]),x:e.x,go:()=>go('kalendar')})),
  ...PARTS.map(p=>({t:p[0],s:'Část města',x:p[1],go:()=>go('casti')})),
@@ -1102,7 +1102,7 @@ const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(
 const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
 document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
 const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
-const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=9'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=10'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
  cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
 {let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
  let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});

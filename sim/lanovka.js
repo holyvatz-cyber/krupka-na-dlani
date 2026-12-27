@@ -1,6 +1,6 @@
 /* Sedačková lanovka Bohosudov – Komáří vížka */
-import {T,Parts,clamp,lerp} from './krajina.js?v=9';
-import {seated,LOOKS} from './lide.js?v=9';
+import {T,Parts,clamp,lerp} from './krajina.js?v=10';
+import {seated,LOOKS} from './lide.js?v=10';
 export function createLift(w){
 const {H,line,scene:S,std,Q}=w,{x0,z0,ux,uz,rx,rz,len:LEN}=line,sh=!!Q.shadow;
 const G=1.55,HANG=2.95; /* half of the rope gauge, rope above the seat */

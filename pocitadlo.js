@@ -3,7 +3,7 @@
 (async()=>{
 const base=new URL('.',document.currentScript.src).href,A='https://abacus.jasoncameron.dev/',K='holyvatz-cyber.github.io/krupka-na-dlani';
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague'}).format(new Date());
-const nav=performance.getEntriesByType('navigation')[0],site=base.startsWith('https://holyvatz-cyber.github.io/');
+const nav=performance.getEntriesByType('navigation')[0],site=/^https:\/\/(holyvatz-cyber\.github\.io|(www\.)?krupkanadlani\.cz)\//.test(base);
 const robot=navigator.webdriver||/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent);
 const hit=site&&!robot&&!document.prerendering&&(!nav||nav.type==='navigate')&&!document.referrer.startsWith(base);
 const read=async k=>{const r=await fetch(A+(hit?'hit/':'get/')+k,{referrerPolicy:'no-referrer',credentials:'omit'});if(r.status===404)return 0;if(!r.ok)throw r.status;return (await r.json()).value};

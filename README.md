@@ -21,6 +21,7 @@ Pak otevřete `http://localhost:8000`.
 - `paragliding.html`: hra Paragliding nad Krupkou
 - `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` trať, `sim/kolo.js` kolo a jízdní model, `sim/fanousci.js` diváci)
 - `vyprava.html`: hra Výprava do dolu (`sim/vyprava.js` kapitoly, `sim/podzemi3d.js` podzemí, chůze a obraz, `sim/zvuk3d.js` zvuky, `sim/vyprava/` předpočítané části dolu a modely; textury bere ze `sim/havir/`)
+- `kutani.html`: hra Kopání po svém, vlastní důl, který se láme pod krumpáčem (`sim/kutani.js` skála a chodby, podzemí a modely sdílí s Výpravou do dolu; postup hráče zůstává uložený v jeho prohlížeči)
 - `havir.html`: hra Šichta havíře z pohledu horníka (`img/havir.jpg` titulní obrázek, `sim/havir3d.js` podzemí a obraz, `sim/havir/` textury a `podzemi.bin` s předpočítaným modelem a světlem)
 - `map.json`: mapová data
 - `dul/`: samostatná celoobrazovková aplikace Cínový důl (`dul/texty.js` texty, obraz bere ze `sim/dul.js`)
@@ -36,7 +37,7 @@ Pak otevřete `http://localhost:8000`.
 - Mapová data: © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Letecké snímky a výškové modely ve 3D: © [ČÚZK](https://geoportal.cuzk.gov.cz/)
 - Okolní terén ve 3D: Mapzen Terrain Tiles (SRTM)
-- Skeny kamene, dřeva a nářadí ve hrách Výprava do dolu a Šichta havíře, skeny půdy, dřeva, kovu a látek a snímky oblohy ve 3D krajině: [Poly Haven](https://polyhaven.com/), CC0
+- Skeny kamene, dřeva a nářadí ve hrách Výprava do dolu, Kopání po svém a Šichta havíře, skeny půdy, dřeva, kovu a látek a snímky oblohy ve 3D krajině: [Poly Haven](https://polyhaven.com/), CC0
 - 3D zobrazení: [three.js](https://threejs.org/), licence MIT
 - Fotografie: [Wikimedia Commons](https://commons.wikimedia.org/), autoři a licence jsou uvedeni na stránce
 

@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#173f30">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=14">
-<script src="sim/oprava.js?v=14"></script>
-<script src="pocitadlo.js?v=14"></script>
+<link rel="stylesheet" href="sim/sim.css?v=15">
+<script src="sim/oprava.js?v=15"></script>
+<script src="pocitadlo.js?v=15"></script>
 <script>if(new URLSearchParams(location.search).get('rezim')==='pg')location.replace('paragliding.html')</script>
 </head>
 <body>
@@ -26,9 +26,9 @@
  <small>Terén, stromy a výšky domů vycházejí z laserového měření, krajina z leteckých snímků. Podpěry stojí na skutečných místech, jejich výšky a detaily jsou přibližné.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div>
 <div id="end" hidden><div class="box"><h2 id="et"></h2><p id="ed"></p><div class="row"><button class="go" id="again">Ještě jednou</button><button id="menu3">Nabídka</button><a class="b" href="paragliding.html">Slétnout paraglidem</a></div></div></div>
 <script type="module">
-import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=14';
-import {createLift} from './sim/lanovka.js?v=14';
-import {ui,fail} from './sim/ui.js?v=14';
+import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=15';
+import {createLift} from './sim/lanovka.js?v=15';
+import {ui,fail} from './sim/ui.js?v=15';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);

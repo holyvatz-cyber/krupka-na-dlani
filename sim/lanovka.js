@@ -13,7 +13,7 @@ const G=1.55,HANG=2.95; /* half of the rope gauge, rope above the seat */
 const gl=s=>H(x0+ux*s,z0+uz*s),at=(s,o=0)=>[x0+ux*s+rx*o,z0+uz*s+rz*o],yaw=Math.atan2(ux,uz);
 /* pylon positions read from the aerial picture */
 const ps=[-6,20.7,50.5,103,260,322,399.5,612,631,688,739,790,922,1058,1156,1216,1272,1341,1499.5,1568,1631,1682,1835,1992.5,2017,2134,2245.5,2297,2323,2339.5,LEN+6],n=ps.length;
-const yL=gl(8)+3.7,yU=gl(LEN-8)+3.7,py=ps.map((s,i)=>i===0?yL:i===n-1?yU:gl(s)+(i<2||i>n-3?4.3:i<3||i>n-4?5.6:8.4)),sag=l=>l*l/8200;
+const podl=(a,b)=>{let m=-1e9;for(let k=0;k<=8;k++)for(let o=-6;o<=6;o+=2){const [x,z]=at(a+(b-a)*k/8,o);m=Math.max(m,w.Hm(x,z))}return m},yL=Math.max(gl(8)+3.7,podl(-6,16)+3.60),yU=Math.max(gl(LEN-8)+3.7,podl(LEN-8,LEN+20)+3.60),py=ps.map((s,i)=>i===0?yL:i===n-1?yU:i===1?Math.max(yL+.05,gl(s)+4.3):i===n-2?Math.max(yU+.05,gl(s)+4.3):gl(s)+(i<2||i>n-3?4.3:i<3||i>n-4?5.6:8.4)),sag=l=>l*l/8200;
 const cabIn=(s,Y)=>{let i=0;while(i<n-2&&s>ps[i+1])i++;const l=ps[i+1]-ps[i],t=clamp((s-ps[i])/l,0,1);return lerp(Y[i],Y[i+1],t)-sag(l)*4*t*(1-t)};
 const need=s=>{const e=Math.min(s,LEN-s);return e<18?3.4:lerp(3.7,6.6,clamp((e-18)/55,0,1))};
 for(let k=0;k<160;k++){for(let i=0;i<n-1;i++){const l=ps[i+1]-ps[i],m=Math.max(3,l/6|0);for(let j=1;j<m;j++){const t=j/m,s=lerp(ps[i],ps[i+1],t),d=gl(s)+need(s)-cabIn(s,py);if(d>0){const a=1-t,b=t,q=a*a+b*b;if(i>0)py[i]+=d*a/q*.55;if(i+1<n-1)py[i+1]+=d*b/q*.55}}}

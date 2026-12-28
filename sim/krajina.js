@@ -1,8 +1,8 @@
 /* Krajina Krupky: společný grafický základ pro lanovku a paragliding.
    Osy: x = metry na východ, z = metry na jih, y = nadmořská výška. */
 import * as T from '../vendor/three.module.min.js';
-import {buildBasilica} from './bazilika.js?v=13';
-import {nactiPostavy,nactiVrstvy,nactiLes,obrazky,SVETLO,VRSTVA,DRUHU,LISTNATE} from './les.js?v=13';
+import {buildBasilica} from './bazilika.js?v=14';
+import {nactiPostavy,nactiVrstvy,nactiLes,obrazky,SVETLO,VRSTVA,DRUHU,LISTNATE} from './les.js?v=14';
 export {T};
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 export const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -127,7 +127,7 @@ const groundFrag=(near)=>`
   vec3 dt=a*a/.36;dt=mix(vec3(dot(dt,vec3(.333))),dt,.40);gc*=mix(vec3(1.),dt,.92*dw+.0)*mix(1.,am*am/.36,.50*dm);gc*=mix(1.,.60+.62*b.z,dw*.8);gAO=mix(1.,.45+.55*b.z,dw*.7);
   vec2 q=(b.xy*2.-1.)*1.25*exp(-gd/85.);gNw=normalize(gNw+vec3(q.x,0.,-q.y));}
  gc*=mix(1.,.76+.48*texture2D(uNoi,vW/41.).g,exp(-gd/900.)*.7);
- {float q=smoothstep(.15,.95,kor);gAO*=mix(1.,.74,q);gSt=mix(vec3(1.),vec3(1.06,1.10,.70)*mix(1.25,2.5,smoothstep(30.,170.,gd)),max(q,.35*smoothstep(60.,200.,gd))*(1.-uSnow));}`:`gc=zBarva(gc,vW,9999.,0.);gc*=.9+.2*texture2D(uNoi,vW/900.).r;`}
+ {float q=smoothstep(.15,.95,kor);gAO*=mix(1.,.74,q);gSt=mix(vec3(1.),mix(vec3(1.32,1.37,.87),vec3(2.75,2.55,.80),smoothstep(30.,170.,gd)),max(q,.35*smoothstep(60.,200.,gd))*(1.-uSnow));}`:`gc=zBarva(gc,vW,9999.,0.);gc*=.9+.2*texture2D(uNoi,vW/900.).r;`}
  float gl=dot(gc,vec3(.3,.59,.11));float sn=smoothstep(.06,.5,uSnow*1.12-.25*texture2D(uNoi,vW/140.).b-(1.-vN.y)*.55${near?'-les*.16*smoothstep(.40,.62,texture2D(uNoi,vW/3.7).r)':''});vec3 wc=vec3(.80,.85,.93)*(.62+.42*smoothstep(.010,.13,gl));
  ${near?`if(sn>.01&&gd<420.){vec2 us=vW/3.4;vec4 a=texture(uGA,vec3(us,3.)),b=texture(uGB,vec3(us,3.)),b2=texture(uGB,vec3(mat2(.8,.6,-.6,.8)*vW/13.,3.));wc=mix(wc,vec3(.86,.895,.95),exp(-gd/150.)*.85);wc*=mix(1.,.80+.34*b.z,dw*.8)*mix(1.,.86+.24*b2.z,dm);vec2 q=(b.xy*2.-1.)*.80*exp(-gd/110.)+(b2.xy*2.-1.)*.55*exp(-gd/500.);gNw=normalize(mix(gNw,vec3(vN.x+q.x,vN.y,vN.z-q.y),sn));gAO=mix(gAO,mix(1.,.72,smoothstep(.15,.95,kor))*(.85+.15*b.z),sn);gGl=sn;(void(0));}`.replace('(void(0));',''):''}
  gc=mix(gc,wc,sn*.96);gSn=sn;

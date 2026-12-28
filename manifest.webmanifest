@@ -46,6 +46,17 @@
    ]
   },
   {
+   "name": "Divoká jízda vozíkem",
+   "url": "vozik.html",
+   "icons": [
+    {
+     "src": "img/ikona-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Kopání po svém",
    "url": "kutani.html",
    "icons": [

@@ -1,6 +1,6 @@
 /* Divoká jízda vozíkem: trať z ohýbaných kusů štoly a velkých komor, vozík, překážky, ruda.
    Souřadnice v metrech: x doprava, y nahoru, trať začíná směrem k -z. Kladný ohyb zatáčí doleva. */
-import {cedule,portal} from './vyprava.js?v=15';
+import {cedule,portal} from './vyprava.js?v=16';
 const {sin,cos,tan,atan,atan2,PI,abs,max,min,hypot,floor,ceil,sqrt,exp,sign,pow}=Math,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 export const nahoda=s=>{s=(s|0)||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const DS=.5;
@@ -28,7 +28,7 @@ export const svet=E=>{const {T,V,U,S}=E,up=V(0,1,0),svetlo=new T.Group;S.add(sve
  const zatka=c=>{const P=[],N=[],L=[],D=[],H=[];let xm=9;for(const {g,w} of c)if(!w){g.computeBoundingBox();xm=min(xm,g.boundingBox.min.x)}for(const {g,w} of c){if(w)continue;const p=g.attributes.position,l=g.attributes.aL,d=g.attributes.aD,I=g.index,h=new Map,na=i=>p.getX(i)<xm+.015;for(let i=0;i<I.count;i+=3)for(let j=0;j<3;j++){const a=I.getX(i+j),b=I.getX(i+(j+1)%3);if(na(a)&&na(b)){const k=a<b?a+'_'+b:b+'_'+a;h.set(k,h.has(k)?null:[a,b])}}for(const e of h.values())if(e)H.push(e.map(i=>({x:p.getX(i),y:p.getY(i),z:p.getZ(i),l:[0,1,2,3].map(q=>l.array[i*4+q]),d:[0,1,2,3].map(q=>d.array[i*4+q])})))}if(!H.length)return null;
   let cy=0,cz=0;for(const [a] of H){cy+=a.y/H.length;cz+=a.z/H.length}const n=7,bod=(v,t)=>{const y=lerp(v.y,cy,t),z=lerp(v.z,cz,t);return[v.x-.75*sqrt(1-(1-t)*(1-t))-.10*sin(y*5.1+z*3.7)*t,y,z]};for(const [a,b] of H)for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,q=[[a,t0],[b,t0],[b,t1],[a,t0],[b,t1],[a,t1]].map(([v,t])=>({p:bod(v,t),v,t}));const A=q[0].p,B=q[1].p,C=q[2].p,nx=(B[1]-A[1])*(C[2]-A[2])-(B[2]-A[2])*(C[1]-A[1]);if(nx<0)q.reverse();for(const {p,v,t} of q){P.push(...p);const m=V(.35+t,(cy-p[1])*(1-t)*.9,(cz-p[2])*(1-t)*.9).normalize();N.push(m.x,m.y,m.z);L.push(v.l[0]*(1-.5*t),v.l[1]*(1-.35*t),v.l[2],v.l[3]);D.push(v.d[0],v.d[1],v.d[2],0)}}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('aL',new T.BufferAttribute(new Uint8Array(L),4,true));g.setAttribute('aD',new T.BufferAttribute(new Int8Array(D),4,true));g.computeBoundingSphere();return g};
- const nacti=async(l,cb)=>{let n=0;for(const k of l)if(!H[k]){H[k]=E.hlava(await E.nacti(k));const g=E.kusy(H[k],0,1);geo[k]=g.children.map(m=>({g:m.geometry,w:m.userData.w}));const lm=k==='j2'&&zatka(geo[k]);lm&&geo[k].push({g:lm,w:0});cb&&cb(++n/l.length)}};
+ const nacti=async(l,cb)=>{let n=0;for(const k of l)E.nacti(k).catch(()=>{});for(const k of l)if(!H[k]){H[k]=E.hlava(await E.nacti(k));const g=E.kusy(H[k],0,1);geo[k]=g.children.map(m=>({g:m.geometry,w:m.userData.w}));const lm=k==='j2'&&zatka(geo[k]);lm&&geo[k].push({g:lm,w:0});cb&&cb(++n/l.length)}};
  const TR=[],SEG=[];/* samples of the line; pieces */
  const tr=s=>{const n=TR.length-1,f=clamp(s/DS,0,n-1e-6),i=floor(f),t=f-i,a=TR[i],b=TR[i+1]||a;return[a,b,t]};
  const poza=(s,o={})=>{if(!TR.length)return o;const [a,b,t]=tr(s);o.x=lerp(a.x,b.x,t);o.y=lerp(a.y,b.y,t);o.z=lerp(a.z,b.z,t);o.a=lerp(a.a,b.a,t);o.g=lerp(a.g,b.g,t);o.b=lerp(a.b,b.b,t);o.k=lerp(a.k,b.k,t);return o};

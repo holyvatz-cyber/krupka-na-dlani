@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#173f30">
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=16">
-<script src="sim/oprava.js?v=16"></script>
-<script src="pocitadlo.js?v=16"></script>
+<link rel="stylesheet" href="sim/sim.css?v=17">
+<script src="sim/oprava.js?v=17"></script>
+<script src="pocitadlo.js?v=17"></script>
 </head>
 <body>
 <canvas id="c" aria-label="3D hra. Šipkami zatáčíte, mezerníkem brzdíte."></canvas>
@@ -28,10 +28,10 @@
  <small>Startoviště a přistávací louka jsou na skutečných místech. Je to hra, ne výcvik: ke skutečnému létání patří kurz a pilotní průkaz.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Letět znovu</button><button id="next">Další mise</button><button id="menu2">Mise</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createWorld,clamp,store} from './sim/krajina.js?v=16';
-import {createFlight,MISSIONS,MD} from './sim/let.js?v=16';
-import {createLift} from './sim/lanovka.js?v=16';
-import {ui,fail} from './sim/ui.js?v=16';
+import {createWorld,clamp,store} from './sim/krajina.js?v=17';
+import {createFlight,MISSIONS,MD} from './sim/let.js?v=17';
+import {createLift} from './sim/lanovka.js?v=17';
+import {ui,fail} from './sim/ui.js?v=17';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),progress:p=>{$('#lb').style.width=p*100+'%'}});await new Promise(r=>setTimeout(r,20));

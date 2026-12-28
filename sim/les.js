@@ -6,6 +6,8 @@ const opaque=async(u,n)=>{const r=await fetch(u);if(!r.ok)throw Error(u);const b
 /* sheets of opaque pictures turned into layers: c = columns, l = layers, third sheet = cover and shade */
 const sesit=async(R,u,n,c,rows)=>{const r=await fetch(u);if(!r.ok)throw Error(u);const b=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none'}),k=document.createElement('canvas');k.width=n*c;k.height=n*rows;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0,n*c,n*rows);b.close&&b.close();return g.getImageData(0,0,n*c,n*rows).data};
 const vrstvy=(R,Q,n,c,L,f)=>{const o=new Uint8Array(L*n*n*4);for(let l=0;l<L;l++){const X=l%c*n,Y=(l/c|0)*n;for(let y=0;y<n;y++){let q=((Y+y)*n*c+X)*4,p=(l*n*n+y*n)*4;for(let x=0;x<n;x++,q+=4,p+=4)f(o,p,q)}}const t=new T.DataArrayTexture(o,n,n,L);t.format=T.RGBAFormat;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(Q.hi?8:4,R.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t};
+/* any sheet of opaque pictures as layers */
+export const nactiSesit=(R,u,n,c,L,Q)=>sesit(R,u,n,c,Math.ceil(L/c)).then(D=>vrstvy(R,Q,n,c,L,(o,p,q)=>{o[p]=D[q];o[p+1]=D[q+1];o[p+2]=D[q+2];o[p+3]=255}));
 export const nactiVrstvy=(R,base,Q)=>{const z=Q.zem,mz=z<1024?'-m':'',n=Q.leaf,m=n<512?'-m':'',c3=(o,p,q,D,a)=>{o[p]=D[q];o[p+1]=D[q+1];o[p+2]=D[q+2];o[p+3]=a};
  const za=sesit(R,`${base}les/zem-a${mz}.webp`,z,1,5),zb=sesit(R,`${base}les/zem-b${mz}.webp`,z,1,5),tr=Promise.all(['a','b','c'].map(k=>sesit(R,`${base}les/trava-${k}${m}.webp`,n,3,2)));
  const mt=['a','b'].map(k=>sesit(R,`${base}les/mat-${k}${m}.webp`,n,4,3).then(D=>vrstvy(R,Q,n,4,12,(o,p,q)=>c3(o,p,q,D,255))));

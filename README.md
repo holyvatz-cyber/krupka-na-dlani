@@ -19,7 +19,7 @@ Pak otevřete `http://localhost:8000`.
 - `index.html`: celá stránka
 - `simulace.html`: 3D jízda lanovkou
 - `paragliding.html`: hra Paragliding nad Krupkou
-- `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` trať, `sim/kolo.js` kolo a jízdní model, `sim/fanousci.js` diváci)
+- `downhill.html`: hra Downhill z Komáří vížky (`sim/trat.js` tvar a povrch trati, `sim/okoli.js` kameny, kořeny, lávky, start a cíl, `sim/kolo.js` jízdní model, triky, soupeř, záznam a kamera, `sim/jezdec.js` a `sim/kostra.js` kolo s jezdcem, `sim/divaci.js` diváci, `sim/prach.js` prach, hroudy a stopy, `sim/dh/` textury a modely; naskenované povrchy a kameny jsou z Poly Haven, CC0)
 - `vyprava.html`: hra Výprava do dolu (`sim/vyprava.js` kapitoly, `sim/podzemi3d.js` podzemí, chůze a obraz, `sim/zvuk3d.js` zvuky, `sim/vyprava/` předpočítané části dolu a modely; textury bere ze `sim/havir/`)
 - `kutani.html`: hra Kopání po svém, vlastní důl, který se láme pod krumpáčem (`sim/kutani.js` skála a chodby, podzemí a modely sdílí s Výpravou do dolu; postup hráče zůstává uložený v jeho prohlížeči)
 - `vozik.html`: hra Divoká jízda vozíkem (`sim/vozik.js` trať z ohýbaných kusů štoly a velkých komor, `sim/jizda.js` vozík, překážky, pravidla a plány tratí; podzemí, modely a předpočítané části sdílí s Výpravou do dolu)

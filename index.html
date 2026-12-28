@@ -523,11 +523,11 @@ html:has(.xs.full){overflow:hidden}
     <h2>Downhill z Komáří vížky</h2>
     <div class="ride">
       <a class="pic" href="downhill.html" aria-label="Spustit hru Downhill z Komáří vížky"><img src="img/downhill.jpg" alt="Jezdec na sjezdovém kole ve skoku pod lanovkou na Komáří vížku" loading="lazy"></a>
-      <div><h3>Hra: sjezd na kole až k lanovce</h3><p class="lede">Vyjeďte ze startovní boudy u horní stanice a pusťte se dolů přes klopenky, kamenné lavice a skoky pod lanovkou. V cíli v Bohosudově čekají diváci se zvonci.</p>
+      <div><h3>Hra: sjezd na kole až k lanovce</h3><p class="lede">Vyjeďte ze startovní boudy u horní stanice a pusťte se dolů přes klopenky, kořeny, kamenné lavice a skoky pod lanovkou. Ve vzduchu zkuste salto nebo jízdu bez rukou, dole čekají diváci se zvonci. Povedenou jízdu si pustíte znovu ze záznamu.</p>
       <div class="drow"><a class="btn" href="downhill.html">Hrát</a><a class="btn ghost" href="downhill.html?zavod=volna">Jen tak si zajezdit</a></div>
       <p class="lede" style="font-size:14px" id="dhbest"></p></div>
     </div>
-    <div class="mlist"><div><b>Závod z Vížky</b>Celá trať na čas proti vlastnímu rekordu.</div><div><b>Horní sprint</b>První skoky a Horní Krupka.</div><div><b>Kamenné lavice</b>Nejprudší část přes skalní schody.</div><div><b>Skoky a styl</b>Body za délku, vytočení a čistý dopad.</div></div>
+    <div class="mlist"><div><b>Souboj</b>Vy proti soupeři v červeném dresu.</div><div><b>Závod z Vížky</b>Celá trať na čas proti vlastnímu rekordu.</div><div><b>Horní sprint</b>První skoky a Horní Krupka.</div><div><b>Kamenné lavice</b>Nejprudší část přes skalní schody.</div><div><b>Skoky a styl</b>Body za délku, triky a čistý dopad.</div></div>
     <p class="lede" style="font-size:14px">Terén, převýšení a les jsou skutečné, samotná trať je vymyšlená pro hru. Jak se tu jezdí doopravdy, ukazuje <a href="https://youtu.be/xTsahIyXXxE">video na YouTube</a>.</p>
   </div>
 </section>
@@ -607,7 +607,7 @@ html:has(.xs.full){overflow:hidden}
 </section>
 
 <footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
-<script src="pocitadlo.js?v=16"></script>
+<script src="pocitadlo.js?v=17"></script>
 
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie"><img id="lbi" alt=""><div class="cap" id="lbc"></div><button id="lbx" aria-label="Zavřít">×</button><button id="lbp" aria-label="Předchozí">‹</button><button id="lbn" aria-label="Další">›</button></div>
@@ -977,7 +977,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 const IDX=[...EV.map(e=>({t:(e.y>0?e.y+' · ':'')+e.t,s:'Historie',x:e.d,go:()=>{setEra('');go('historie');setTimeout(()=>{const n=document.getElementById('ev-'+e.y);n&&n.scrollIntoView({block:'center'})},50)}})),
  ...PL.map(p=>({t:p.n,s:'Místo · '+PCAT[p.c].n,x:p.d+' '+p.s,go:()=>{pcOn=null;selectPlace(p.id,true)}})),
- ...WALKS.map(w=>({t:w.n,s:'Procházka · '+km(w.len),x:w.d+' trasa procházka výlet',go:()=>startWalk(w.id)})),{t:'Jízda lanovkou ve 3D',s:'Simulace',x:'lanovka simulace video sedačka',go:()=>go('lanovka')},{t:'Výprava do dolu',s:'Hra',x:'výprava dobrodružství důl štola šachta glatz král david dürrholz duršlovka lukáš martin vendelín havíř zával vozík cín hra',go:()=>location.href='vyprava.html'},{t:'Divoká jízda vozíkem',s:'Hra',x:'vozík vozíkem divoká jízda horská dráha koleje důlní vozík propast skok jezero krystaly spirála štola martin žíla lukáš důl glatz cín hra',go:()=>location.href='vozik.html'},{t:'Kopání po svém',s:'Hra',x:'kopání kopat kutání kutat vlastní důl krumpáč žíla krystaly druza nerosty obchod cín ruda hra',go:()=>location.href='kutani.html'},{t:'Šichta havíře',s:'Hra',x:'havíř horník důl cín ruda šichta hra kahan pumpa permoník',go:()=>location.href='havir.html'},{t:'Paragliding nad Krupkou',s:'Hra',x:'paraglide paraglid létání hra startoviště termika',go:()=>go('paragliding')},{t:'Downhill z Komáří vížky',s:'Hra',x:'downhill sjezd kolo bike dh mtb horské kolo skoky závod hra',go:()=>go('downhill')},
+ ...WALKS.map(w=>({t:w.n,s:'Procházka · '+km(w.len),x:w.d+' trasa procházka výlet',go:()=>startWalk(w.id)})),{t:'Jízda lanovkou ve 3D',s:'Simulace',x:'lanovka simulace video sedačka',go:()=>go('lanovka')},{t:'Výprava do dolu',s:'Hra',x:'výprava dobrodružství důl štola šachta glatz král david dürrholz duršlovka lukáš martin vendelín havíř zával vozík cín hra',go:()=>location.href='vyprava.html'},{t:'Divoká jízda vozíkem',s:'Hra',x:'vozík vozíkem divoká jízda horská dráha koleje důlní vozík propast skok jezero krystaly spirála štola martin žíla lukáš důl glatz cín hra',go:()=>location.href='vozik.html'},{t:'Kopání po svém',s:'Hra',x:'kopání kopat kutání kutat vlastní důl krumpáč žíla krystaly druza nerosty obchod cín ruda hra',go:()=>location.href='kutani.html'},{t:'Šichta havíře',s:'Hra',x:'havíř horník důl cín ruda šichta hra kahan pumpa permoník',go:()=>location.href='havir.html'},{t:'Paragliding nad Krupkou',s:'Hra',x:'paraglide paraglid létání hra startoviště termika',go:()=>go('paragliding')},{t:'Downhill z Komáří vížky',s:'Hra',x:'downhill sjezd kolo bike dh mtb horské kolo skoky závod souboj triky salto hra',go:()=>go('downhill')},
  ...PEOPLE.map(p=>({t:p[0],s:'Osobnost · '+p[1],x:p[2],go:()=>go('osobnosti')})),
  ...CAL.map(e=>({t:e.t,s:'Kalendář · '+(e.d?e.d+'. '+MONG[e.m-1]:MON[e.m-1]),x:e.x,go:()=>go('kalendar')})),
  ...PARTS.map(p=>({t:p[0],s:'Část města',x:p[1],go:()=>go('casti')})),
@@ -1111,7 +1111,7 @@ const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(
 const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
 document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
 const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
-const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=16'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=17'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
  cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
 {let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
  let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});

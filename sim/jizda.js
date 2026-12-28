@@ -1,5 +1,5 @@
 /* Divoká jízda vozíkem: vozík, překážky, ruda, pravidla a plány tratí. */
-import {nahoda,DS,SAL,PIS} from './vozik.js?v=16';import {krystal,portal,cedule} from './vyprava.js?v=16';
+import {nahoda,DS,SAL,PIS} from './vozik.js?v=17';import {krystal,portal,cedule} from './vyprava.js?v=17';
 const {sin,cos,abs,min,max,PI,exp,floor,hypot,atan,sign,sqrt,random:R}=Math,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 /* One word = 12 metres of passage: r timbered, p bare rock, m bridge, u tight, s old stope, v tall fissure;
    - gentle bend, ~ sharp bend; \ steep, | very steep, / uphill, _ level;

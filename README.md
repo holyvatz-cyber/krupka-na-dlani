@@ -26,7 +26,7 @@ Pak otevřete `http://localhost:8000`.
 - `dul/`: samostatná celoobrazovková aplikace Cínový důl (`dul/texty.js` texty, obraz bere ze `sim/dul.js`)
 - `img/k-*.jpg`: obrázky menších karet „Zažijte Krupku ve 3D“ na úvodní stránce
 - `sim/dul.js`: pohyblivý 3D řez dolem v části Hornictví (bez WebGL 2 se ukáže původní kreslené schéma), `img/dul.jpg` je obrázek před načtením
-- `sim/`: 3D krajina (`krajina.js`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky
+- `sim/`: 3D krajina (`krajina.js`), les, tráva a materiály (`les.js`, `sim/les/`), obloha a mraky (`sim/nebe/`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky. Soubory s koncovkou `-m` jsou menší verze pro telefony.
 - `vendor/`: knihovna three.js
 - `sw.js`, `manifest.webmanifest`: instalace na plochu a režim bez signálu (po každé změně webu zvyšte číslo verze v `sw.js`)
 - `img/`: fotografie, v `img/t/` jejich náhledy
@@ -36,7 +36,7 @@ Pak otevřete `http://localhost:8000`.
 - Mapová data: © přispěvatelé [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Letecké snímky a výškové modely ve 3D: © [ČÚZK](https://geoportal.cuzk.gov.cz/)
 - Okolní terén ve 3D: Mapzen Terrain Tiles (SRTM)
-- Skeny kamene, dřeva a nářadí ve hrách Výprava do dolu a Šichta havíře: [Poly Haven](https://polyhaven.com/), CC0
+- Skeny kamene, dřeva a nářadí ve hrách Výprava do dolu a Šichta havíře, skeny půdy, dřeva, kovu a látek a snímky oblohy ve 3D krajině: [Poly Haven](https://polyhaven.com/), CC0
 - 3D zobrazení: [three.js](https://threejs.org/), licence MIT
 - Fotografie: [Wikimedia Commons](https://commons.wikimedia.org/), autoři a licence jsou uvedeni na stránce
 

@@ -1,6 +1,6 @@
 /* Sjezdové kolo, jezdec, jízdní model a závody */
-import {T,Parts,clamp,lerp,sst,store} from './krajina.js?v=13';
-import {N,LEN,FIN,S0,FE,SPLITS,pos,head,curve,near} from './trat.js?v=13';
+import {T,Parts,clamp,lerp,sst,store} from './krajina.js?v=14';
+import {N,LEN,FIN,S0,FE,SPLITS,pos,head,curve,near} from './trat.js?v=14';
 export const MD=['bronz','stříbro','zlato'];
 export const RACES=[
  {id:'volna',n:'Volná jízda',d:'Bez času a bez medailí. Poznejte trať a vyzkoušejte skoky.',a:S0,b:FIN,free:1},

@@ -27,6 +27,7 @@ Pak otevřete `http://localhost:8000`.
 - `map.json`: mapová data
 - `dul/`: samostatná celoobrazovková aplikace Cínový důl (`dul/texty.js` texty, obraz bere ze `sim/dul.js`)
 - `img/k-*.jpg`: obrázky menších karet „Zažijte Krupku ve 3D“ na úvodní stránce
+- `film/`: tříminutový film o historii Krupky (`krupka.mp4`) a jeho úvodní obrázek, je u časové osy a na stránce `historie/`; popis pro vyhledávače je v `nastroje/stranky.mjs` (`FILM`). Přehrává se vždy ze sítě, `sw.js` ho neukládá.
 - `sim/dul.js`: pohyblivý 3D řez dolem v části Hornictví (bez WebGL 2 se ukáže původní kreslené schéma), `img/dul.jpg` je obrázek před načtením
 - `sim/`: 3D krajina (`krajina.js`), les, tráva a materiály (`les.js`, `sim/les/`), obloha a mraky (`sim/nebe/`), bazilika, lanovka, let a jejich data: terén, stromy, domy a letecké snímky. Soubory s koncovkou `-m` jsou menší verze pro telefony.
 - `vendor/`: knihovna three.js

@@ -91,6 +91,7 @@ nav.top .in{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);m
 .tcard .d{color:var(--mut);font-size:15px;margin-top:6px}
 .big{font:800 clamp(40px,5vw,56px)/1 Bitter,serif;color:var(--och)}
 .ehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.film{margin:0 0 30px;max-width:960px}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0b110e}.film figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 .eras{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:8px 0 6px}
 .eras button{border:0;cursor:pointer;color:#fff;font-size:13px;font-weight:600;padding:6px;text-align:left;display:flex;align-items:flex-end;overflow:hidden;white-space:nowrap}
 .eras button.off{opacity:.35}
@@ -403,7 +404,8 @@ html:has(.xs.full){overflow:hidden}
 
 <section class="band tinted" id="historie">
   <div class="in">
-    <div class="ehead"><div><h2>Sedm století pod horami</h2><p class="lede">Od rýžování cínu přes husitské války a barokní poutě až po zápis do UNESCO. Pás níže je ve skutečném časovém měřítku; klepnutím na období filtrujete události.</p></div></div>
+    <div class="ehead"><div><h2>Sedm století pod horami</h2><p class="lede">Od rýžování cínu přes husitské války a barokní poutě až po zápis do UNESCO. Pusťte si film, nebo projděte časový pás pod ním. Je ve skutečném měřítku a klepnutím na období filtrujete události.</p></div></div>
+    <figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="film/krupka.webp" src="film/krupka.mp4" aria-label="Film o historii Krupky, 3 minuty, s hudbou a texty v obraze"></video><figcaption>Krupka: Město, které vyrostlo z cínu. Film má 3 minuty, hudbu a krátké texty. V mobilu ho pusťte na celou obrazovku.</figcaption></figure>
     <div class="eras" id="eras"></div>
     <div class="eticks"><span>1200</span><span>1400</span><span>1600</span><span>1800</span><span>2026</span></div>
     <div class="elegend" id="elegend"></div>
@@ -609,13 +611,14 @@ html:has(.xs.full){overflow:hidden}
     <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:600">Zdroje, autoři fotografií a licence</summary>
       <p class="src lede">Texty vycházejí z veřejných zdrojů: <a href="https://www.krupka-mesto.cz/historie-mesta/ds-50">Město Krupka – historie</a>, <a href="https://www.krupka-mesto.cz/mesto-hory-cin/ms-1221/p1=1221">Město Krupka – Město, hory, cín</a>, <a href="https://www.visitkrupka.cz/cs/infocentrum/mesto-krupka">Visit Krupka</a>, <a href="https://cs.wikipedia.org/wiki/Bazilika_Panny_Marie_Bolestn%C3%A9_(Bohosudov)">Wikipedie – Bazilika v Bohosudově</a>, <a href="https://www.kr-ustecky.cz/celkem-313-osudu-vyhaslo-pri-pochodu-smrti-u-krupky/d-1723535">Ústecký kraj – pochod smrti</a>, <a href="https://www.kudyznudy.cz/aktivity/lanova-draha-na-komari-vizku">Kudy z nudy – lanovka</a>. U některých dat se prameny rozcházejí; kde to tak je, uvádíme to u události.</p>
       <p class="src lede">Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL. Letecké snímky a výškové modely ve 3D krajině © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, okolní terén Mapzen Terrain Tiles (SRTM). 3D zobrazení používá knihovnu three.js (licence MIT). Fotografie pocházejí z <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; klepnutím na autora otevřete původní soubor s plnou licencí.</p>
+      <p class="src lede">Film o historii Krupky: obrazy Ernst Gustav Doerell (1874), dřevoryty z knihy De re metallica (1556), lept Jacques Callot (1633, The Cleveland Museum of Art). Hudba je původní, z nahrávek nástrojů VSCO 2 CE (Versilian Studios, CC0). Obraz, hudba a střih vznikly s pomocí umělé inteligence.</p>
       <ol class="credits" id="credits"></ol>
     </details>
   </div>
 </section>
 
 <footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span><a href="mista/">Co vidět</a> · <a href="prochazky/">Procházky</a> · <a href="historie/">Historie</a> · <a href="hornictvi/">Hornictví</a> · <a href="hry/">Hry</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
-<script src="pocitadlo.js?v=18"></script>
+<script src="pocitadlo.js?v=19"></script>
 
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie"><img id="lbi" alt=""><div class="cap" id="lbc"></div><button id="lbx" aria-label="Zavřít">×</button><button id="lbp" aria-label="Předchozí">‹</button><button id="lbn" aria-label="Další">›</button></div>
@@ -1120,7 +1123,7 @@ const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(
 const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
 document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
 const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
-const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=18'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=19'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
  cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
 {let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
  let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});

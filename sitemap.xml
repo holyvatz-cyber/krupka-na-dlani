@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <url><loc>https://krupkanadlani.cz/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/nahled.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/mista/hrad-krupka/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p06.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/mista/kostel-nanebevzeti-panny-marie/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p09.jpg</image:loc></image:image></url>
@@ -11,7 +11,7 @@
 <url><loc>https://krupkanadlani.cz/mista/bazilika-bohosudov/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p24.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/mista/hrad-kysperk/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p00.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/mista/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p00.jpg</image:loc></image:image></url>
-<url><loc>https://krupkanadlani.cz/historie/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p06.jpg</image:loc></image:image></url>
+<url><loc>https://krupkanadlani.cz/historie/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p06.jpg</image:loc></image:image><video:video><video:thumbnail_loc>https://krupkanadlani.cz/film/krupka.jpg</video:thumbnail_loc><video:title>Krupka: Město, které vyrostlo z cínu</video:title><video:description>Tříminutový film o historii Krupky: rýžování cínu v době bronzové, hrad a husité, cínové doly, poutní Bohosudov, železnice, duben 1945, lanovka na Komáří vížku a zápis do UNESCO.</video:description><video:content_loc>https://krupkanadlani.cz/film/krupka.mp4</video:content_loc><video:duration>173</video:duration><video:publication_date>2026-12-29T22:00:00+01:00</video:publication_date></video:video></url>
 <url><loc>https://krupkanadlani.cz/hornictvi/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p20.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/prochazky/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/p10.jpg</image:loc></image:image></url>
 <url><loc>https://krupkanadlani.cz/hry/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://krupkanadlani.cz/img/downhill.jpg</image:loc></image:image></url>

@@ -173,6 +173,8 @@ nav.top .in{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);m
 .facts{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:24px;scrollbar-width:thin}
 .fact{flex:0 0 min(340px,82%);scroll-snap-align:start;border-radius:16px;padding:22px;background:var(--sp2);color:var(--onsp)}
 .fact h3{margin-top:10px;font-size:20px}
+.fact .ft{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:600;color:#cfe0d6}.fact .ft.pv{background:var(--och);color:var(--ochi);border-radius:99px;padding:3px 10px}
+.fcat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:18px}.fcat button{flex:none;min-height:42px;padding:0 15px;border-radius:99px;border:1px solid #ffffff3d;background:none;color:var(--onsp);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.fcat button[aria-pressed=true]{background:var(--och);color:var(--ochi);border-color:transparent}
 .fact p{color:#cfe0d6;font-size:15px}
 .fnav{display:flex;gap:8px}
 .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -405,7 +407,7 @@ html:has(.xs.full){overflow:hidden}
 <section class="band tinted" id="historie">
   <div class="in">
     <div class="ehead"><div><h2>Sedm století pod horami</h2><p class="lede">Od rýžování cínu přes husitské války a barokní poutě až po zápis do UNESCO. Pusťte si film, nebo projděte časový pás pod ním. Je ve skutečném měřítku a klepnutím na období filtrujete události.</p></div></div>
-    <figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="film/krupka.webp" src="film/krupka.mp4" aria-label="Film o historii Krupky, 3 minuty, s hudbou a texty v obraze"></video><figcaption>Krupka: Město, které vyrostlo z cínu. Film má 3 minuty, hudbu a krátké texty. V mobilu ho pusťte na celou obrazovku.</figcaption></figure>
+    <figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="film/krupka.webp" src="film/krupka.mp4" aria-label="Film o historii Krupky, tři a půl minuty, s hudbou a texty v obraze"></video><figcaption>Krupka: Město, které vyrostlo z cínu. Jeden dlouhý záběr rytinou hory, od pravěku až na povrch. Film má tři a půl minuty, hudbu a krátké texty. V mobilu ho pusťte na celou obrazovku.</figcaption></figure>
     <div class="eras" id="eras"></div>
     <div class="eticks"><span>1200</span><span>1400</span><span>1600</span><span>1800</span><span>2026</span></div>
     <div class="elegend" id="elegend"></div>
@@ -585,7 +587,9 @@ html:has(.xs.full){overflow:hidden}
 <section class="band dark" id="zajimavosti">
   <div class="in">
     <div class="ehead"><h2>Věděli jste?</h2><div class="fnav"><button class="btn ghost" id="fprev" aria-label="Předchozí zajímavost">←</button><button class="btn" id="fnext" aria-label="Další zajímavost">→</button></div></div>
+    <div class="fcat" id="fcat" role="group" aria-label="Vybrat téma"></div>
     <div class="facts" id="facts" tabindex="0" aria-label="Zajímavosti, posuňte do stran"></div>
+    <nav class="vic" aria-label="Více zajímavostí"><ul><li><a href="zajimavosti/">Všechny zajímavosti na jedné stránce</a></li></ul></nav>
   </div>
 </section>
 
@@ -609,16 +613,16 @@ html:has(.xs.full){overflow:hidden}
       <div class="tcard"><div class="v">Pamatujete si něco?</div><div class="d">Vzpomínka, stará fotka nebo chyba v textu, každý vzkaz pomůže. Pamětníci vítáni, kontakt na autora je dole na stránce.</div></div>
     </div>
     <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:600">Zdroje, autoři fotografií a licence</summary>
-      <p class="src lede">Texty vycházejí z veřejných zdrojů: <a href="https://www.krupka-mesto.cz/historie-mesta/ds-50">Město Krupka – historie</a>, <a href="https://www.krupka-mesto.cz/mesto-hory-cin/ms-1221/p1=1221">Město Krupka – Město, hory, cín</a>, <a href="https://www.visitkrupka.cz/cs/infocentrum/mesto-krupka">Visit Krupka</a>, <a href="https://cs.wikipedia.org/wiki/Bazilika_Panny_Marie_Bolestn%C3%A9_(Bohosudov)">Wikipedie – Bazilika v Bohosudově</a>, <a href="https://www.kr-ustecky.cz/celkem-313-osudu-vyhaslo-pri-pochodu-smrti-u-krupky/d-1723535">Ústecký kraj – pochod smrti</a>, <a href="https://www.kudyznudy.cz/aktivity/lanova-draha-na-komari-vizku">Kudy z nudy – lanovka</a>. U některých dat se prameny rozcházejí; kde to tak je, uvádíme to u události.</p>
+      <p class="src lede">Texty vycházejí z veřejných zdrojů: <a href="https://www.krupka-mesto.cz/historie-mesta/ds-50">Město Krupka – historie</a>, <a href="https://www.krupka-mesto.cz/mesto-hory-cin/ms-1221/p1=1221">Město Krupka – Město, hory, cín</a>, <a href="https://www.visitkrupka.cz/cs/infocentrum/mesto-krupka">Visit Krupka</a>, <a href="https://cs.wikipedia.org/wiki/Bazilika_Panny_Marie_Bolestn%C3%A9_(Bohosudov)">Wikipedie – Bazilika v Bohosudově</a>, <a href="https://www.kr-ustecky.cz/celkem-313-osudu-vyhaslo-pri-pochodu-smrti-u-krupky/d-1723535">Ústecký kraj – pochod smrti</a>, <a href="https://www.kudyznudy.cz/aktivity/lanova-draha-na-komari-vizku">Kudy z nudy – lanovka</a>, <a href="https://www.krupka-mesto.cz/socha-sv-frantiska-xaverskeho/d-16345">Město Krupka – mor 1680</a>, <a href="https://cs.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Jaro%C5%A1">Wikipedie – Tomáš Jaroš</a>, <a href="https://mistapametinaroda.cz/?id=366&amp;lc=en&amp;lp=cs">Místa Paměti národa – Bohosudov</a>, <a href="https://teplicky.denik.cz/zpravy_region/filmova-mista-na-teplicku-20210520.html">Teplický deník – filmová místa</a>, <a href="https://bohosudovskesklepeni.cz/historie">Bohosudovské sklepení</a>, <a href="https://webmineral.com/data/Krupkaite.shtml">Webmineral – Krupkaite</a>, <a href="https://100-1vkrupce.webnode.cz/">100+1 zajímavostí v Krupce</a>. U některých dat se prameny rozcházejí; kde to tak je, uvádíme to u události.</p>
       <p class="src lede">Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL. Letecké snímky a výškové modely ve 3D krajině © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, okolní terén Mapzen Terrain Tiles (SRTM). 3D zobrazení používá knihovnu three.js (licence MIT). Fotografie pocházejí z <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; klepnutím na autora otevřete původní soubor s plnou licencí.</p>
-      <p class="src lede">Film o historii Krupky: obrazy Ernst Gustav Doerell (1874), dřevoryty z knihy De re metallica (1556), lept Jacques Callot (1633, The Cleveland Museum of Art). Hudba je původní, z nahrávek nástrojů VSCO 2 CE (Versilian Studios, CC0). Obraz, hudba a střih vznikly s pomocí umělé inteligence.</p>
+      <p class="src lede">Film o historii Krupky: dřevoryty z knihy De re metallica (1556), lept Jacques Callot (1633, The Cleveland Museum of Art), rytiny podle obrazů Ernsta Gustava Doerella (1874) a podle 3D modelů krajiny a staveb z tohoto webu. Hudba je původní, z nahrávek nástrojů VSCO 2 CE (Versilian Studios, CC0). Obraz, hudba a střih vznikly s pomocí umělé inteligence.</p>
       <ol class="credits" id="credits"></ol>
     </details>
   </div>
 </section>
 
 <footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span><a href="mista/">Co vidět</a> · <a href="prochazky/">Procházky</a> · <a href="historie/">Historie</a> · <a href="hornictvi/">Hornictví</a> · <a href="hry/">Hry</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
-<script src="pocitadlo.js?v=19"></script>
+<script src="pocitadlo.js?v=20"></script>
 
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie"><img id="lbi" alt=""><div class="cap" id="lbc"></div><button id="lbx" aria-label="Zavřít">×</button><button id="lbp" aria-label="Předchozí">‹</button><button id="lbn" aria-label="Další">›</button></div>
@@ -646,6 +650,7 @@ const ERAS=[
  {id:'dnes',n:'Současnost',a:1989,b:2027,c:'#1f6b4a'}];
 const EV=[
  [-1,'Cín z potoků','Podle tradice získávali první osadníci cín rýžováním z říčních náplavů už v době bronzové; skutečné hornictví se rozvíjí ve vrcholném středověku.','pravěk'],
+ [1241,'Cín, který vadil Anglii','Kronikář Matouš Pařížský píše, že hrabě z Cornwallu ztrácí v Německu a v Čechách kupce, protože se cín našel i na kontinentu.','nepřímá zpráva o krupských dolech'],
  [1305,'Doly v královské listině','Listina krále Václava II. zmiňuje místo, kde se kope. Některé prameny ji pokládají za první zmínku o Krupce.','datace se v pramenech liší'],
  [1330,'Hrad a město poprvé v listinách','Jan Lucemburský daroval hrad Krupka (Rosenburg) míšeňskému šlechtici Těmovi z Koldic. O Krupce se poprvé hovoří jako o městě.'],
  [1331,'Kostel sv. Prokopa','První písemná zmínka o nejstarším hornickém kostele, zasvěceném patronovi horníků.'],
@@ -654,13 +659,18 @@ const EV=[
  [1440,'Dřevěná zvonice','Z první poloviny 15. století pochází dřevěná zvonice u gotického kostela Nanebevzetí Panny Marie.','přibližně'],
  [1477,'Pivo a trhy','Těma V. z Koldic udělil městu právo várečné a právo pořádat týdenní trhy.'],
  [1520,'Vrchol těžby cínu','V 15. a 16. století zažívá krupské hornictví největší rozkvět a hornická osada se mění ve vzkvétající město.','přibližně'],
+ [1554,'Zvon na Komáří hůrce','Tomáš Jaroš, který ulil i pražského Zikmunda, odlévá zvon pro hornickou věž na Komáří hůrce. Oznamoval začátek a konec šichty.'],
  [1579,'Město kupuje panství','Obec koupila krupské panství včetně hradu; měšťané dlouho usilovali o postavení královského města.'],
  [1618,'Třicetiletá válka','Válka město zpustošila a těžba v cínových dolech výrazně upadla.'],
  [1621,'Obnova poutního místa','V letech 1621–1624 je bohosudovské poutní místo obnoveno a začíná jeho barokní rozkvět.'],
+ [1680,'Mor','Epidemii zavlečené z Prahy podlehlo 327 lidí, asi třetina města. Od roku 1717 ji připomíná socha sv. Františka Xaverského v Husitské ulici.'],
+ [1684,'Manufaktura v Soběchlebech','Jezuité zakládají manufakturu na sukno a vlněné látky, podle města Krupky první koncentrovanou v Čechách. Roku 1688 zbankrotovala.'],
  [1693,'Kolovratská kaple','V Bohosudově vzniká Kolovratská kaple s oltářem s Pietou.'],
  [1701,'Stavba poutního chrámu','Stavitelé Giulio a Octavio Broggiové staví v letech 1701–1706 barokní poutní kostel Panny Marie Bolestné, dnes baziliku.'],
+ [1725,'Sto tisíc poutníků','Ve dvacátých letech 18. století přichází na poutě do Bohosudova až 100 000 lidí.','přibližně'],
  [1735,'Svaté schody','V kostele Nanebevzetí Panny Marie vznikají Svaté schody se sousoším Ecce homo.'],
  [1812,'Narodil se Ferdinand Arlt','V Horní Krupce se narodil lékař, který se stal jedním ze zakladatelů moderní oftalmologie.'],
+ [1813,'Goethe v Bohosudově','27. května navštívil J. W. Goethe baziliku. Obdivoval ji a litoval, jak po odchodu jezuitů chátrá. Do Krupky jezdili i Alexander von Humboldt, Richard Wagner a roku 1872 Jan Neruda.'],
  [1858,'Přijíždí železnice','Bohosudov a Krupka získávají železniční spojení.'],
  [1863,'Wolfram','V krupských dolech se začíná těžit wolfram.'],
  [1864,'Štola Martin','Schiller a Lewald razí štolu, dnes známou jako Starý Martin, k cínové žíle Lukáš.'],
@@ -669,11 +679,14 @@ const EV=[
  [1938,'Mnichov a zábor','Převážně německé město se stává součástí Sudet; české obyvatelstvo odchází.'],
  [1945,'Transport smrti','24. dubna zastavil v Bohosudově vlak s 1 880 vězni. Zemřelo zde 313 lidí. Po válce odsun německého obyvatelstva a příchod nových obyvatel z vnitrozemí.','některé prameny uvádějí 25. dubna'],
  [1948,'Památník 313 obětí','U kostela sv. Prokopa (na Prokopce) je odhalen památník obětem transportu smrti.'],
+ [1950,'Tábor pro řeholníky','V noci na 14. dubna zabírá režim jezuitskou kolej v Bohosudově. V internačním táboře drží přes 200 jezuitů, desítky františkánů a od září stovky řeholnic.'],
  [1952,'Lanovka na Komáří vížku','Zahájen provoz sedačkové lanovky z Bohosudova na Komáří vížku o délce 2 348 m, jedné z nejstarších osobních visutých lanovek v Česku.'],
  [1960,'Krupka a Bohosudov spolu','Bohosudov se slučuje s Krupkou; další obce se připojují v letech 1960–1961.'],
  [1970,'Krupská smyčka','Poprvé se koná turistický pochod Krupská smyčka, vzpomínka na oběti transportu smrti.'],
+ [1974,'Krupkait','Nový minerál z olova, mědi, bismutu a síry dostává jméno podle Krupky, kde byl popsán.'],
  [1980,'Připojeny Soběchleby','Soběchleby se stávají součástí Krupky.'],
  [2000,'Štola Starý Martin otevřena','15. září je štola slavnostně zpřístupněna veřejnosti jako prohlídková.'],
+ [2006,'Menzel točí u Horní Krupky','V květnu tu vznikají závěrečné scény filmu Obsluhoval jsem anglického krále s Oldřichem Kaiserem.'],
  [2015,'Štoly kulturní památkou','29. ledna jsou štoly Starý Martin a dědičná štola Dürrholz prohlášeny kulturní památkou.'],
  [2019,'Světové dědictví UNESCO','6. července je Hornický region Erzgebirge/Krušnohoří včetně Hornické kulturní krajiny Krupka zapsán na seznam UNESCO.'],
  [2026,'Lanovka po rekonstrukci','Po obnově dolní a horní stanice se lanovka na Komáří vížku znovu otevírá na konci června.']
@@ -734,15 +747,35 @@ const PEOPLE=[
  ['Schiller a Lewald','19. století','Podnikatelé, kteří roku 1864 dali vyrazit štolu Martin, jednu z nejdelších ve střední Evropě.','mine'],
  ['Horníci a jejich patroni','sv. Prokop, sv. Barbora, sv. Wolfgang','Generace anonymních horníků vytvořily krajinu, kterou dnes chrání UNESCO. Jejich patrony připomínají kostel, kaple i nové sochy u baziliky.','lamp']];
 const FACTS=[
- ['Krupý','Odkud jméno','Jméno nejspíš pochází ze staročeského přídavného jména krupý, tedy mohutný, velký, jak Slované nazvali mohutný horský svah. Od něj přešlo na osadu a pak na město. Výklad o „krupkách“ cínu je jen lidová pověst. Německé Graupen vzniklo přepisem českého jména.'],
- ['2 348 m','Babička lanovek','Sedačková lanovka z Bohosudova vás vyveze až na hřeben ke Komáří vížce. Jezdí od roku 1952.'],
- ['5','Česká místa UNESCO v Krušnohoří','Krupka patří k pěti českým součástem Hornického regionu Erzgebirge/Krušnohoří, vedle Jáchymova, Abertam–Božího Daru–Horní Blatné, Mědníku a Rudé věže smrti.'],
- ['Sn, W','Nejen cín','V Krupce se po staletí dobýval cín, později i wolfram, stříbro a fluorit.'],
- ['1838','Lanovka dřív než auto','S nápadem lanové dráhy na Komáří vížku prý přišel hrabě Westfalen už roku 1838. Přípravy začaly 1903, stavbu ale přerušila válka.'],
- ['2 km','Dlouhá štola','Štola Martin vedená k žíle Lukáš měřila přes dva kilometry a patřila k nejdelším ve střední Evropě.'],
- ['Maria-Schein','Bohosudov po německu','Pro poutní místo v Bohosudově se kolem roku 1665 vžil německý název Maria-Schein.'],
- ['1970','Pochod s mementem','Turistický pochod Krupská smyčka se koná od roku 1970 jako vzpomínka na 313 obětí transportu smrti.']];
+ ['1554','Zvon od mistra Zikmunda','Na Komáří hůrce svolával havíře do práce zvon Tomáše Jaroše, který ulil i pražského Zikmunda. Zvoníval vysloužilý horník, bydlel hned u věže. Za třicetileté války zvon odvezli před Švédy na saních do města, vrátil se roku 1644. Podle průvodců dnes visí ve zvoničce v Horní Krupce.','pribeh'],
+ ['Krupkait','Krupka má svůj minerál','Vzácný minerál z olova, mědi, bismutu a síry se jmenuje podle Krupky, odkud ho vědci popsali. Uznaný je od roku 1974. Později se našel i v Peru, v Nevadě nebo na Slovensku.','zeme'],
+ ['1813','Goethe v Bohosudově','Básník přijel z teplických lázní 27. května 1813. Baziliku obdivoval, ale mrzelo ho, jak po odchodu jezuitů chátrá. Do Krupky jezdili i Alexander von Humboldt a Richard Wagner, roku 1872 také Jan Neruda.','pribeh'],
+ ['Komáři?','Proč Komáří vížka','Loupežník prý ukradl chudé babce kravku a čarodějka na něj za trest poslala hejno komárů. Jiný výklad vidí v německém názvu Mückenberg zkomolené „kněžiště“, tedy místo pohanských kněží.','povest'],
+ ['327','Mor roku 1680','Nákazu přivezl z Prahy měšťan Tobias Behr. Zemřela celá jeho rodina a do prázdného domu se vloupali zloději, kteří mor roznesli po městě. Zemřelo 327 lidí, třetina obyvatel. Konec moru připomíná socha sv. Františka Xaverského v Husitské ulici.','pribeh'],
+ ['Krupý','Odkud jméno','Jméno nejspíš pochází ze staročeského přídavného jména krupý, tedy mohutný, velký, jak Slované nazvali mohutný horský svah. Od něj přešlo na osadu a pak na město. Výklad o „krupkách“ cínu je jen lidová pověst. Německé Graupen vzniklo přepisem českého jména.','zeme'],
+ ['2006','Menzel v Horní Krupce','Závěr filmu Obsluhoval jsem anglického krále natáčel Jiří Menzel s Oldřichem Kaiserem v lesích u Horní Krupky. Do Krupky přijel i štáb filmu Zapomenuté světlo s Bolkem Polívkou.','dnes'],
+ ['1950','Tábor v jezuitské koleji','V noci na 14. dubna 1950 zabral komunistický režim jezuitskou kolej v Bohosudově a udělal z ní internační tábor. Zavřel sem přes 200 jezuitů a desítky františkánů, v září je vystřídaly stovky řeholnic.','pribeh'],
+ ['400 m²','Sklepení tvrze Šejnov','Pod Bohosudovem zůstalo podzemí tvrze ze 14. století. Za studené války sloužilo jako kryt, v 90. letech se v něm pěstovaly žampiony. Pověst, že chodby vedou až na Kyšperk, se nikdy nepotvrdila.','zeme'],
+ ['1241','Konkurence pro Anglii','Kronikář Matouš Pařížský lituje hraběte z Cornwallu: jeho cín ztrácí v Německu a v Čechách kupce, protože se kov našel i tady. Zpráva se pokládá za nepřímý doklad krupských dolů.','zeme'],
+ ['1838','Lanovka dřív než auto','S nápadem lanové dráhy na Komáří vížku prý přišel hrabě Westfalen už roku 1838. Přípravy začaly 1903, stavbu ale přerušila válka.','dnes'],
+ ['1× za 100 let','Duch Sabiny','Dcera hradního pána milovala rytíře. Její otec ho dal přepadnout a rytíř se vrhl s koněm ze skály, které se říká Mrtvý kámen. Sabina zemřela žalem a její duch prý bloudí hradem jednou za sto let.','povest'],
+ ['1684','Manufaktura v Soběchlebech','Jezuité tu založili dílnu na sukno a vlněné látky. Podle města Krupky to byla první koncentrovaná manufaktura v Čechách. Vydržela čtyři roky, pak zbankrotovala.','pribeh'],
+ ['5','Česká místa UNESCO v Krušnohoří','Krupka patří k pěti českým součástem Hornického regionu Erzgebirge/Krušnohoří, vedle Jáchymova, Abertam–Božího Daru–Horní Blatné, Mědníku a Rudé věže smrti.','zeme'],
+ ['100 000','Poutníci v Bohosudově','Ve dvacátých letech 18. století chodilo na bohosudovské poutě až sto tisíc lidí.','pribeh'],
+ ['Cínovec','Objev krupských havířů','Slavné cínové ložisko na Cínovci našli na začátku 14. století horníci z Krupky.','zeme'],
+ ['2 km','Dlouhá štola','Štola Martin vedená k žíle Lukáš měřila přes dva kilometry a patřila k nejdelším ve střední Evropě.','zeme'],
+ ['2 348 m','Babička lanovek','Sedačková lanovka z Bohosudova vás vyveze až na hřeben ke Komáří vížce. Jezdí od roku 1952.','dnes'],
+ ['Sn, W','Nejen cín','V Krupce se po staletí dobýval cín, později i wolfram, stříbro a fluorit.','zeme'],
+ ['Maria-Schein','Bohosudov po německu','Pro poutní místo v Bohosudově se kolem roku 1665 vžil německý název Maria-Schein.','pribeh'],
+ ['1970','Pochod s mementem','Turistický pochod Krupská smyčka se koná od roku 1970 jako vzpomínka na 313 obětí transportu smrti.','dnes']];
+const FCAT={pribeh:'Příběhy a návštěvníci',zeme:'Pod zemí',povest:'Pověsti',dnes:'Lanovka, film a dnešek'};
 const QUIZ=[
+ ['Který zvonař ulil zvon pro Komáří hůrku i pražského Zikmunda?',['Tomáš Jaroš','Brikcí z Cimperka','Matěj Špic','Jan Baltazar Crommel'],0,'Zvon z roku 1554 svolával havíře do práce. Zikmunda ulil Tomáš Jaroš roku 1549.'],
+ ['Kolik lidí zemřelo v Krupce při moru roku 1680?',['127','227','327','527'],2,'Byla to asi třetina obyvatel města. Mor připomíná socha sv. Františka Xaverského.'],
+ ['Který básník navštívil v květnu 1813 Bohosudov?',['Friedrich Schiller','Johann Wolfgang Goethe','Heinrich Heine','Novalis'],1,'Přijel z teplických lázní a o bazilice napsal v článku Z Teplic.'],
+ ['Jak se jmenuje minerál pojmenovaný po Krupce?',['Graupenit','Cínovec','Krupkait','Bohosudit'],2,'Krupkait obsahuje olovo, měď, bismut a síru. Uznaný je od roku 1974.'],
+ ['Který režisér natáčel u Horní Krupky závěr filmu Obsluhoval jsem anglického krále?',['Miloš Forman','Jan Svěrák','Jan Hřebejk','Jiří Menzel'],3,'Točilo se roku 2006 s Oldřichem Kaiserem v lesích u Horní Krupky.'],
+ ['Co se v 90. letech pěstovalo ve sklepení tvrze Šejnov?',['Žampiony','Čekanka','Orchideje','Hlíva'],0,'Středověké podzemí v Bohosudově předtím sloužilo jako kryt.'],
  ['Kterou surovinu proslavila Krupka nejvíce?',['Stříbro','Cín','Uhlí','Zlato'],1,'Krupka je jedním z nejstarších cínových horních měst v Čechách.'],
  ['V kterém roce byla hornická krajina Krupka zapsána na seznam UNESCO?',['2009','2015','2019','2022'],2,'6. července 2019 jako součást Hornického regionu Erzgebirge/Krušnohoří.'],
  ['Odkud vyjíždí lanovka na Komáří vížku?',['Z Fojtovic','Z Bohosudova','Z Unčína','Z Teplic'],1,'Dolní stanice je v Bohosudově; trať je dlouhá 2 348 m.'],
@@ -942,7 +975,8 @@ drawPlaces();drawPas();addEventListener('hashchange',route);setTimeout(route,60)
 /* ---------- parts, people, facts ---------- */
 $('#parts').innerHTML=PARTS.map(([n,d])=>`<div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
 $('#people').innerHTML=PEOPLE.map(([n,y,d,f])=>`<div class="person"><svg viewBox="0 0 76 76" aria-hidden="true">${FACE[f]}</svg><div><h3>${esc(n)}</h3><div class="yrs">${esc(y)}</div><p>${esc(d)}</p></div></div>`).join('');
-$('#facts').innerHTML=FACTS.map(([b,h,p])=>`<article class="fact"><div class="big">${esc(b)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
+const drawF=k=>{$('#facts').innerHTML=FACTS.filter(f=>!k||f[3]===k).map(([b,h,p,c])=>`<article class="fact"><span class="ft${c==='povest'?' pv':''}">${c==='povest'?'Pověst':FCAT[c]}</span><div class="big">${esc(b)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');$('#facts').scrollLeft=0;$('#fcat').innerHTML=[['','Všechno'],...Object.entries(FCAT)].map(([i,n])=>`<button type="button" data-f="${i}" aria-pressed="${i===(k||'')}">${esc(n)}</button>`).join('')};drawF('');
+$('#fcat').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){drawF(b.dataset.f);$(`#fcat [data-f="${b.dataset.f}"]`).focus()}});
 const fscroll=dir=>{const f=$('#facts');const w=f.querySelector('.fact').getBoundingClientRect().width+16;f.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#fprev').onclick=()=>fscroll(-1);$('#fnext').onclick=()=>fscroll(1);
 $('#facts').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();fscroll(1)}if(e.key==='ArrowLeft'){e.preventDefault();fscroll(-1)}});
@@ -1123,7 +1157,7 @@ const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(
 const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
 document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
 const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
-const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=19'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=20'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
  cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
 {let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
  let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});

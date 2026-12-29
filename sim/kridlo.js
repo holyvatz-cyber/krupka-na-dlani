@@ -1,5 +1,5 @@
 /* Paraglid: vrchlík z komor, kaskáda šňůr a pilot; kupovitá oblačnost */
-import {T,Parts,clamp,lerp} from './krajina.js?v=19';
+import {T,Parts,clamp,lerp} from './krajina.js?v=20';
 export function createWing(w){const Q=w.Q,sh=!!Q.shadow,g=new T.Group;g.rotation.order='YXZ';const N=Q.hi?54:44,SD=Q.hi?8:4,M=Q.hi?46:26,A=1.02,Rw=5.9,RY=1.06;const uB={value:new T.Vector2},uPl={value:1};
  const chord=u=>2.80*Math.sqrt(Math.max(.018,1-.87*u*u))*(1-.05*u*u),foil=t=>5*.17*(.2969*Math.sqrt(t)-.126*t-.3516*t*t+.2843*t*t*t-.1015*t*t*t*t);
  /* s from -1 (trailing edge, top) over the nose to 1 (trailing edge, bottom); b = how far from a rib */

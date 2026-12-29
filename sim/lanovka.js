@@ -1,6 +1,6 @@
 /* Sedačková lanovka Bohosudov – Komáří vížka */
-import {T,Parts,clamp,lerp} from './krajina.js?v=19';
-import {seated,LOOKS} from './lide.js?v=19';
+import {T,Parts,clamp,lerp} from './krajina.js?v=20';
+import {seated,LOOKS} from './lide.js?v=20';
 const V3=(a)=>new T.Vector3(...a);
 /* a bar of any profile between two points; o = points of the profile */
 let HRUBE=false;export const profil=(P,a,b,o,up,col,k=12)=>{if(HRUBE){let w=0;for(const q of o)w=Math.max(w,Math.abs(q[0]),Math.abs(q[1]));w=Math.max(w*.62,.028);o=[[-w,-w*.6],[w,-w*.6],[0,w]]}const A=V3(a),B=V3(b),d=B.clone().sub(A).normalize(),x=V3(up).cross(d);if(x.lengthSq()<1e-6)x.set(1,0,0);x.normalize();const y=d.clone().cross(x),c=new T.Color(col),at=(q,M)=>M.clone().addScaledVector(x,q[0]).addScaledVector(y,q[1]);const tri=(p,n)=>{for(const q of p){P.p.push(q.x,q.y,q.z);P.n.push(n.x,n.y,n.z);P.c.push(c.r,c.g,c.b);P.kd.push(k)}};for(let i=0;i<o.length;i++){const p=o[i],q=o[(i+1)%o.length],p0=at(p,A),q0=at(q,A),p1=at(p,B),q1=at(q,B),n=q0.clone().sub(p0).cross(d).normalize();tri([p0,q0,q1,p0,q1,p1],n)}};

@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Downhill z Komáří vížky</title>
-<meta name="description" content="Hra: sjezd na kole z Komáří vížky k lanovce v Bohosudově. Skoky, triky, klopenky, kamenné lavice, souboj se soupeřem, závod na čas a medaile.">
-<meta property="og:type" content="website"><meta property="og:title" content="Downhill z Komáří vížky"><meta property="og:description" content="Sjeďte na kole z Vížky až k lanovce v Bohosudově. Skoky, klopenky a kamenné lavice."><meta property="og:image" content="https://krupkanadlani.cz/img/downhill.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Downhill z Komáří vížky: hra zdarma | Krupka na dlani</title>
+<meta name="description" content="Hra zdarma v prohlížeči: sjezd na kole z Komáří vížky k lanovce v Bohosudově. Skoky, triky, klopenky, kamenné lavice, souboj se soupeřem a závod na čas.">
+<link rel="canonical" href="https://krupkanadlani.cz/downhill.html"><meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krupkanadlani.cz/downhill.html"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Krupka na dlani"><meta property="og:title" content="Downhill z Komáří vížky"><meta property="og:description" content="Sjeďte na kole z Vížky až k lanovce v Bohosudově. Skoky, klopenky a kamenné lavice."><meta property="og:image" content="https://krupkanadlani.cz/img/downhill.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#173f30">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Downhill z Komáří vížky","description":"Hra zdarma v prohlížeči: sjezd na kole z Komáří vížky k lanovce v Bohosudově. Skoky, triky, klopenky, kamenné lavice, souboj se soupeřem a závod na čas.","url":"https://krupkanadlani.cz/downhill.html","image":"https://krupkanadlani.cz/img/downhill.jpg","genre":"Racing","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=17">
-<script src="sim/oprava.js?v=17"></script>
-<script src="pocitadlo.js?v=17"></script>
+<link rel="stylesheet" href="sim/sim.css?v=18">
+<script src="sim/oprava.js?v=18"></script>
+<script src="pocitadlo.js?v=18"></script>
 <style>
 .hud .df{font-weight:600}.hud .df.g{color:#7fdc9c}.hud .df.r{color:#ff9d8c}
 .pts{position:fixed;left:50%;top:21%;transform:translate(-50%,8px);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;text-shadow:0 2px 10px #0009}
@@ -44,11 +46,11 @@
  <small>Krajina, převýšení a stromy odpovídají skutečnosti, trať je vymyšlená pro hru. Skutečná sjezdovka z Komáří vížky má podle propozic převýšení 480 metrů a v roce 2005 ji nejrychlejší závodníci Českého poháru jeli kolem 3 minut 45 sekund (<a href="https://dolekop.com/clanek/750-cp-dh-no.-1-report">reportáž dolekop.com</a>).<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Jet znovu</button><button id="rep">Přehrát záznam</button><button id="next">Další závod</button><button id="menu2">Menu</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createWorld,clamp,store,sst} from './sim/krajina.js?v=17';
-import {buildTrail,clear,pos,LEN,FIN,PARTS,SPLITS,head} from './sim/trat.js?v=17';
-import {createRide,RACES,MD,ridic} from './sim/kolo.js?v=17';
-import {createLift} from './sim/lanovka.js?v=17';
-import {ui,fail} from './sim/ui.js?v=17';
+import {createWorld,clamp,store,sst} from './sim/krajina.js?v=18';
+import {buildTrail,clear,pos,LEN,FIN,PARTS,SPLITS,head} from './sim/trat.js?v=18';
+import {createRide,RACES,MD,ridic} from './sim/kolo.js?v=18';
+import {createLift} from './sim/lanovka.js?v=18';
+import {ui,fail} from './sim/ui.js?v=18';
 const $=s=>document.querySelector(s);
 try{
 const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),clear,progress:p=>{$('#lb').style.width=p*92+'%'}});await new Promise(r=>setTimeout(r,20));

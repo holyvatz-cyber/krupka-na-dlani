@@ -49,3 +49,8 @@ Pak otevřete `http://localhost:8000`.
 ## Zveřejnění změny
 
 Před každým zveřejněním spusťte `python3 nastroje/verze.py`. Zvýší číslo verze v `sw.js` i za skripty (`?v=…`), aby prohlížeč nesmíchal novou stránku se staršími uloženými soubory. Kdyby se to přesto stalo, `sim/oprava.js` uložené soubory jednou smaže a stránku načte znovu.
+
+## Stránky pro vyhledávače
+`node nastroje/stranky.mjs` vytvoří z dat v `index.html` složky `mista/`, `historie/`, `hornictvi/`, `prochazky/` a `hry/`, soubory `sitemap.xml`, `robots.txt` a `404.html`. Ručně je neupravujte. Spouští se samo z `nastroje/verze.py`. Mapky v `img/m/` jsou snímky mapy z úvodní stránky.
+
+Po zveřejnění spusťte `python3 nastroje/oznamit.py`, oznámí změny Seznamu a Bingu. Soubor `*.txt` s dlouhým názvem v kořeni je klíč pro tuto službu, nemažte ho.

@@ -1,8 +1,8 @@
 /* Jízdní model, soupeř, triky, závody, záznam a kamera sjezdu */
-import {T,clamp,lerp,sst,store} from './krajina.js?v=17';
-import {createBike,nactiJezdce} from './jezdec.js?v=17';
-import {createPrach} from './prach.js?v=17';
-import {N,LEN,FIN,S0,FE,SPLITS,pos,head,curve,near,mokro,linie,fAt} from './trat.js?v=17';
+import {T,clamp,lerp,sst,store} from './krajina.js?v=18';
+import {createBike,nactiJezdce} from './jezdec.js?v=18';
+import {createPrach} from './prach.js?v=18';
+import {N,LEN,FIN,S0,FE,SPLITS,pos,head,curve,near,mokro,linie,fAt} from './trat.js?v=18';
 export const MD=['bronz','stříbro','zlato'];
 export const RACES=[
  {id:'volna',n:'Volná jízda',d:'Bez času a bez medailí. Poznejte trať a vyzkoušejte skoky a triky.',a:S0,b:FIN,free:1},

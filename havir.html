@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Šichta havíře</title>
-<meta name="description" content="Hra: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Jedna mistrovská šichta z pohledu horníka.">
-<meta property="og:type" content="website"><meta property="og:title" content="Šichta havíře"><meta property="og:description" content="Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Hra z pohledu horníka v krupském cínovém dole."><meta property="og:image" content="https://krupkanadlani.cz/img/havir.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Šichta havíře: hra z cínového dolu zdarma</title>
+<meta name="description" content="Hra zdarma v prohlížeči: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan.">
+<link rel="canonical" href="https://krupkanadlani.cz/havir.html"><meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krupkanadlani.cz/havir.html"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Krupka na dlani"><meta property="og:title" content="Šichta havíře"><meta property="og:description" content="Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan. Hra z pohledu horníka v krupském cínovém dole."><meta property="og:image" content="https://krupkanadlani.cz/img/havir.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120d09">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Šichta havíře","description":"Hra zdarma v prohlížeči: staňte se havířem v krupském cínovém dole. Lámejte rudu, pumpujte vodu, větrejte a hlídejte kahan.","url":"https://krupkanadlani.cz/havir.html","image":"https://krupkanadlani.cz/img/havir.jpg","genre":"Simulation","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=17">
-<script src="sim/oprava.js?v=17"></script>
-<script src="pocitadlo.js?v=17"></script>
+<link rel="stylesheet" href="sim/sim.css?v=18">
+<script src="sim/oprava.js?v=18"></script>
+<script src="pocitadlo.js?v=18"></script>
 <style>
 :root{--sp:#1d1610;--on:#f6eee0;--gl:#140d08a6;--och:#f0b44a;--mu:#cdbfa9;--zl:#7fd08a;--ba:#ff7a4d}
 html,body{background:#0b0806}
@@ -81,7 +83,7 @@ button,a.b{background:#2b2018;border-color:#ffffff2e}
  <small>Hra je zjednodušená, skládá dohromady postupy z různých století a neukazuje jeden konkrétní důl. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="res"><div><h2 id="et"></h2><span class="big2" id="eo"></span> <span id="eu"></span></div><div class="ci" id="ec"></div></div><div class="pol" id="eh" style="margin:14px 0 0"></div><p id="ed" style="margin-top:12px"></p><p id="ef"></p><div class="row"><button class="go" id="ag">Ještě jednou</button><button id="mn">Zpět</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createHavir,MISTA} from './sim/havir3d.js?v=17';
+import {createHavir,MISTA} from './sim/havir3d.js?v=18';
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,Q=new URLSearchParams(location.search);
 /* ---------- the shift; numbers = how fast things get worse in one second ---------- */

@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kopání po svém</title>
-<meta name="description" content="Hra: vlastní cínový důl pod Krupkou. Kopejte, kam chcete, hledejte žíly, krystaly a věci po starých havířích.">
-<meta property="og:type" content="website"><meta property="og:title" content="Kopání po svém"><meta property="og:description" content="Vlastní cínový důl pod Krupkou. Kopejte, kam chcete, hledejte žíly, krystaly a věci po starých havířích."><meta property="og:image" content="https://krupkanadlani.cz/img/kutani.jpg">
+<title>Kopání po svém: hra na havíře zdarma | Krupka na dlani</title>
+<meta name="description" content="Hra zdarma v prohlížeči: vlastní cínový důl pod Krupkou. Kopejte, kam chcete, hledejte žíly, krystaly a věci po starých havířích.">
+<link rel="canonical" href="https://krupkanadlani.cz/kutani.html"><meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krupkanadlani.cz/kutani.html"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Krupka na dlani"><meta property="og:title" content="Kopání po svém"><meta property="og:description" content="Vlastní cínový důl pod Krupkou. Kopejte, kam chcete, hledejte žíly, krystaly a věci po starých havířích."><meta property="og:image" content="https://krupkanadlani.cz/img/kutani.jpg">
 <meta name="theme-color" content="#0b0806">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kopání po svém","description":"Hra zdarma v prohlížeči: vlastní cínový důl pod Krupkou. Kopejte, kam chcete, hledejte žíly, krystaly a věci po starých havířích.","url":"https://krupkanadlani.cz/kutani.html","image":"https://krupkanadlani.cz/img/kutani.jpg","genre":"Simulation","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="sim/oprava.js?v=17"></script>
-<script src="pocitadlo.js?v=17"></script>
+<script src="sim/oprava.js?v=18"></script>
+<script src="pocitadlo.js?v=18"></script>
 <style>
 :root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08b0;--ba:#ff7a4d;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -71,7 +73,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0 4px}.min{display:grid;grid
  <small>Důl je vymyšlený, nerosty jsou skutečné krupské. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
 <div id="konec" hidden><div class="box"><h2>Velká druza je vaše</h2><p id="kp"></p><div class="cis" id="kc"></div><div class="row" style="margin-top:14px"><button class="go" id="kd">Kopat dál</button><button id="ks">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createPodzemi} from './sim/podzemi3d.js?v=17';import {zvuk} from './sim/zvuk3d.js?v=17';import {hora,nahoda} from './sim/kutani.js?v=17';import {NEROSTY,krystal,jiskreni,cedule,poloz,portal,venM} from './sim/vyprava.js?v=17';
+import {createPodzemi} from './sim/podzemi3d.js?v=18';import {zvuk} from './sim/zvuk3d.js?v=18';import {hora,nahoda} from './sim/kutani.js?v=18';import {NEROSTY,krystal,jiskreni,cedule,poloz,portal,venM} from './sim/vyprava.js?v=18';
 const {sin,cos,abs,min,max,hypot,random:R,PI,exp,floor,atan2}=Math,$=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cz=(v,d=0)=>v.toFixed(d).replace('.',','),gro=n=>n+' '+(n===1?'groš':n>1&&n<5?'groše':'grošů'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();
 let E,W,V,p,mode='menu',raf=0,last=0,stuj=0,jdu=0,recT=0,ts=0,tm=0;

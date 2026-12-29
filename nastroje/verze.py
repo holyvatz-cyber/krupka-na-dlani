@@ -23,3 +23,10 @@ for f in [*R.glob('*.html'), *R.glob('dul/*.html'), *R.glob('dul/*.js'), *R.glob
     if o != s:
         f.write_text(o)
 print(f'verze {n}, odkazů {k}')
+
+# stránky o místech, historii a hornictví, mapa webu pro vyhledávače
+import shutil, subprocess
+if shutil.which('node'):
+    subprocess.run(['node', str(R / 'nastroje/stranky.mjs'), '--dnes'], check=True)
+else:
+    print('Chybí node, spusťte potom ručně: node nastroje/stranky.mjs --dnes')

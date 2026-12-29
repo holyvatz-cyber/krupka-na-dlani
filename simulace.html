@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lanovkou na Komáří vížku</title>
-<meta name="description" content="3D jízda sedačkovou lanovkou z Bohosudova na Komáří vížku nad skutečnou krajinou Krupky.">
+<title>Lanovkou na Komáří vížku: 3D jízda zdarma</title>
+<meta name="description" content="3D jízda sedačkovou lanovkou z Bohosudova na Komáří vížku nad skutečnou krajinou Krupky. Zdarma v prohlížeči, v létě, na podzim, v zimě i nad mořem mraků.">
+<link rel="canonical" href="https://krupkanadlani.cz/simulace.html"><meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krupkanadlani.cz/simulace.html"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Krupka na dlani"><meta property="og:title" content="Lanovkou na Komáří vížku"><meta property="og:description" content="3D jízda sedačkovou lanovkou z Bohosudova na Komáří vížku nad skutečnou krajinou Krupky. Zdarma v prohlížeči, v létě, na podzim, v zimě i nad mořem mraků."><meta property="og:image" content="https://krupkanadlani.cz/img/simulace.jpg">
 <meta name="theme-color" content="#173f30">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Lanovkou na Komáří vížku","description":"3D jízda sedačkovou lanovkou z Bohosudova na Komáří vížku nad skutečnou krajinou Krupky. Zdarma v prohlížeči, v létě, na podzim, v zimě i nad mořem mraků.","url":"https://krupkanadlani.cz/simulace.html","image":"https://krupkanadlani.cz/img/simulace.jpg","genre":"Simulation","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=17">
-<script src="sim/oprava.js?v=17"></script>
-<script src="pocitadlo.js?v=17"></script>
+<link rel="stylesheet" href="sim/sim.css?v=18">
+<script src="sim/oprava.js?v=18"></script>
+<script src="pocitadlo.js?v=18"></script>
 <script>if(new URLSearchParams(location.search).get('rezim')==='pg')location.replace('paragliding.html')</script>
 </head>
 <body>
@@ -26,9 +29,9 @@
  <small>Terén, stromy a výšky domů vycházejí z laserového měření, krajina z leteckých snímků. Podpěry stojí na skutečných místech, jejich výšky a detaily jsou přibližné.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div>
 <div id="end" hidden><div class="box"><h2 id="et"></h2><p id="ed"></p><div class="row"><button class="go" id="again">Ještě jednou</button><button id="menu3">Nabídka</button><a class="b" href="paragliding.html">Slétnout paraglidem</a></div></div></div>
 <script type="module">
-import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=17';
-import {createLift} from './sim/lanovka.js?v=17';
-import {ui,fail} from './sim/ui.js?v=17';
+import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=18';
+import {createLift} from './sim/lanovka.js?v=18';
+import {ui,fail} from './sim/ui.js?v=18';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);

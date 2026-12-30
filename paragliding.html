@@ -11,9 +11,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Paragliding nad Krupkou","description":"Hra zdarma v prohlížeči: vzlétněte ze skutečného startoviště nad Krupkou, najděte stoupák a přistaňte v Bohosudově. Sedm misí, medaile a rekordy.","url":"https://krupkanadlani.cz/paragliding.html","image":"https://krupkanadlani.cz/img/paragliding.jpg","genre":"Sports","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=20">
-<script src="sim/oprava.js?v=20"></script>
-<script src="pocitadlo.js?v=20"></script>
+<link rel="stylesheet" href="sim/sim.css?v=21">
+<script src="sim/oprava.js?v=21"></script>
+<script src="pocitadlo.js?v=21"></script>
 </head>
 <body>
 <canvas id="c" aria-label="3D hra. Šipkami zatáčíte, mezerníkem brzdíte."></canvas>
@@ -30,10 +30,10 @@
  <small>Startoviště a přistávací louka jsou na skutečných místech. Je to hra, ne výcvik: ke skutečnému létání patří kurz a pilotní průkaz.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div></div>
 <div id="end" hidden><div class="box"><div class="med" id="em"></div><h2 id="et"></h2><p id="ed"></p><p id="er"></p><div class="row"><button class="go" id="again">Letět znovu</button><button id="next">Další mise</button><button id="menu2">Mise</button><button id="shr">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createWorld,clamp,store} from './sim/krajina.js?v=20';
-import {createFlight,MISSIONS,MD} from './sim/let.js?v=20';
-import {createLift} from './sim/lanovka.js?v=20';
-import {ui,fail} from './sim/ui.js?v=20';
+import {createWorld,clamp,store} from './sim/krajina.js?v=21';
+import {createFlight,MISSIONS,MD} from './sim/let.js?v=21';
+import {createLift} from './sim/lanovka.js?v=21';
+import {ui,fail} from './sim/ui.js?v=21';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);const w=await createWorld($('#c'),{quality:q.get('graf'),progress:p=>{$('#lb').style.width=p*100+'%'}});await new Promise(r=>setTimeout(r,20));

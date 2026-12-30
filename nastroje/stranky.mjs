@@ -4,6 +4,7 @@
    Zapíše mista/, historie/, hornictvi/, prochazky/, hry/, 404.html, sitemap.xml a robots.txt.
    Texty míst, historie a hornictví se mění v index.html, tady jsou jen úvody a názvy stránek. */
 import {lithium} from './lithium.mjs';
+import {rozpocet} from './rozpocet.mjs';
 import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),U='https://krupkanadlani.cz',S=fs.readFileSync(R+'/index.html','utf8');
 /* reads one list out of the page script */
@@ -85,7 +86,7 @@ ${jl.map(ld).join('\n')}
 <div class="dr">${cesta.slice(0,-1).map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' › ')} › ${esc(h)}</div>
 ${body}
 </main>
-<footer><div><ul>${Object.keys(M).map(i=>`<li><a href="${url(i)}">${esc(P(i).n)}</a></li>`).join('')}<li><a href="/historie/">Historie Krupky</a></li><li><a href="/zajimavosti/">Zajímavosti</a></li><li><a href="/hornictvi/">Hornictví</a></li><li><a href="/lithium/">Lithium na Cínovci</a></li><li><a href="/prochazky/">Procházky</a></li><li><a href="/hry/">Hry</a></li></ul>Krupka na dlani, neoficiální průvodce pro obyvatele i návštěvníky. Autor: Václav Holý. Zdař Bůh!</div></footer>
+<footer><div><ul>${Object.keys(M).map(i=>`<li><a href="${url(i)}">${esc(P(i).n)}</a></li>`).join('')}<li><a href="/historie/">Historie Krupky</a></li><li><a href="/zajimavosti/">Zajímavosti</a></li><li><a href="/hornictvi/">Hornictví</a></li><li><a href="/lithium/">Lithium na Cínovci</a></li><li><a href="/rozpocet/">Rozpočet Krupky</a></li><li><a href="/prochazky/">Procházky</a></li><li><a href="/hry/">Hry</a></li></ul>Krupka na dlani, neoficiální průvodce pro obyvatele i návštěvníky. Autor: Václav Holý. Zdař Bůh!</div></footer>
 <script src="/pocitadlo.js"></script>
 </body>
 </html>
@@ -152,6 +153,7 @@ ${obr('p10',popis('p10'),{sz:'(min-width:1080px) 1080px, 100vw'})}
 <p class="tx"><small>Zdroje: ${[['Město Krupka','https://www.krupka-mesto.cz/socha-sv-frantiska-xaverskeho/d-16345'],['Místa Paměti národa','https://mistapametinaroda.cz/?id=366&lc=en&lp=cs'],['Teplický deník','https://teplicky.denik.cz/zpravy_region/filmova-mista-na-teplicku-20210520.html'],['Bohosudovské sklepení','https://bohosudovskesklepeni.cz/historie'],['Webmineral','https://webmineral.com/data/Krupkaite.shtml'],['Turistika.cz','https://www.turistika.cz/mista/komari-hurka-u-krupky/detail'],['100+1 zajímavostí v Krupce','https://100-1vkrupce.webnode.cz/']].map(([n,u])=>`<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join(', ')}.</small></p>`})}
 
 /* ---------- mining ---------- */
+strana({c:'/rozpocet/',t:'Rozpočet města Krupka: příjmy, výdaje, investice a dluh',ds:'Rozpočet Krupky srozumitelně: odkud město bere peníze, kam jdou, jak se plán liší od skutečnosti a jak se vyvíjí dluh. Data Ministerstva financí od roku 2010.',h:'Rozpočet Krupky',body:rozpocet});
 strana({c:'/lithium/',t:'Lithium na Cínovci: co těžba znamená pro Krupku',ds:'Plánovaná těžba lithia na Cínovci a Krupka: voda ve Fojtovicích, prach, doprava, UNESCO. Co uvádí dokumentace EIA, co namítají obce a co není jasné.',h:'Lithium na Cínovci',body:lithium});
 strana({c:'/hornictvi/',t:'Hornictví v Krupce: cínové doly, revíry a slovník',ds:'Těžba cínu v Krupce: čtyři důlní revíry, jak se skála lámala ohněm a ruda drtila ve stoupě, hornická kronika od 13. století, nerosty, slovník a místa k návštěvě.',h:'Hornictví v Krupce',img:'/img/p20.jpg',data:[{'@context':'https://schema.org','@type':'Article',headline:'Hornictví v Krupce',author:{'@type':'Person',name:'Václav Holý'},publisher:{'@type':'Organization',name:'Krupka na dlani',url:U+'/'},image:U+'/img/p20.jpg',inLanguage:'cs'}],
  body:`<h1>Hornictví v Krupce</h1>

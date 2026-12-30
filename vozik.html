@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Divoká jízda vozíkem","description":"Hra zdarma v prohlížeči: jízda důlním vozíkem pod Krupkou. Jezero, spirála starou dobývkou, skok přes propast a trať, která je každý den jiná.","url":"https://krupkanadlani.cz/vozik.html","image":"https://krupkanadlani.cz/img/vozik.jpg","genre":"Action","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="sim/oprava.js?v=22"></script>
-<script src="pocitadlo.js?v=22"></script>
+<script src="sim/oprava.js?v=23"></script>
+<script src="pocitadlo.js?v=23"></script>
 <style>
 :root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08a6;--ba:#ff6a45;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -65,7 +65,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0 4px}label.nk{display:flex;
  <small>Tratě jsou vymyšlené, jména dolů skutečná. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></details></div></div></div>
 <div id="konec" hidden><div class="box"><h2 id="kh"></h2><p id="kp"></p><div class="cis" id="kc"></div><ul class="uk" id="ku"></ul><div class="row"><button class="go" id="kd"></button><button id="kz">Znovu</button><button id="km">Nabídka</button><button id="ks">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createPodzemi} from './sim/podzemi3d.js?v=22';import {zvuk} from './sim/zvuk3d.js?v=22';import {svet} from './sim/vozik.js?v=22';import {jizda,TRATE} from './sim/jizda.js?v=22';
+import {createPodzemi} from './sim/podzemi3d.js?v=23';import {zvuk} from './sim/zvuk3d.js?v=23';import {svet} from './sim/vozik.js?v=23';import {jizda,TRATE} from './sim/jizda.js?v=23';
 const {abs,min,max,floor}=Math,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a,b)=>v<a?a:v>b?b:v,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cz=(v,d=0)=>v.toFixed(d).replace('.',','),tis=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),cas=t=>floor(t/60)+':'+String(floor(t%60)).padStart(2,'0'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();
 let E,W,J,mode='menu',raf=0,last=0,stuj=0,recT=0,vinA=0,auto=0;

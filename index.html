@@ -412,6 +412,7 @@ html:has(.xs.full){overflow:hidden}
       <div class="tcard"><div class="k" id="tmonk">Tento měsíc v historii</div><div class="v" id="thist"></div><div class="d" id="thistd"></div></div>
       <div class="tcard"><div class="k">Moje místa k návštěvě</div><div class="v" id="tfav">Zatím nic</div><div class="d" id="tfavd"></div></div>
     </div>
+    <nav class="vic" aria-label="Dění ve městě"><b>Co hýbe městem</b><ul><li><a href="rozpocet/">Rozpočet Krupky: kam jdou peníze města</a></li><li><a href="lithium/">Lithium na Cínovci a Krupka</a></li></ul></nav>
   </div>
 </section>
 
@@ -616,7 +617,7 @@ html:has(.xs.full){overflow:hidden}
     <h2>Praktické informace</h2>
     <div class="info">
       <div><h3>Tísňová volání</h3><ul><li>Jednotné evropské číslo <b>112</b></li><li>Hasiči <b>150</b></li><li>Záchranná služba <b>155</b></li><li>Policie ČR <b>158</b></li><li>Městská policie <b>156</b></li></ul></div>
-      <div><h3>Město a turistické informace</h3><ul><li>Městský úřad <b>krupka-mesto.cz</b></li><li>Infocentrum, Husitská ulice <b>visitkrupka.cz</b></li><li>Lanovka <b>lanovkakrupka.cz</b></li><li>Komáří vížka <b>komarivizka.eu</b></li><li>Kraj, okres <b>Ústecký, Teplice</b></li></ul></div>
+      <div><h3>Město a turistické informace</h3><ul><li>Městský úřad <b>krupka-mesto.cz</b></li><li>Rozpočet města <b><a href="rozpocet/">srozumitelně</a></b></li><li>Infocentrum, Husitská ulice <b>visitkrupka.cz</b></li><li>Lanovka <b>lanovkakrupka.cz</b></li><li>Komáří vížka <b>komarivizka.eu</b></li><li>Kraj, okres <b>Ústecký, Teplice</b></li></ul></div>
       <div><h3>Jak se dostat</h3><ul><li>Vlak: stanice <b>Krupka, Krupka město</b></li><li>Do Teplic <b>≈ 5 km</b></li><li>Do Ústí nad Labem <b>≈ 15 km</b></li><li>Hraniční přechod Fojtovice <b>Německo</b></li></ul></div>
     </div>
     <div class="today" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -632,8 +633,8 @@ html:has(.xs.full){overflow:hidden}
   </div>
 </section>
 
-<footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span><a href="mista/">Co vidět</a> · <a href="prochazky/">Procházky</a> · <a href="historie/">Historie</a> · <a href="hornictvi/">Hornictví</a> · <a href="lithium/">Lithium na Cínovci</a> · <a href="hry/">Hry</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
-<script src="pocitadlo.js?v=22"></script>
+<footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Autor: <b>Václav Holý</b> · <a href="mailto:holyvatz@gmail.com">holyvatz@gmail.com</a></span><span><a href="mista/">Co vidět</a> · <a href="prochazky/">Procházky</a> · <a href="historie/">Historie</a> · <a href="hornictvi/">Hornictví</a> · <a href="lithium/">Lithium na Cínovci</a> · <a href="rozpocet/">Rozpočet</a> · <a href="hry/">Hry</a></span><span id="navstevy" hidden></span><span>Zdař Bůh!</span></div></footer>
+<script src="pocitadlo.js?v=23"></script>
 
 <div id="toast" role="status"></div>
 <div id="kino" role="dialog" aria-modal="true" aria-label="Film o historii Krupky"><button aria-label="Zavřít film">×</button></div>
@@ -1180,7 +1181,7 @@ const frame=n=>{raf=0;if(!mine||!seen||document.hidden)return;const dt=Math.min(
 const loop=()=>{if(!raf&&mine&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}};
 document.addEventListener('visibilitychange',()=>{ambient();last=performance.now();loop()});
 const goFlat=()=>{flat=true;mine=null;xs.classList.remove('full');xfig.classList.add('flat');if(!hsOn)hsOn='zila';crOn=-1;drawCard()};
-const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=22'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
+const start3d=async()=>{if(starting||flat)return;starting=1;try{const c=document.createElement('canvas').getContext('webgl2');if(!c)throw 0;const x=c.getExtension('WEBGL_lose_context');x&&x.loseContext();const M=await import('./sim/dul.js?v=23'),cv=$('#dul');mine=await M.createMine(cv,{calm,phase:s=>$('#xph').textContent=s,hit});
  cv.addEventListener('webglcontextlost',goFlat);$('#pins').innerHTML=HS.map((h,i)=>`<button type="button" class="pin off" data-hs="${h.id}" aria-label="${i+1}. ${esc(h.n)}"><i>${i+1}</i><span aria-hidden="true">${esc(h.n)}</span></button>`).join('');document.querySelectorAll('#pins .pin').forEach(b=>pinEl[b.dataset.hs]=b);bar();if(hsOn)mine.focus(hsOn,true,!play);else if(xfig.clientWidth<xfig.clientHeight*1.3)$('#xph').textContent='Obraz posunete tažením do stran';mine.step(.016,play);pins();xfig.classList.add('live');new ResizeObserver(()=>{if(mine){mine.resize();wake()}}).observe(xfig);last=performance.now();loop()}catch(e){goFlat()}};
 {let t0=0;new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.isIntersecting;ambient();clearTimeout(t0);if(seen){last=performance.now();if(!starting&&e.intersectionRatio>.2)t0=setTimeout(start3d,250);idle=0;loop()}},{threshold:[0,.25]}).observe(xfig);
  let d=null;const cv=$('#dul');cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!d||!mine)return;if(!d.m&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6){d.m=1;cv.setPointerCapture(e.pointerId);xfig.classList.add('drag')}if(d.m){if(!hsOn)$('#xph').textContent='';mine.drag(e.clientX-d.x,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;wake()}});

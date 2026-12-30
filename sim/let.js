@@ -1,6 +1,6 @@
 /* Paragliding nad Krupkou: letový model, vzduch a mise */
-import {T,Parts,LL,clamp,lerp,sst,store} from './krajina.js?v=22';
-import {createWing,createClouds} from './kridlo.js?v=22';
+import {T,Parts,LL,clamp,lerp,sst,store} from './krajina.js?v=23';
+import {createWing,createClouds} from './kridlo.js?v=23';
 export const START=[4356.1,3719.0],SDIR=[.423,.906],LAND=LL(50.6818,13.8803);
 const BAZ=LL(50.68169,13.8717),HRAD=LL(50.68476,13.85589),NAM=LL(50.6838,13.8573),VIZ=LL(50.70669,13.85664),KNF=LL(50.66938,13.88672),KYS=LL(50.69552,13.88973);
 const V={min:6.6,trim:10.3,max:14.2,ms:9,smin:.86,k:.036};

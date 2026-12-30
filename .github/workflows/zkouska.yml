@@ -1,0 +1,15 @@
+name: zkouska-stroje
+on:
+  push:
+    branches: [zkouska-stroje]
+permissions: {}
+jobs:
+  beh:
+    strategy:
+      fail-fast: false
+      matrix:
+        stroj: [ubuntu-latest, ubuntu-22.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.stroj }}
+    timeout-minutes: 2
+    steps:
+      - run: date

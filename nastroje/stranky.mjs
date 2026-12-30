@@ -3,6 +3,7 @@
      node nastroje/stranky.mjs
    Zapíše mista/, historie/, hornictvi/, prochazky/, hry/, 404.html, sitemap.xml a robots.txt.
    Texty míst, historie a hornictví se mění v index.html, tady jsou jen úvody a názvy stránek. */
+import {lithium} from './lithium.mjs';
 import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),U='https://krupkanadlani.cz',S=fs.readFileSync(R+'/index.html','utf8');
 /* reads one list out of the page script */
@@ -84,7 +85,7 @@ ${jl.map(ld).join('\n')}
 <div class="dr">${cesta.slice(0,-1).map(([u,n])=>`<a href="${u}">${esc(n)}</a>`).join(' › ')} › ${esc(h)}</div>
 ${body}
 </main>
-<footer><div><ul>${Object.keys(M).map(i=>`<li><a href="${url(i)}">${esc(P(i).n)}</a></li>`).join('')}<li><a href="/historie/">Historie Krupky</a></li><li><a href="/zajimavosti/">Zajímavosti</a></li><li><a href="/hornictvi/">Hornictví</a></li><li><a href="/prochazky/">Procházky</a></li><li><a href="/hry/">Hry</a></li></ul>Krupka na dlani, neoficiální průvodce pro obyvatele i návštěvníky. Autor: Václav Holý. Zdař Bůh!</div></footer>
+<footer><div><ul>${Object.keys(M).map(i=>`<li><a href="${url(i)}">${esc(P(i).n)}</a></li>`).join('')}<li><a href="/historie/">Historie Krupky</a></li><li><a href="/zajimavosti/">Zajímavosti</a></li><li><a href="/hornictvi/">Hornictví</a></li><li><a href="/lithium/">Lithium na Cínovci</a></li><li><a href="/prochazky/">Procházky</a></li><li><a href="/hry/">Hry</a></li></ul>Krupka na dlani, neoficiální průvodce pro obyvatele i návštěvníky. Autor: Václav Holý. Zdař Bůh!</div></footer>
 <script src="/pocitadlo.js"></script>
 </body>
 </html>
@@ -151,6 +152,7 @@ ${obr('p10',popis('p10'),{sz:'(min-width:1080px) 1080px, 100vw'})}
 <p class="tx"><small>Zdroje: ${[['Město Krupka','https://www.krupka-mesto.cz/socha-sv-frantiska-xaverskeho/d-16345'],['Místa Paměti národa','https://mistapametinaroda.cz/?id=366&lc=en&lp=cs'],['Teplický deník','https://teplicky.denik.cz/zpravy_region/filmova-mista-na-teplicku-20210520.html'],['Bohosudovské sklepení','https://bohosudovskesklepeni.cz/historie'],['Webmineral','https://webmineral.com/data/Krupkaite.shtml'],['Turistika.cz','https://www.turistika.cz/mista/komari-hurka-u-krupky/detail'],['100+1 zajímavostí v Krupce','https://100-1vkrupce.webnode.cz/']].map(([n,u])=>`<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join(', ')}.</small></p>`})}
 
 /* ---------- mining ---------- */
+strana({c:'/lithium/',t:'Lithium na Cínovci: co těžba znamená pro Krupku',ds:'Plánovaná těžba lithia na Cínovci a Krupka: voda ve Fojtovicích, prach, doprava, UNESCO. Co uvádí dokumentace EIA, co namítají obce a co není jasné.',h:'Lithium na Cínovci',body:lithium});
 strana({c:'/hornictvi/',t:'Hornictví v Krupce: cínové doly, revíry a slovník',ds:'Těžba cínu v Krupce: čtyři důlní revíry, jak se skála lámala ohněm a ruda drtila ve stoupě, hornická kronika od 13. století, nerosty, slovník a místa k návštěvě.',h:'Hornictví v Krupce',img:'/img/p20.jpg',data:[{'@context':'https://schema.org','@type':'Article',headline:'Hornictví v Krupce',author:{'@type':'Person',name:'Václav Holý'},publisher:{'@type':'Organization',name:'Krupka na dlani',url:U+'/'},image:U+'/img/p20.jpg',inLanguage:'cs'}],
  body:`<h1>Hornictví v Krupce</h1>
 <p class="lede">Krupka je nejstarším cínovým revírem v Krušných horách a podle správců památky UNESCO i ve střední Evropě. Hlubinně se tu kopalo nejpozději od 13. století, těžba cínu skončila roku 1922.</p>
@@ -160,6 +162,7 @@ ${obr('p20',popis('p20'),{hl:true,sz:'(min-width:1080px) 1080px, 100vw'})}
 <section class="tx"><h2>Hornická kronika</h2><ol class="cas">${MEV.map(e=>`<li><span class="rk" style="font-size:16px">${esc(e[0][0].toUpperCase()+e[0].slice(1))}</span><p>${esc(e[1])}</p></li>`).join('')}</ol></section>
 <section class="tx"><h2>Co se tu těžilo</h2><table class="tab"><tbody>${ORE.map(o=>`<tr><th scope="row">${esc(o[0])}<br><small style="font-weight:400">${esc(o[1])}</small></th><td>${esc(o[2])}</td></tr>`).join('')}</tbody></table></section>
 <section class="tx"><h2>Kam za hornictvím</h2>${VISIT.map(v=>`<h3 style="margin-top:20px">${esc(v[0])}</h3><p>${esc(v[1])}</p>`).join('')}<p><a href="${url('martin')}">Jak vypadá prohlídka štoly Starý Martin</a> a <a href="/prochazky/#hornici">pěší trasa po stopách horníků</a>.</p></section>
+<section class="tx"><h2>Těžba dnes a zítra</h2><p>V Krupce se už netěží. Pár kilometrů odtud, na Cínovci, se ale připravuje důl na lithium. <a href="/lithium/">Co těžba lithia znamená pro Krupku</a>: voda, prach, doprava a památky, s odkazy na zdroje.</p></section>
 <section class="tx"><h2>Tradice a patroni</h2>${TRAD.map(v=>`<h3 style="margin-top:20px">${esc(v[0])}</h3><p>${esc(v[1])}</p>`).join('')}</section>
 <section><h2>Hornický slovník</h2><dl>${GLOSS.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl></section>`});
 

@@ -11,7 +11,7 @@ t = sw.read_text()
 n = int(re.search(r"krupka-(\d+)'", t).group(1)) + 1
 v = f'?v={n}'
 t = re.sub(r"krupka-\d+'", f"krupka-{n}'", t)
-sw.write_text(re.sub(r"'(dul/texty\.js)(\?v=\d+)?'", rf"'\1{v}'", t))
+sw.write_text(re.sub(r"'((?:dul/texty|web/[a-z]+)\.js)(\?v=\d+)?'", rf"'\1{v}'", t))
 JS = re.compile(r"""((?:from\s*|import\(|<script src=)(['"]))((?!(?:\.{0,2}/)*vendor/)[\w./-]+\.js)(?:\?v=\d+)?(?=\2)""")
 CSS = re.compile(r'(href=")((?:\.\./)?sim/[\w-]+\.css)(?:\?v=\d+)?(?=")')
 k = 0

@@ -11,9 +11,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Lanovkou na Komáří vížku","description":"3D jízda sedačkovou lanovkou z Bohosudova na Komáří vížku nad skutečnou krajinou Krupky. Zdarma v prohlížeči, v létě, na podzim, v zimě i nad mořem mraků.","url":"https://krupkanadlani.cz/simulace.html","image":"https://krupkanadlani.cz/img/simulace.jpg","genre":"Simulation","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sim/sim.css?v=25">
-<script src="sim/oprava.js?v=25"></script>
-<script src="pocitadlo.js?v=25"></script>
+<link rel="stylesheet" href="sim/sim.css?v=26">
+<script src="sim/oprava.js?v=26"></script>
+<script src="pocitadlo.js?v=26"></script>
 <script>if(new URLSearchParams(location.search).get('rezim')==='pg')location.replace('paragliding.html')</script>
 </head>
 <body>
@@ -24,14 +24,14 @@
 <div class="bot" id="ride" hidden>
  <input type="range" id="pos" min="0" max="1000" value="0" aria-label="Poloha na trati">
  <div class="row"><button id="play" aria-label="Pauza">❚❚</button><button id="spd" aria-label="Rychlost jízdy">3×</button><div class="sgm"><button data-v="vzad">Dozadu</button><button data-v="bok">Do strany</button><button data-v="vpred">Vpřed</button></div></div></div>
-<div id="start"><div class="box"><a class="hm" href="./#lanovka">‹ Krupka na dlani</a><h1>Lanovkou na Komáří vížku</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
+<div id="start"><div class="box"><a class="hm" href="/hry/">‹ Krupka na dlani</a><h1>Lanovkou na Komáří vížku</h1><p id="ld">Připravuji krajinu…</p><div class="bar"><i id="lb"></i></div>
  <div class="row" id="pick" hidden><button class="go" data-go="up">Jet nahoru</button><button class="go" data-go="down">Jet dolů</button><a class="b" href="paragliding.html">Paragliding</a></div>
  <small>Terén, stromy a výšky domů vycházejí z laserového měření, krajina z leteckých snímků. Podpěry stojí na skutečných místech, jejich výšky a detaily jsou přibližné.<br>Letecké snímky a výšková data © <a href="https://geoportal.cuzk.gov.cz/">ČÚZK</a>, mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, okolní terén Mapzen Terrain Tiles.</small></div></div>
 <div id="end" hidden><div class="box"><h2 id="et"></h2><p id="ed"></p><div class="row"><button class="go" id="again">Ještě jednou</button><button id="menu3">Nabídka</button><a class="b" href="paragliding.html">Slétnout paraglidem</a></div></div></div>
 <script type="module">
-import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=25';
-import {createLift} from './sim/lanovka.js?v=25';
-import {ui,fail} from './sim/ui.js?v=25';
+import {createWorld,clamp,lerp,LL} from './sim/krajina.js?v=26';
+import {createLift} from './sim/lanovka.js?v=26';
+import {ui,fail} from './sim/ui.js?v=26';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 try{
 const q=new URLSearchParams(location.search);

@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Divoká jízda vozíkem","description":"Hra zdarma v prohlížeči: jízda důlním vozíkem pod Krupkou. Jezero, spirála starou dobývkou, skok přes propast a trať, která je každý den jiná.","url":"https://krupkanadlani.cz/vozik.html","image":"https://krupkanadlani.cz/img/vozik.jpg","genre":"Action","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="sim/oprava.js?v=25"></script>
-<script src="pocitadlo.js?v=25"></script>
+<script src="sim/oprava.js?v=26"></script>
+<script src="pocitadlo.js?v=26"></script>
 <style>
 :root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08a6;--ba:#ff6a45;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -59,13 +59,13 @@ summary{cursor:pointer;font-weight:600;padding:10px 0 4px}label.nk{display:flex;
 <button id="brz" class="kn" hidden aria-label="Brzdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h9M9 20 17 5M14.500 4l5 2.500M4 14c0-4 3-7 7-7"/></svg><span>Brzda</span></button><button id="krc" class="kn" hidden aria-label="Skrčit se"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11.500l6 6 6-6M5 21h14"/></svg><span>Skrčit</span></button>
 <div id="rych" hidden><span>0</span><small>km/h</small></div>
 <div id="clona"><div><h2></h2><p></p></div></div>
-<div id="start"><div class="box"><a class="hm" href="./">‹ Krupka na dlani</a><h1>Divoká jízda vozíkem</h1><p id="ld">Mažu kola…</p><div class="bar"><i id="lb"></i></div>
+<div id="start"><div class="box"><a class="hm" href="/hry/">‹ Krupka na dlani</a><h1>Divoká jízda vozíkem</h1><p id="ld">Mažu kola…</p><div class="bar"><i id="lb"></i></div>
  <div id="pick" hidden><div id="trate"></div>
  <details><summary>Jak se jezdí a nastavení</summary><p>Prstem na <b>levé</b> nebo <b>pravé</b> půlce obrazovky se vykláníte. V zatáčce se vyklánějte dovnitř, jinak vozík vyskočí z&nbsp;kolejí. Vykloněním také sbíráte cín a&nbsp;uhýbáte.</p><p>Pod nízké trámy se <b>skrčte</b>. Když je to na zatáčku moc rychlé, <b>přibrzděte</b>. Před skokem naopak nebrzděte. Na výhybce rozhodne, na kterou stranu se právě vykláníte.</p><p>Vozík má <b>tři prkna</b>. Každý náraz jedno urazí. Na tratích se po třetím jede znovu od posledního místa, v&nbsp;nekonečné jízdě je konec.</p><p>Na počítači: šipky vlevo a vpravo, šipka dolů se skrčí, mezerník brzdí.</p><label class="nk" id="nakl" hidden><input type="checkbox">Vyklánět se nakláněním telefonu</label>
  <small>Tratě jsou vymyšlené, jména dolů skutečná. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></details></div></div></div>
 <div id="konec" hidden><div class="box"><h2 id="kh"></h2><p id="kp"></p><div class="cis" id="kc"></div><ul class="uk" id="ku"></ul><div class="row"><button class="go" id="kd"></button><button id="kz">Znovu</button><button id="km">Nabídka</button><button id="ks">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createPodzemi} from './sim/podzemi3d.js?v=25';import {zvuk} from './sim/zvuk3d.js?v=25';import {svet} from './sim/vozik.js?v=25';import {jizda,TRATE} from './sim/jizda.js?v=25';
+import {createPodzemi} from './sim/podzemi3d.js?v=26';import {zvuk} from './sim/zvuk3d.js?v=26';import {svet} from './sim/vozik.js?v=26';import {jizda,TRATE} from './sim/jizda.js?v=26';
 const {abs,min,max,floor}=Math,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a,b)=>v<a?a:v>b?b:v,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cz=(v,d=0)=>v.toFixed(d).replace('.',','),tis=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),cas=t=>floor(t/60)+':'+String(floor(t%60)).padStart(2,'0'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();
 let E,W,J,mode='menu',raf=0,last=0,stuj=0,recT=0,vinA=0,auto=0;

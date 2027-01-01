@@ -1,5 +1,5 @@
 /* Prach, hroudy, listí, stříkance a stopy pneumatik */
-import {T,clamp,lerp} from './krajina.js?v=27';
+import {T,clamp,lerp} from './krajina.js?v=28';
 const R=Math.random;
 export function createPrach(w){const{U,Q,scene:S}=w,noi={value:w.noiseTex};
  /* soft clouds */

@@ -2,6 +2,7 @@
    Texty a data jsou v nastroje/data.js, společný vzhled a rám stránek v nastroje/stranky.mjs.
    KONTAKT je adresa pro vzkazy čtenářů. Dokud není vyplněná, výzvy k napsání se na stránkách neukážou. */
 import {hlasy,HLEDAT} from './hlasy.mjs';
+import {temna,HLEDAT as HLEDAT2} from './temna.mjs';
 export default x=>{const {D,strana,esc,km,mins,url,PH,HRY,VER,rozmer,R,KONTAKT}=x;
 const S=n=>`<script src="/web/${n}.js?v=${VER}"></script>`,js=o=>JSON.stringify(o).replace(/</g,'\\u003c'),vloz=(...n)=>`<script>${n.map(k=>`const ${k}=${js(D[k])};`).join('')}</script>`;
 const PHx=ks=>`<script>const PH=${js(Object.fromEntries(ks.filter(k=>PH[k]).map(k=>[k,PH[k]])))};</script>`;
@@ -52,11 +53,11 @@ strana({c:'/pribeh/',t:'Příběh Krupky: historie, hornictví, lidé a film',ds
  body:`<h1>Příběh města</h1><p class="lede">Od prvních rýžovníků cínu po zápis na seznam UNESCO.</p>
 <a class="til kn" href="/historie/" data-film><img src="/film/krupka.webp" width="1280" height="720" alt=""><span><b>Město, které vyrostlo z cínu</b><small>Film o Krupce, tři a půl minuty s hudbou a texty v obraze</small></span><i aria-hidden="true">${play}</i></a>
 <section><h2>Historie</h2><p class="tx">${D.EV.length} událostí na jedné časové ose. Klepnutím na období se dostanete rovnou k němu.</p>${osa}<p class="dal"><a href="/historie/">Celá historie Krupky</a></p></section>
-<section><h2>Pokračujte</h2><div class="dv">${rd('/hornictvi/','Hornictví','Čtyři revíry, jak se těžil cín, nerosty a slovník havířů')}${rd('/dul/','Cínový důl','Pohyblivý řez dolem, od žíly v hoře až po huť')}${rd('/historie/#lide','Lidé','Těma z Koldic, stavitelé baziliky, Ferdinand Arlt')}${rd('/zajimavosti/','Zajímavosti a pověsti','Zvon od mistra Zikmunda, Goethe a Komáří vížka')}${rd('/hlasy/','Hlasy z Krupky','Josef Hasinec a další vyprávějí')}${rd('/galerie/','Fotogalerie','Krupka na fotografiích')}${rd('/kviz/','Kvíz','Dvanáct otázek, pokaždé jiných')}</div></section>`,
+<section><h2>Pokračujte</h2><div class="dv">${rd('/hornictvi/','Hornictví','Čtyři revíry, jak se těžil cín, nerosty a slovník havířů')}${rd('/dul/','Cínový důl','Pohyblivý řez dolem, od žíly v hoře až po huť')}${rd('/historie/#lide','Lidé','Těma z Koldic, stavitelé baziliky, Ferdinand Arlt')}${rd('/zajimavosti/','Zajímavosti a pověsti','Zvon od mistra Zikmunda, Goethe a Komáří vížka')}${rd('/hlasy/','Hlasy z Krupky','Josef Hasinec a další vyprávějí')}${rd('/temna-krupka/','Temná strana Krupky','Šibenice, vražda faráře a další zločiny do roku 1898')}${rd('/galerie/','Fotogalerie','Krupka na fotografiích')}${rd('/kviz/','Kvíz','Dvanáct otázek, pokaždé jiných')}</div></section>`,
  js:KINO+DOLAR+S('film')});
 
 /* ---------- hlasy z Krupky ---------- */
-hlasy({strana,esc});
+hlasy({strana,esc});temna({strana,esc});
 
 /* ---------- galerie ---------- */
 {const gk=D.GAL.filter(g=>PH[g[0]]),se=gk.map(g=>g[0]).join(',');
@@ -109,6 +110,6 @@ strana({c:'/zdroje/',t:'Zdroje, autoři fotografií a licence',ds:'Odkud pocház
 <section class="tx"><h2>Fotografie</h2><p>Pocházejí z Wikimedia Commons. Klepnutím na název otevřete původní soubor s plnou licencí.</p><ul>${Object.values(PH).map(p=>`<li><a href="${esc(p.u)}" rel="noopener">${esc(p.t)}</a>, ${esc(p.a.replace(/^User:/,''))}, ${esc(p.l)}</li>`).join('')}</ul></section>`});
 
 /* ---------- hledání ---------- */
-return [...[['Rozpočet města','Pro obyvatele','/rozpocet/','peníze příjmy výdaje dluh úspory investice daně hospodaření starosta zastupitelstvo radnice 2027'],['Lithium na Cínovci','Pro obyvatele','/lithium/','těžba důl cínovec geomet čez eia voda prach dopravník'],['Kalendář tradic a výročí','Pro obyvatele','/kalendar/','akce slavnosti'],['Důležité kontakty','Pro obyvatele','/obyvatele/#kontakty','telefon policie hasiči záchranka úřad infocentrum'],['Jak se do Krupky dostat','Pro obyvatele','/obyvatele/','vlak autobus auto doprava'],['Mapa Krupky','Objevovat','/objevovat/','poloha blízko'],['Hornický pas','Objevovat','/objevovat/#pas','razítka sbírání'],['Historie Krupky','Příběh','/historie/','časová osa dějiny'],['Hornictví v Krupce','Příběh','/hornictvi/','cín doly revír šachta'],['Film o Krupce','Příběh','/pribeh/','video'],...HLEDAT,['Fotogalerie','Příběh','/galerie/','fotky obrazy'],['Kvíz o Krupce','Příběh','/kviz/','otázky hra']],
+return [...[['Rozpočet města','Pro obyvatele','/rozpocet/','peníze příjmy výdaje dluh úspory investice daně hospodaření starosta zastupitelstvo radnice 2027'],['Lithium na Cínovci','Pro obyvatele','/lithium/','těžba důl cínovec geomet čez eia voda prach dopravník'],['Kalendář tradic a výročí','Pro obyvatele','/kalendar/','akce slavnosti'],['Důležité kontakty','Pro obyvatele','/obyvatele/#kontakty','telefon policie hasiči záchranka úřad infocentrum'],['Jak se do Krupky dostat','Pro obyvatele','/obyvatele/','vlak autobus auto doprava'],['Mapa Krupky','Objevovat','/objevovat/','poloha blízko'],['Hornický pas','Objevovat','/objevovat/#pas','razítka sbírání'],['Historie Krupky','Příběh','/historie/','časová osa dějiny'],['Hornictví v Krupce','Příběh','/hornictvi/','cín doly revír šachta'],['Film o Krupce','Příběh','/pribeh/','video'],...HLEDAT,...HLEDAT2,['Fotogalerie','Příběh','/galerie/','fotky obrazy'],['Kvíz o Krupce','Příběh','/kviz/','otázky hra']],
  ...HRY.map(h=>[h[1],'Hry','/'+h[0],h[3]+' hra simulace']),...D.PL.map(p=>[p.n,'Objevovat',x.M[p.id]?url(p.id):`/objevovat/#misto-${p.id}`,p.s+' '+p.d]),...D.WALKS.map(w=>[w.n,'Procházky',`/prochazky/#${w.id}`,w.d+' trasa procházka výlet']),
  ...D.EV.map(e=>[(e[0]>0?e[0]+': ':'')+e[1],'Historie',`/historie/#r${e[0]>0?e[0]:'pravek'}`,e[2]]),...D.PEOPLE.map(p=>[p[0],'Historie','/historie/#lide',p[1]+' '+p[2]]),...D.PARTS.map(p=>[p[0],'Části města','/historie/#casti',p[1]]),...D.CAL.map(e=>[e.t,'Kalendář',`/kalendar/#m${e.m}`,e.x]),...D.FACTS.map((f,i)=>[f[1],'Zajímavosti',`/zajimavosti/#z${i}`,f[0]+' '+f[2]]),...D.GLOSS.map(g=>[g[0],'Slovník havířů','/hornictvi/#slovnik',g[1]])]};

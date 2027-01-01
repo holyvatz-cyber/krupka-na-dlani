@@ -1,7 +1,7 @@
 /* Okolí sjezdové trati: naskenované kameny, pařezy a kmeny, kořeny, lávky z prken, pásky, vlajky, start a cíl */
-import {T,Parts,clamp,lerp,sst} from './krajina.js?v=27';
-import {buildDivaci} from './divaci.js?v=27';
-import {FE,FIN,LEN,K,KIND,KORENY,KAMENY,STENY,PARTS,L,pos,head,fY,fAt,lipLen,hash,linie,near} from './trat.js?v=27';
+import {T,Parts,clamp,lerp,sst} from './krajina.js?v=28';
+import {buildDivaci} from './divaci.js?v=28';
+import {FE,FIN,LEN,K,KIND,KORENY,KAMENY,STENY,PARTS,L,pos,head,fY,fAt,lipLen,hash,linie,near} from './trat.js?v=28';
 const TAU=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z);
 /* wooden parts: every plank gets its own strip of the scanned texture */
 class Drevo{constructor(r){this.r=r;this.p=[];this.n=[];this.u=[];this.a=[];this.l=[];this.ix=[]}

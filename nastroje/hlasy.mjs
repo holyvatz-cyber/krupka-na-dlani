@@ -1,0 +1,36 @@
+/* Stránka /hlasy/: pamětníci a lidé z Krupky. Texty jsou vlastní, nahrávky zůstávají na webech Paměť národa a Příběhy našich sousedů (obojí Post Bellum).
+   SVOLENI: až Post Bellum písemně povolí přehrávání u nás, přepsat na true; z odkazů se stanou přehrávače s uvedením zdroje. */
+export const SVOLENI=false;
+const PN='https://www.pametnaroda.cz/cs/',PS='https://www.pribehynasichsousedu.cz/',W=PN.replace('cs/','system/files/witness/354/');
+const HASINEC={u:PN+'hasinec-josef-1927',k:[['Telefonát do rozhlasu v srpnu 1968','3:00',W+'3936-audio.mp3'],['Maďarská razie, 1939','0:54',W+'3931-audio.mp3'],['Zajetí dvou maďarských vojáků, 1944','1:07',W+'3932-audio.mp3'],['Nebezpečí pro zásobovače','0:32',W+'3934-audio.mp3'],['Vodka a cigarety','0:50',W+'3935-audio.mp3'],['Dvě dívky, které chtěly přeběhnout k naší armádě, 1945','1:33',W+'3933-audio.mp3']]};
+const KRUPKA=[
+{n:'Alena Marie Kartáková',r:'výtvarnice a keramička',t:'S manželem se v roce 1976 přestěhovali do starého domku v Krupce a bydlí tu dodnes. Ve městě má jejich tvorba stálou expozici.',u:PS+'teplicko-2/teplicko-2023-2024/kartakova-alena-marie/',k:[['Rozhlasová reportáž','3:46',PS+'media/Alena-M-Kartáková-final-audio.mp3']],z:'Natočili žáci ZŠ a MŠ Krupka, 2024'},
+{n:'Marie Stará',r:'učitelka',t:'Za války musela pracovat v továrně na letadla, pak 47 let učila na prvním stupni. Do Krupky přišla za synem.',u:PS+'teplicko-2/teplicko-2025-2026/stara-marie/',k:[['Rozhlasová reportáž','3:07',PS+'media/Marie-Stara.mp3']],z:'Natočili žáci Masarykovy ZŠ Krupka, 2026'},
+{n:'Josef Miker',r:'bývalý horník',t:'V Krupce žije od osmdesátých let. Jednatřicet let pracoval na povrchových dolech v Bílině a od devadesátých let se zasazuje o práva Romů.',u:PN+'miker-josef-1965',k:[['Pět ukázek z rozhovoru','']],z:'Paměť národa, 2017'},
+{n:'Jiří Breu',r:'učitel a jáhen',t:'Od roku 1994 učí na Biskupském gymnáziu v Bohosudově, kde je i spirituálem. Vypráví, jak se k víře hlásil za totality.',u:PS+'teplicko-2/teplicko-2024-2025/breu-jiri/',k:[['Videoreportáž','video']],z:'Natočili žáci Biskupského gymnázia Bohosudov, 2025'},
+{n:'Vladimír Urban',r:'ochotnický herec',t:'Divadlo hraje od dětství, nejdřív s maminkou, později s manželkou. Vystupoval i v Krupce.',u:PS+'teplicko-2/teplicko-2023-2024/urban-vladimir/',k:[['Videoreportáž','video']],z:'Natočili žáci Biskupského gymnázia Bohosudov, 2024'},
+{n:'Daniela Remenárová',r:'rodačka z Krupky',t:'Narodila se tu a žije tu celý život. Sama o sobě říká, že je holka z hor.',u:PS+'teplicko-2/teplicko-2023-2024/remenarova-daniela/',k:[['Komiks o jejím životě','PDF']],z:'Nakreslili žáci Masarykovy ZŠ Krupka, 2024'}];
+const BOHOSUDOV=[
+{n:'Josef Adam',r:'1932–2024',t:'Rodák z Proboštova mluví o vlaku s vězni z koncentračního tábora, který na konci války zůstal stát na nádraží.',u:PN+'adam-josef-1932',k:[['Nádraží v Bohosudově a transport vězňů','0:33']]},
+{n:'Václav Wagner',r:'narozen 1936',t:'Byl žákem jezuitského gymnázia, když v noci na 14. dubna 1950 vtrhli do ložnice milicionáři a policie.',u:PN+'wagner-vaclav-1936',k:[['Přepadení gymnázia v noci na 14. dubna 1950','1:43'],['Jak se dostal do Bohosudova','0:54']]},
+{n:'Josef Šnejdar',r:'1926–2021',t:'Jezuita, kterého v roce 1950 zavřeli v bohosudovském klášteře na půl roku. Později řídil stavbu Paláce kultury v Praze.',u:PN+'snejdar-josef-1926',k:[['Internace v Bohosudově','1:45'],['Noc, kdy pro ně přijeli','1:31']]},
+{n:'Ludwig Armbruster',r:'1928–2021',t:'Jezuita a pozdější děkan pražské teologické fakulty. Popisuje i to, co se stalo s klášterní knihovnou.',u:PN+'armbruster-ludwig-1928',k:[['V internaci v Bohosudově','0:45'],['Bohosudovská knihovna','0:38']]}];
+export function hlasy({strana,esc}){
+const ik='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>',kn='<svg viewBox="0 0 24 24" aria-hidden="true" class="c"><path d="M6 4h9l4 4v12H6zM9 12h7M9 16h7"/></svg>';
+const radek=(p,[t,d,z])=>SVOLENI&&z?`<li><b>${t}</b><audio controls preload="none" src="${esc(encodeURI(z))}"></audio></li>`:`<li><a href="${esc(p.u)}" rel="noopener">${d==='PDF'?kn:ik}<span>${t}</span>${d&&d!=='PDF'?`<small>${d}</small>`:''}</a></li>`;
+const osoba=p=>`<article><h3>${p.n}</h3><p class="kdo">${p.r}</p><p>${p.t}</p><ul class="nah">${p.k.map(k=>radek(p,k)).join('')}</ul>${p.z?`<p class="cr">${p.z}</p>`:''}</article>`;
+const nb=t=>t.replace(/(?<=[\s(>„])([kvszouaiKVSZOUAI]) (?=\S)/g,'$1\u00a0').replace(/(\d)\. (?=dubna|listopadu|česko)/g,'$1.\u00a0');
+strana({c:'/hlasy/',t:'Hlasy z Krupky: nahrávky pamětníků a lidí z města',ds:'Josef Hasinec a jeho telefonát do rozhlasu v srpnu 1968, internace řeholníků v Bohosudově 1950 i příběhy dnešních Krupčanů. Nahrávky z Paměti národa.',h:'Hlasy z Krupky',css:'hlasy',web:true,
+ body:nb(`<h1>Hlasy z Krupky</h1><p class="lede">Lidé, kteří tu žijí, žili nebo tudy prošli v těžkých chvílích, vyprávějí vlastními slovy.</p>
+<section class="has" id="hasinec"><p class="cit">„Já jsem major Hasinec z posádky Bohosudov.“</p>
+<div><h2>Josef Hasinec</h2><p class="kdo">1927–2015</p><p>V srpnu 1968 zavolal do rozhlasu a odsoudil okupaci. Přes vysílání vzkázal svým dvěma bratrům, kteří sloužili v sovětské armádě, ať se vrátí domů.</p>
+<p>Odvolat to odmítl. Vyloučili ho ze strany a v roce 1971 musel z armády odejít. O dvacet let později dohlížel jako zmocněnec na odsun sovětských vojáků z Bohosudova a v důchodu pracoval šest let na krupském městském úřadě.</p>
+<p>Narodil se na Zakarpatské Ukrajině. Za války sloužil u zásobovačů 1. československého armádního sboru a byl dvakrát raněný.</p></div>
+<ul class="nah">${HASINEC.k.map(k=>radek(HASINEC,k)).join('')}</ul>
+<p class="cr">Nahrávka vznikla v Krupce 18. listopadu 2006, <a href="${HASINEC.u}" rel="noopener">Paměť národa</a></p></section>
+<section id="krupcane"><h2>Lidé z Krupky</h2><p>Většinu z nich natočili žáci zdejších škol v projektu Příběhy našich sousedů.</p><div class="lide">${KRUPKA.map(osoba).join('')}</div></section>
+<section id="bohosudov"><h2>Bohosudov 1945 a 1950</h2><p>V dubnu 1945 tu zastavil vlak s vězni z koncentračních táborů. O pět let později komunisté zavřeli jezuitské gymnázium a z kláštera udělali místo, kde drželi řeholníky.</p><div class="lide">${BOHOSUDOV.map(osoba).join('')}</div>
+<p class="cr">V Bohosudově byli v roce 1950 internovaní také <a href="${PN}rybar-jan-20090901-1" rel="noopener">Jan Rybář</a> a <a href="${PN}holota-benedikt-vladimir-20150217-0" rel="noopener">Benedikt Vladimír Holota</a>.</p></section>
+<section class="tx" id="odkud"><h2>Odkud nahrávky jsou</h2><p>Patří neziskové organizaci Post Bellum, která sbírá vzpomínky pamětníků. ${SVOLENI?'Přehráváme je s jejím svolením.':'Po klepnutí se otevřou na jejích webech <a href="https://www.pametnaroda.cz/cs" rel="noopener">Paměť národa</a> a <a href="https://www.pribehynasichsousedu.cz/" rel="noopener">Příběhy našich sousedů</a>.'}</p></section>`)})}
+/* pro hledání na webu */
+export const HLEDAT=[['Hlasy z Krupky, nahrávky pamětníků','Příběh','/hlasy/','audio rozhovory paměť národa pamětníci osobnosti'],['Josef Hasinec, srpen 1968','Hlasy','/hlasy/#hasinec','major okupace rozhlas odsun sovětských vojsk posádka'],['Internace řeholníků v Bohosudově 1950','Hlasy','/hlasy/#bohosudov','akce k jezuité gymnázium klášter wagner šnejdar armbruster'],...KRUPKA.map(p=>[p.n,'Hlasy','/hlasy/#krupcane',p.r])];

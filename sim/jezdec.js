@@ -1,6 +1,6 @@
 /* Sjezdové kolo a jezdec: vymodelované díly, látky, laky, bláto a pohyb těla */
-import {T,Parts,clamp,lerp,sst} from './krajina.js?v=29';
-import {kostra,novaKostra,ZAKLAD,KOSTI,BB,PIV,OSA,SP,PEDX,KLIKA,TR} from './kostra.js?v=29';
+import {T,Parts,clamp,lerp,sst} from './krajina.js?v=30';
+import {kostra,novaKostra,ZAKLAD,KOSTI,BB,PIV,OSA,SP,PEDX,KLIKA,TR} from './kostra.js?v=30';
 const V=(x,y,z)=>new T.Vector3(x,y,z),TAU=Math.PI*2;
 /* what each sculpted part is made of: kind and colour.
    kinds 0 lacquer, 1 black anodised, 2 alloy, 3 rubber, 4 cloth, 5 plastic, 6 skin, 7 lens, 8 gold coated tube, 9 synthetic leather */

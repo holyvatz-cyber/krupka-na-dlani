@@ -1,6 +1,6 @@
 /* Diváci podél sjezdové trati a v cíli */
-import {T,clamp} from './krajina.js?v=29';
-import {FE,FIN,pos,fAt} from './trat.js?v=29';
+import {T,clamp} from './krajina.js?v=30';
+import {FE,FIN,pos,fAt} from './trat.js?v=30';
 const MAT={0:[7,'#c58d68'],1:[4,'#2f6f98'],2:[5,'#3b4f73'],3:[6,'#3a332c'],4:[8,'#4a3626'],5:[4,'#b3352c'],6:[4,'#24557a'],7:[9,'#111111'],8:[3,'#1b1d20'],9:[4,'#4f5a3c'],17:[2,'#c99a35'],18:[4,'#e9e5da'],19:[4,'#b3262c'],20:[7,'#6b2620'],21:[4,'#1c3f86']};
 const BUNDY=['#b3352c','#2f6f98','#d59a2c','#3f6b45','#7a4d7c','#e2ddd0','#2b2f36','#c9643a','#4f8f9c','#8a2f45'],KALH=['#3b4f73','#2b2d33','#5d5443','#6b7685','#34403a'],VLASY=['#4a3626','#2a211c','#8a6a3c','#b08a50','#6b3a22'],CEPICE=['#b3352c','#1f5a43','#e8b23e','#2b2f36','#e9e5da','#24557a'];
 export async function buildDivaci(w,t){const{Q}=w,{at,rng,openAt}=t,G=t.group,sh=!!Q.shadow,r=rng(4417),raw=await w.gz(w.base+'dh/divaci.gz',()=>{}),hl=new DataView(raw.buffer,raw.byteOffset).getUint32(0,true),hd=JSON.parse(new TextDecoder().decode(raw.subarray(4,4+hl))),D=raw.subarray(4+hl),K=Object.keys(hd);

@@ -12,6 +12,8 @@ const load=()=>Promise.all([read(K),read(K+'-'+day)]),p=hit?load():null;if(p)p.c
 if(document.readyState==='loading')await new Promise(f=>addEventListener('DOMContentLoaded',f,{once:true}));
 const box=document.getElementById('navstevy');if(!box)return;
 try{const [all,now]=await(p||load());if(!all)return;
- const cz=n=>n.toLocaleString('cs-CZ'),w=(n=>n===1?'návštěva':n>1&&n<5?'návštěvy':'návštěv')(all);
- box.innerHTML=`<b>${cz(all)}</b> ${w}, dnes <b>${cz(now)}</b><small>Počítáno od 26. 12. 2026, bez cookies</small>`;box.hidden=false}catch(e){}
+ const jz=document.documentElement.lang,cz=n=>`<b>${n.toLocaleString(jz==='cs'?'cs-CZ':jz)}</b>`,w=(n=>n===1?'návštěva':n>1&&n<5?'návštěvy':'návštěv')(all);
+ box.innerHTML=({de:()=>`${cz(all)} Besuche, heute ${cz(now)}<small>Gezählt seit 26. 12. 2026, ohne Cookies</small>`,en:()=>`${cz(all)} visits, ${cz(now)} today<small>Counted since 26 December 2026, without cookies</small>`,
+  uk:()=>`Відвідувань: ${cz(all)}, сьогодні ${cz(now)}<small>Рахуємо від 26.12.2026, без cookies</small>`,vi:()=>`${cz(all)} lượt truy cập, hôm nay ${cz(now)}<small>Tính từ ngày 26/12/2026, không dùng cookie</small>`}[jz]
+  ||(()=>`${cz(all)} ${w}, dnes ${cz(now)}<small>Počítáno od 26. 12. 2026, bez cookies</small>`))();box.hidden=false}catch(e){}
 })();

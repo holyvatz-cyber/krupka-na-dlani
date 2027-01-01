@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Výprava do dolu","description":"Hra zdarma v prohlížeči: starý havíř se nevrátil ze šichty. Vezměte lucernu a najděte ho v krupském cínovém dole.","url":"https://krupkanadlani.cz/vyprava.html","image":"https://krupkanadlani.cz/img/vyprava.jpg","genre":"Adventure","inLanguage":"cs","gamePlatform":"Webový prohlížeč","applicationCategory":"Game","operatingSystem":"Android, iOS, Windows, macOS, Linux","author":{"@type":"Person","name":"Václav Holý"},"offers":{"@type":"Offer","price":0,"priceCurrency":"CZK"}}</script>
 <link rel="icon" href="img/ikona-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="sim/oprava.js?v=28"></script>
-<script src="pocitadlo.js?v=28"></script>
+<script src="sim/oprava.js?v=29"></script>
+<script src="pocitadlo.js?v=29"></script>
 <style>
 :root{--on:#f6eee0;--mu:#cdbfa9;--och:#f0b44a;--gl:#140d08b0;--ba:#ff7a4d;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -63,7 +63,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0 4px}.min{display:grid;grid
  <small>Příběh je vymyšlený. Jména štol a šachet jsou skutečná krupská, podoba chodeb ne. Skeny kamene, dřeva a nářadí: <a href="https://polyhaven.com">Poly Haven</a> (CC0). 3D zobrazení: three.js.</small></div></div></div>
 <div id="konec" hidden><div class="box"><h2 id="kt"></h2><p id="kp"></p><div class="min" id="km"></div><div class="row"><button class="go" id="kz">Hrát znovu</button><button id="kn">Kapitoly</button><button id="ks">Pochlubit se</button></div></div></div>
 <script type="module">
-import {createPodzemi} from './sim/podzemi3d.js?v=28';import {zvuk} from './sim/zvuk3d.js?v=28';import {KAPITOLY,NEROSTY} from './sim/vyprava.js?v=28';
+import {createPodzemi} from './sim/podzemi3d.js?v=29';import {zvuk} from './sim/zvuk3d.js?v=29';import {KAPITOLY,NEROSTY} from './sim/vyprava.js?v=29';
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('#c'),Z=zvuk();let E,mode='menu',raf=0,last=0,kap=0,co=null,ceka=0,jdu=0,recT=0,kap0=0,ts=0,stuj=0;
 const icS=()=>{$('#snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z"/>${Z.on?'<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>':'<path d="m16 9.500 5 5M21 9.500l-5 5"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',Z.on)};icS();$('#snd').onclick=()=>{Z.prepni();icS()};
